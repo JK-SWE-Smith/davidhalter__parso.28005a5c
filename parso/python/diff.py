@@ -130,7 +130,7 @@ def _assert_nodes_are_equal(node1, node2):
         return
     else:
         try:
-            children2 = node2.children
+            pass
         except AttributeError:
             assert False, (node1, node2)
     for n1, n2 in zip(children1, children2):
