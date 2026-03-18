@@ -655,7 +655,6 @@ class PEP8Normalizer(ErrorFinder):
                 if prev in _ALLOW_SPACE and spaces != prev_spacing.value \
                         and '\n' not in self._previous_leaf.prefix \
                         and '\r' not in self._previous_leaf.prefix:
-                    message = "Whitespace before operator doesn't match with whitespace after"
                     self.add_issue(spacing, 229, message)
 
                 if spaces and part not in _ALLOW_SPACE and prev not in _ALLOW_SPACE:
