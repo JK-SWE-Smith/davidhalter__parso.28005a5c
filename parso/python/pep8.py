@@ -63,14 +63,6 @@ class BracketNode(IndentationNode):
         n = parent
         if n.type == IndentationTypes.IMPLICIT:
             n = n.parent
-        while True:
-            if hasattr(n, 'leaf') and previous_leaf.line != n.leaf.line:
-                break
-
-            previous_leaf = previous_leaf.get_previous_leaf()
-            if not isinstance(n, BracketNode) or previous_leaf != n.leaf:
-                break
-            n = n.parent
         parent_indentation = n.indentation
 
         next_leaf = leaf.get_next_leaf()
