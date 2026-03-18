@@ -802,17 +802,53 @@ class _StarExprRule(SyntaxRule):
 class _StarExprParentRule(SyntaxRule):
     def is_issue(self, node):
         def is_definition(node, ancestor):
+            """TODO: Implement this function"""
             if ancestor is None:
                 return False
-
-            type_ = ancestor.type
-            if type_ == 'trailer':
+    
+            ancestor_type = ancestor.type
+    
+            if ancestor_type == 'expr_stmt':
+                # Check if node appears before '=' in the expr_stmt
+                # expr_stmt children: [target1, '=', value1, ',', target2, '=', value2, ...]
+                for child in ancestor.children:
+                    if child == '=':
+                        return True  # Found '=', node was before it (definition)
+                    if child == node:
+                        return True  # Node is before any '=', it's a definition
                 return False
-
-            if type_ == 'expr_stmt':
-                return node.start_pos < ancestor.children[-1].start_pos
-
-            return is_definition(node, ancestor.parent)
+    
+            if ancestor_type == 'for_stmt':
+                # for_stmt: [for, target_list, in, iter, ...]
+                # target_list is at index 1
+                return ancestor.children[1] == node
+    
+            if ancestor_type == 'with_stmt':
+                # with_stmt: [with, with_item, ...]
+                # with_item: [expression, 'as', target]
+                # or just [expression]
+                with_item = ancestor.children[1]
+                if with_item.type == 'with_item' and len(with_item.children) > 2:
+                    return with_item.children[2] == node
+                return False
+    
+            if ancestor_type in ('comp_for', 'sync_comp_for'):
+                # comp_for: [async, for, target_list, in, iter, ...]
+                # sync_comp_for: [for, target_list, in, iter, ...]
+                # target_list is at index 2 (or 3 if async)
+                index = 2 if ancestor_type == 'comp_for' else 1
+                if len(ancestor.children) > index:
+                    return ancestor.children[index] == node
+                return False
+    
+            if ancestor_type == 'parameters':
+                return True
+    
+            if ancestor_type == 'annassign':
+                # annassign: [target, ':', type, ('=', value)]
+                return ancestor.children[0] == node
+    
+            return False
 
         if is_definition(node, node.parent):
             args = [c for c in node.children if c != ',']
