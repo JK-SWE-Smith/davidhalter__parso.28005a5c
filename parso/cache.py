@@ -121,7 +121,6 @@ def load_module(hashed_grammar, file_io, cache_path=None):
     try:
         module_cache_item = parser_cache[hashed_grammar][file_io.path]
         if p_time <= module_cache_item.change_time:
-            module_cache_item.last_used = time.time()
             return module_cache_item.node
     except KeyError:
         return _load_from_file_system(
@@ -155,10 +154,6 @@ def _load_from_file_system(hashed_grammar, path, p_time, cache_path=None):
 
 def _set_cache_item(hashed_grammar, path, module_cache_item):
     if sum(len(v) for v in parser_cache.values()) >= _CACHED_SIZE_TRIGGER:
-        # Garbage collection of old cache files.
-        # We are basically throwing everything away that hasn't been accessed
-        # in 10 minutes.
-        cutoff_time = time.time() - _CACHED_FILE_MINIMUM_SURVIVAL
         for key, path_to_item_map in parser_cache.items():
             parser_cache[key] = {
                 path: node_item
