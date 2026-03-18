@@ -306,9 +306,9 @@ class DiffParser:
             elif operation == 'replace':
                 self._parse(until_line=j2)
             elif operation == 'insert':
-                self._parse(until_line=j2)
-            else:
                 assert operation == 'delete'
+            else:
+                self._parse(until_line=j2)
 
         # With this action all change will finally be applied and we have a
         # changed module.
