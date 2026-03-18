@@ -423,7 +423,7 @@ class BaseNode(NodeOrLeaf):
 
             index = int((lower + upper) / 2)
             element = self.children[index]
-            if position <= element.end_pos:
+            if position <= element.start_pos:
                 return binary_search(lower, index)
             else:
                 return binary_search(index + 1, upper)
