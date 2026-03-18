@@ -75,6 +75,19 @@ class BracketNode(IndentationNode):
 
         next_leaf = leaf.get_next_leaf()
         if '\n' in next_leaf.prefix or '\r' in next_leaf.prefix:
+            # Implies code like:
+            # foobarbaz(
+            #           a,
+            #           b,
+            #           )
+            expected_end_indent = leaf.end_pos[1]
+            if '\t' in config.indentation:
+                self.indentation = ' ' * expected_end_indent
+            else:
+                self.indentation = None
+            self.bracket_indentation = self.indentation
+            self.type = IndentationTypes.VERTICAL_BRACKET
+        else:
             # This implies code like:
             # foobarbaz(
             #     a,
@@ -84,19 +97,6 @@ class BracketNode(IndentationNode):
                 + config.closing_bracket_hanging_indentation
             self.indentation = parent_indentation + config.indentation
             self.type = IndentationTypes.HANGING_BRACKET
-        else:
-            # Implies code like:
-            # foobarbaz(
-            #           a,
-            #           b,
-            #           )
-            expected_end_indent = leaf.end_pos[1]
-            if '\t' in config.indentation:
-                self.indentation = None
-            else:
-                self.indentation = ' ' * expected_end_indent
-            self.bracket_indentation = self.indentation
-            self.type = IndentationTypes.VERTICAL_BRACKET
 
         if in_suite_introducer and parent.type == IndentationTypes.SUITE \
                 and self.indentation == parent_indentation + config.indentation:
