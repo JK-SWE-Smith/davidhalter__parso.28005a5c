@@ -762,40 +762,30 @@ class _FutureImportRule(SyntaxRule):
 
 
 @ErrorFinder.register_rule(type='star_expr')
+@ErrorFinder.register_rule(type='star_expr')
 class _StarExprRule(SyntaxRule):
-    message_iterable_unpacking = "iterable unpacking cannot be used in comprehension"
+    message_iterable_unpacking = (
+        'iterable unpacking cannot be used in comprehension')
 
     def is_issue(self, node):
-        def check_delete_starred(node):
-            while node.parent is not None:
-                node = node.parent
-                if node.type == 'del_stmt':
-                    return True
-                if node.type not in (*_STAR_EXPR_PARENTS, 'atom'):
-                    return False
-            return False
-
-        if self._normalizer.version >= (3, 9):
-            ancestor = node.parent
-        else:
-            ancestor = _skip_parens_bottom_up(node)
-        # starred expression not in tuple/list/set
-        if ancestor.type not in (*_STAR_EXPR_PARENTS, 'dictorsetmaker') \
-                and not (ancestor.type == 'atom' and ancestor.children[0] != '('):
-            self.add_issue(node, message="can't use starred expression here")
-            return
-
-        if check_delete_starred(node):
-            if self._normalizer.version >= (3, 9):
-                self.add_issue(node, message="cannot delete starred")
-            else:
-                self.add_issue(node, message="can't use starred expression here")
-            return
-
-        if node.parent.type == 'testlist_comp':
-            # [*[] for a in [1]]
-            if node.parent.children[1].type in _COMP_FOR_TYPES:
-                self.add_issue(node, message=self.message_iterable_unpacking)
+        # Check if the star expression is in a comprehension's iterable part
+        # e.g., [x for x in *y] is invalid
+        ancestor = node.parent
+        while ancestor is not None:
+            if ancestor.type in _COMP_FOR_TYPES:
+                # Check if the star expr is in the iterable part (children[3])
+                # comp_for: 'for' exprlist 'in' testlist_comp [comp_iter]
+                # sync_comp_for: 'async' 'for' exprlist 'in' testlist_comp [comp_iter]
+                comp_for = ancestor
+                # The iterable is typically at index 3 (after 'for'/'async for' and exprlist)
+                if len(comp_for.children) > 3:
+                    iterable = comp_for.children[3]
+                    # Check if the star_expr is within this iterable
+                    if node.start_pos >= iterable.start_pos:
+                        return True
+                break
+            ancestor = ancestor.parent
+        return False
 
 
 @ErrorFinder.register_rule(types=_STAR_EXPR_PARENTS)
