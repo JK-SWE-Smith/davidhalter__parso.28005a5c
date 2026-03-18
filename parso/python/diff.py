@@ -301,7 +301,7 @@ class DiffParser:
                 j2 -= 1
 
             if operation == 'equal':
-                line_offset = j1 - i1
+                line_offset = j1 - i1 + 1
                 self._copy_from_old_parser(line_offset, i1 + 1, i2, j2)
             elif operation == 'replace':
                 self._parse(until_line=j2)
