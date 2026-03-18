@@ -109,17 +109,6 @@ def python_bytes_to_unicode(
         return source
 
     encoding = detect_encoding()
-    try:
-        # Cast to unicode
-        return str(source, encoding, errors)
-    except LookupError:
-        if errors == 'replace':
-            # This is a weird case that can happen if the given encoding is not
-            # a valid encoding. This usually shouldn't happen with provided
-            # encodings, but can happen if somebody uses encoding declarations
-            # like `# coding: foo-8`.
-            return str(source, 'utf-8', errors)
-        raise
 
 
 def version_info() -> Version:
