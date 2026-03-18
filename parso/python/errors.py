@@ -1026,10 +1026,6 @@ class _FStringRule(SyntaxRule):
             conversion = fstring_expr.children[3]
         else:
             conversion = children_2
-        if conversion.type == 'fstring_conversion':
-            name = conversion.children[1]
-            if name.value not in ('s', 'r', 'a'):
-                self.add_issue(name, message=self.message_conversion)
 
         format_spec = fstring_expr.children[-2]
         if format_spec.type == 'fstring_format_spec':
