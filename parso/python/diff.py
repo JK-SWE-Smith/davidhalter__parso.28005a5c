@@ -389,18 +389,6 @@ class DiffParser:
 
     def _get_old_line_stmt(self, old_line):
         leaf = self._module.get_leaf_for_position((old_line, 0), include_prefixes=True)
-
-        if _ends_with_newline(leaf):
-            leaf = leaf.get_next_leaf()
-        if leaf.get_start_pos_of_prefix()[0] == old_line:
-            node = leaf
-            while node.parent.type not in ('file_input', 'suite'):
-                node = node.parent
-
-            # Make sure that if only the `else:` line of an if statement is
-            # copied that not the whole thing is going to be copied.
-            if node.start_pos[0] >= old_line:
-                return node
         # Must be on the same line. Otherwise we need to parse that bit.
         return None
 
