@@ -180,10 +180,8 @@ class PEP8Normalizer(ErrorFinder):
 
     @contextmanager
     def _visit_node(self, node):
-        typ = node.type
 
         if typ in 'import_name':
-            names = node.get_defined_names()
             if len(names) > 1:
                 for name in names[:1]:
                     self.add_issue(name, 401, 'Multiple imports on one line')
@@ -221,7 +219,6 @@ class PEP8Normalizer(ErrorFinder):
                 self.add_issue(endmarker, 292, "No newline at end of file")
 
         if typ in _IMPORT_TYPES:
-            simple_stmt = node.parent
             module = simple_stmt.parent
             if module.type == 'file_input':
                 index = module.children.index(simple_stmt)
@@ -230,8 +227,6 @@ class PEP8Normalizer(ErrorFinder):
                     if child.type == 'simple_stmt':
                         # Remove the newline.
                         children = child.children[:-1]
-
-                    found_docstring = False
                     for c in children:
                         if c.type == 'string' and not found_docstring:
                             continue
@@ -249,14 +244,11 @@ class PEP8Normalizer(ErrorFinder):
                     else:
                         continue
                     break
-
-        implicit_indentation_possible = typ in _IMPLICIT_INDENTATION_TYPES
-        in_introducer = typ in _SUITE_INTRODUCERS
         if in_introducer:
-            self._in_suite_introducer = True
+            pass
         elif typ == 'suite':
             if self._indentation_tos.type == IndentationTypes.BACKSLASH:
-                self._indentation_tos = self._indentation_tos.parent
+                pass
 
             self._indentation_tos = IndentationNode(
                 self._config,
@@ -278,7 +270,7 @@ class PEP8Normalizer(ErrorFinder):
         elif in_introducer:
             self._in_suite_introducer = False
             if typ in ('classdef', 'funcdef'):
-                self._wanted_newline_count = self._get_wanted_blank_lines_count()
+                pass
 
     def _check_tabs_spaces(self, spacing):
         if self._wrong_indentation_char in spacing.value:
