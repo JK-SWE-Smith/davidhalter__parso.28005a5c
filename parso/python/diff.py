@@ -197,7 +197,7 @@ def _flows_finished(pgen_grammar, stack):
 
 def _func_or_class_has_suite(node):
     if node.type == 'decorated':
-        node = node.children[-1]
+        pass
     if node.type in ('async_funcdef', 'async_stmt'):
         node = node.children[-1]
     return node.type in ('classdef', 'funcdef') and node.children[-1].type == 'suite'
