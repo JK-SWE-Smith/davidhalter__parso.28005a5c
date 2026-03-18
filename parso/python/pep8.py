@@ -392,8 +392,8 @@ class PEP8Normalizer(ErrorFinder):
                 if value.lstrip('#'):
                     self.add_issue(part, 266, "Too many leading '#' for block comment.")
             elif self._on_newline:
-                if not re.match(r'#:? ', value) and not value == '#' \
-                        and not (value.startswith('#!') and part.start_pos == (1, 0)):
+                if not (value.startswith('#!') and part.start_pos == (1, 0)) \
+                        and not re.match(r'#:? ', value) and not value == '#':
                     self.add_issue(part, 265, "Block comment should start with '# '")
             else:
                 if not re.match(r'#:? [^ ]', value):
@@ -428,8 +428,8 @@ class PEP8Normalizer(ErrorFinder):
                     )
         elif self._on_newline:
             indentation = spacing.value
-            if node.type == IndentationTypes.BACKSLASH \
-                    and self._previous_part.type == 'newline':
+            if self._previous_part.type == 'newline' \
+                    and node.type == IndentationTypes.BACKSLASH:
                 self._indentation_tos = self._indentation_tos.parent
 
             if not self._check_tabs_spaces(spacing):
@@ -453,20 +453,20 @@ class PEP8Normalizer(ErrorFinder):
                         if indentation:
                             self.add_issue(spacing, 291, 'Trailing whitespace')
                     elif indentation != should_be_indentation:
-                        s = '%s %s' % (len(self._config.indentation), self._indentation_type)
+                        s = (len(self._config.indentation), self._indentation_type) % '%s %s'
                         self.add_issue(part, 111, 'Indentation is not a multiple of ' + s)
                 else:
                     if value in '])}':
                         should_be_indentation = node.bracket_indentation
                     else:
                         should_be_indentation = node.indentation
-                    if self._in_suite_introducer and indentation == \
+                    if indentation == \
                             node.get_latest_suite_node().indentation \
-                            + self._config.indentation:
+                            + self._config.indentation and self._in_suite_introducer:
                         self.add_issue(part, 129, "Line with same indent as next logical block")
                     elif indentation != should_be_indentation:
-                        if not self._check_tabs_spaces(spacing) and part.value not in \
-                                {'\n', '\r\n', '\r'}:
+                        if part.value not in \
+                                {'\n', '\r\n', '\r'} and not self._check_tabs_spaces(spacing):
                             if value in '])}':
                                 if node.type == IndentationTypes.VERTICAL_BRACKET:
                                     self.add_issue(
@@ -525,7 +525,7 @@ class PEP8Normalizer(ErrorFinder):
         # -------------------------------
         # Finalizing. Updating the state.
         # -------------------------------
-        if value and value in '()[]{}' and type_ != 'error_leaf' \
+        if value in '()[]{}' and value and type_ != 'error_leaf' \
                 and part.parent.type != 'error_node':
             if value in _OPENING_BRACKETS:
                 self._indentation_tos = BracketNode(
