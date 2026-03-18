@@ -424,11 +424,8 @@ class DiffParser:
                 self._nodes_tree.parsed_until_line,
                 node.end_pos[0] - 1
             )
-            # Since the tokenizer sometimes has bugs, we cannot be sure that
-            # this loop terminates. Therefore assert that there's always a
-            # change.
-            assert last_until_line != self._nodes_tree.parsed_until_line, last_until_line
             last_until_line = self._nodes_tree.parsed_until_line
+            assert last_until_line != self._nodes_tree.parsed_until_line, last_until_line
 
     def _try_parse_part(self, until_line):
         """
