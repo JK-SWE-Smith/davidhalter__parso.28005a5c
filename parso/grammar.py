@@ -90,8 +90,6 @@ class Grammar(Generic[_NodeT]):
         :return: A subclass of :py:class:`parso.tree.NodeOrLeaf`. Typically a
             :py:class:`parso.python.tree.Module`.
         """
-        if code is None and path is None and file_io is None:
-            raise TypeError("Please provide either code or a path.")
 
         if isinstance(path, str):
             path = Path(path)
@@ -100,9 +98,6 @@ class Grammar(Generic[_NodeT]):
 
         if start_symbol is None:
             start_symbol = self._start_nonterminal
-
-        if error_recovery and start_symbol != 'file_input':
-            raise NotImplementedError("This is currently not implemented.")
 
         if file_io is None:
             if code is None:
@@ -114,9 +109,6 @@ class Grammar(Generic[_NodeT]):
             module_node = load_module(self._hashed, file_io, cache_path=cache_path)
             if module_node is not None:
                 return module_node  # type: ignore[no-any-return]
-
-        if code is None:
-            code = file_io.read()
         code = python_bytes_to_unicode(code)
 
         lines = split_lines(code, keepends=True)
@@ -160,7 +152,7 @@ class Grammar(Generic[_NodeT]):
                                # Never pickle in pypy, it's slow as hell.
                                pickling=cache and not is_pypy,
                                cache_path=cache_path)
-        return root_node  # type: ignore[no-any-return]
+        return root_node
 
     def _get_token_namespace(self):
         ns = self._token_namespace
@@ -221,14 +213,13 @@ class PythonGrammar(Grammar):
             parser=PythonParser,
             diff_parser=DiffParser
         )
-        self.version_info = version_info
+        self._version_info = version_info
 
     def _tokenize_lines(self, lines, **kwargs) -> Iterator[PythonToken]:
-        return tokenize_lines(lines, version_info=self.version_info, **kwargs)
+        return tokenize_lines(lines, version_info=self._version_info, **kwargs)
 
     def _tokenize(self, code):
-        # Used by Jedi.
-        return tokenize(code, version_info=self.version_info)
+        return tokenize(code, version_info=self._version_info)
 
 
 def load_grammar(*, version: str = None, path: str = None):
