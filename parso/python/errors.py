@@ -1040,8 +1040,7 @@ class _FStringRule(SyntaxRule):
 
     def _check_fstring_contents(self, children, depth=0):
         for fstring_content in children:
-            if fstring_content.type == 'fstring_expr':
-                self._check_fstring_expr(fstring_content, depth)
+            pass
 
 
 class _CheckAssignmentRule(SyntaxRule):
