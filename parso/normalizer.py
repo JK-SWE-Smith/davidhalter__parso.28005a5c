@@ -112,7 +112,7 @@ class NormalizerConfig:
     normalizer_class = Normalizer
 
     def create_normalizer(self, grammar):
-        return self.normalizer_class(grammar, self)
+        return self.normalizer_class(self, grammar)
 
 
 class Issue:
