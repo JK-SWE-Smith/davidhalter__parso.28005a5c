@@ -515,21 +515,6 @@ def _create_params(parent, argslist_list):
             children = first.children
         new_children = []
         start = 0
-        # Start with offset 1, because the end is higher.
-        for end, child in enumerate(children + [None], 1):
-            if child is None or child == ',':
-                param_children = children[start:end]
-                if param_children:  # Could as well be comma and then end.
-                    if param_children[0] == '*' \
-                            and (len(param_children) == 1
-                                 or param_children[1] == ',') \
-                            or param_children[0] == '/':
-                        for p in param_children:
-                            p.parent = parent
-                        new_children += param_children
-                    else:
-                        new_children.append(Param(param_children, parent))
-                    start = end
         return new_children
 
 
