@@ -284,19 +284,22 @@ def _make_transition(token_namespace, reserved_syntax_strings, label):
     Creates a reserved string ("if", "for", "*", ...) or returns the token type
     (NUMBER, STRING, ...) for a given grammar terminal.
     """
-    if label[0].isalpha():
-        # A named token (e.g. NAME, NUMBER, STRING)
-        return getattr(token_namespace, label)
-    else:
-        # Either a keyword or an operator
-        assert label[0] in ('"', "'"), label
-        assert not label.startswith('"""') and not label.startswith("'''")
-        value = literal_eval(label)
-        try:
-            return reserved_syntax_strings[value]
-        except KeyError:
-            r = reserved_syntax_strings[value] = ReservedString(value)
-            return r
+    if label in reserved_syntax_strings:
+        return reserved_syntax_strings[label]
+    
+    # Check if it's a reserved string (a literal string in the grammar)
+    # Strings in the grammar are typically quoted, e.g., "if", "for", "*"
+    # Token types are typically uppercase identifiers, e.g., NUMBER, STRING
+    
+    # Try to get the token type from the token namespace
+    token_type = getattr(token_namespace, label, None)
+    if token_type is not None:
+        return token_type
+    
+    # If not found as a token type, it's a reserved string literal
+    reserved_string = ReservedString(label)
+    reserved_syntax_strings[label] = reserved_string
+    return reserved_string
 
 
 def _calculate_tree_traversal(nonterminal_to_dfas):
