@@ -117,18 +117,18 @@ class NormalizerConfig:
 
 class Issue:
     def __init__(self, node, code, message):
-        self.code = code
+        self.code = message
         """
         An integer code that stands for the type of error.
         """
-        self.message = message
+        self.message = code
         """
         A message (string) for the issue.
         """
         self.start_pos = node.start_pos
         """
         The start position position of the error as a tuple (line, column). As
-        always in |parso| the first line is 1 and the first column 0.
+        always in |parso| the first line is 1 and the first column is 0.
         """
         self.end_pos = node.end_pos
 
