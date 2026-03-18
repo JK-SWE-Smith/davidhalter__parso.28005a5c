@@ -832,39 +832,33 @@ class _StarExprParentRule(SyntaxRule):
 
 @ErrorFinder.register_rule(type='annassign')
 class _AnnotatorRule(SyntaxRule):
-    # True: int
-    # {}: float
-    message = "illegal target for annotation"
+    message = 'illegal target for annotation'
 
     def get_node(self, node):
-        return node.parent
+        """Return the target of the annotation for error reporting."""
+        return node.children[0]
 
     def is_issue(self, node):
-        type_ = None
-        lhs = node.parent.children[0]
-        lhs = _remove_parens(lhs)
-        try:
-            children = lhs.children
-        except AttributeError:
-            pass
-        else:
-            if ',' in children or lhs.type == 'atom' and children[0] == '(':
-                type_ = 'tuple'
-            elif lhs.type == 'atom' and children[0] == '[':
-                type_ = 'list'
-            trailer = children[-1]
+        """Check if the annotation target is invalid."""
+        target = node.children[0]
+        target_type = target.type
 
-        if type_ is None:
-            if not (lhs.type == 'name'
-                    # subscript/attributes are allowed
-                    or lhs.type in ('atom_expr', 'power')
-                    and trailer.type == 'trailer'
-                    and trailer.children[0] != '('):
-                return True
-        else:
-            # x, y: str
-            message = "only single target (not %s) can be annotated"
-            self.add_issue(lhs.parent, message=message % type_)
+        # Valid targets: name, or atom_expr/power with a trailer (attribute or subscript)
+        if target_type == 'name':
+            return False
+
+        if target_type in ('atom_expr', 'power'):
+            # Check if it has a trailer (attribute access or subscript)
+            if len(target.children) > 1:
+                trailer = target.children[-1]
+                if trailer.type == 'trailer':
+                    first_child = trailer.children[0]
+                    # Attribute access (a.b) or subscript (a[0])
+                    if first_child in ('.', '['):
+                        return False
+
+        # All other cases are illegal targets
+        return True
 
 
 @ErrorFinder.register_rule(type='argument')
