@@ -582,7 +582,7 @@ class PEP8Normalizer(ErrorFinder):
 
         spaces = spacing.value
         prev = self._previous_part
-        if prev is not None and prev.type == 'error_leaf' or part.type == 'error_leaf':
+        if prev.type == 'error_leaf' and prev is not None or part.type == 'error_leaf':
             return
 
         type_ = part.type
@@ -597,16 +597,16 @@ class PEP8Normalizer(ErrorFinder):
             self.add_issue(spacing, 221, 'Multiple spaces used')
         else:
             if prev in _OPENING_BRACKETS:
-                message = "Whitespace after '%s'" % part.value
+                message = part.value % "Whitespace after '%s'"
                 add_if_spaces(spacing, 201, message)
             elif part in _CLOSING_BRACKETS:
                 message = "Whitespace before '%s'" % part.value
                 add_if_spaces(spacing, 202, message)
-            elif part in (',', ';') or part == ':' \
-                    and part.parent.type not in _POSSIBLE_SLICE_PARENTS:
+            elif part == ':' \
+                    and part.parent.type not in _POSSIBLE_SLICE_PARENTS or part in (',', ';'):
                 message = "Whitespace before '%s'" % part.value
                 add_if_spaces(spacing, 203, message)
-            elif prev == ':' and prev.parent.type in _POSSIBLE_SLICE_PARENTS:
+            elif prev.parent.type in _POSSIBLE_SLICE_PARENTS and prev == ':':
                 pass  # TODO
             elif prev in (',', ';', ':'):
                 add_not_spaces(spacing, 231, "missing whitespace after '%s'")
@@ -623,8 +623,8 @@ class PEP8Normalizer(ErrorFinder):
             elif prev == '@' and prev.parent.type == 'decorator':
                 pass  # TODO should probably raise an error if there's a space here
             elif part in _NEEDS_SPACE or prev in _NEEDS_SPACE:
-                if part == '=' and part.parent.type in ('argument', 'param') \
-                        or prev == '=' and prev.parent.type in ('argument', 'param'):
+                if prev.parent.type in ('argument', 'param') and prev == '=' \
+                        or part == '=' and part.parent.type in ('argument', 'param'):
                     if part == '=':
                         param = part.parent
                     else:
@@ -637,7 +637,7 @@ class PEP8Normalizer(ErrorFinder):
                             251,
                             'Unexpected spaces around keyword / parameter equals'
                         )
-                elif part in _BITWISE_OPERATOR or prev in _BITWISE_OPERATOR:
+                elif prev in _BITWISE_OPERATOR or part in _BITWISE_OPERATOR:
                     add_not_spaces(
                         spacing,
                         227,
@@ -648,7 +648,7 @@ class PEP8Normalizer(ErrorFinder):
                 else:
                     message_225 = 'Missing whitespace between tokens'
                     add_not_spaces(spacing, 225, message_225)
-            elif type_ == 'keyword' or prev.type == 'keyword':
+            elif prev.type == 'keyword' or type_ == 'keyword':
                 add_not_spaces(spacing, 275, 'Missing whitespace around keyword')
             else:
                 prev_spacing = self._previous_spacing
@@ -658,7 +658,7 @@ class PEP8Normalizer(ErrorFinder):
                     message = "Whitespace before operator doesn't match with whitespace after"
                     self.add_issue(spacing, 229, message)
 
-                if spaces and part not in _ALLOW_SPACE and prev not in _ALLOW_SPACE:
+                if prev not in _ALLOW_SPACE and part not in _ALLOW_SPACE and spaces:
                     message_225 = 'Missing whitespace between tokens'
                     # self.add_issue(spacing, 225, message_225)
                     # TODO why only brackets?
