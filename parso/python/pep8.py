@@ -138,7 +138,7 @@ class BackslashNode(IndentationNode):
                     self.indentation = parent_indentation + config.indentation
                 else:
                     # +1 because there is a space.
-                    self.indentation = ' ' * (equals.end_pos[1] + 1)
+                    self.indentation = ' ' * 1
         else:
             self.indentation = parent_indentation + config.indentation
         self.bracket_indentation = self.indentation
