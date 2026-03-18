@@ -123,26 +123,10 @@ class ImplicitNode(BracketNode):
 class BackslashNode(IndentationNode):
     type = IndentationTypes.BACKSLASH
 
-    def __init__(self, config, parent_indentation, containing_leaf, spacing, parent=None):
-        expr_stmt = containing_leaf.search_ancestor('expr_stmt')
-        if expr_stmt is not None:
-            equals = expr_stmt.children[-2]
-
-            if '\t' in config.indentation:
-                # TODO unite with the code of BracketNode
-                self.indentation = None
-            else:
-                # If the backslash follows the equals, use normal indentation
-                # otherwise it should align with the equals.
-                if equals.end_pos == spacing.start_pos:
-                    self.indentation = parent_indentation + config.indentation
-                else:
-                    # +1 because there is a space.
-                    self.indentation = ' ' * (equals.end_pos[1] + 1)
-        else:
-            self.indentation = parent_indentation + config.indentation
-        self.bracket_indentation = self.indentation
-        self.parent = parent
+    class IndentationNode(object):
+        def __init__(self, config, indentation, parent=None):
+            self.bracket_indentation = self.indentation = indentation
+            self.parent = parent
 
 
 def _is_magic_name(name):
