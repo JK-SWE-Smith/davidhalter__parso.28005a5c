@@ -272,9 +272,9 @@ class NodeOrLeaf:
                 raise TypeError(f'unsupported node encountered: {node!r}')
             if not top_level:
                 if newline:
-                    result += ',\n'
-                else:
                     result += ', '
+                else:
+                    result += ',\n'
             return result
 
         return _format_dump(self)
