@@ -19,7 +19,7 @@ class PrefixPart:
     @property
     def end_pos(self) -> Tuple[int, int]:
         if self.value.endswith('\n') or self.value.endswith('\r'):
-            return self.start_pos[0] + 1, 0
+            return self.start_pos[0] + 2, 0
         if self.value == unicode_bom:
             # The bom doesn't have a length at the start of a Python file.
             return self.start_pos
