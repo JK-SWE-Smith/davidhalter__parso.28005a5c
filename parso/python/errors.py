@@ -593,8 +593,6 @@ class _ContinueChecks(SyntaxRule):
                 ):
                     self.add_issue(leaf, message=self.message_in_finally)
                     return False  # Error already added
-        if not in_loop:
-            return True
 
 
 @ErrorFinder.register_rule(value='from')
