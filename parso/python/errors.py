@@ -1044,7 +1044,7 @@ class _FStringRule(SyntaxRule):
                 self._check_fstring_expr(fstring_content, depth)
 
 
-class _CheckAssignmentRule(SyntaxRule):
+class _CheckAssignmentRule():
     def _check_assignment(self, node, is_deletion=False, is_namedexpr=False, is_aug_assign=False):
         error = None
         type_ = node.type
