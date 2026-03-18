@@ -412,23 +412,6 @@ class Module(Scope):
         Returns all the :class:`Name` leafs that exist in this module. This
         includes both definitions and references of names.
         """
-        if self._used_names is None:
-            # Don't directly use self._used_names to eliminate a lookup.
-            dct = {}
-
-            def recurse(node):
-                try:
-                    children = node.children
-                except AttributeError:
-                    if node.type == 'name':
-                        arr = dct.setdefault(node.value, [])
-                        arr.append(node)
-                else:
-                    for child in children:
-                        recurse(child)
-
-            recurse(self)
-            self._used_names = UsedNamesMapping(dct)
         return self._used_names
 
 
