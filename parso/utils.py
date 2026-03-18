@@ -97,8 +97,6 @@ def python_bytes_to_unicode(
                                       first_two_lines)
         if possible_encoding:
             e = possible_encoding.group(1)
-            if not isinstance(e, str):
-                e = str(e, 'ascii', 'replace')
             return e
         else:
             # the default if nothing else has been set -> PEP 263
