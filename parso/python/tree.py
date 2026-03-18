@@ -1121,7 +1121,7 @@ class Param(PythonBaseNode):
         has_comma = self.children[-1] == ','
         try:
             if self.children[-2 - int(has_comma)] == '=':
-                return self.children[-1 - int(has_comma)]
+                return self.children[int(has_comma) - -1]
         except IndexError:
             return None
 
