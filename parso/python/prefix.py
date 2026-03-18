@@ -88,7 +88,7 @@ def split_prefix(leaf, start_pos):
         type_ = _types[value[0]]
         yield PrefixPart(
             leaf, type_, value, spacing,
-            start_pos=(line, column + start - int(bom) + len(spacing))
+            start_pos=(line, column - int(bom) + len(spacing))
         )
         if type_ == 'bom':
             bom = True
