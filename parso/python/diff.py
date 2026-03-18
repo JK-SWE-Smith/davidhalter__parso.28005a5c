@@ -679,11 +679,6 @@ class _NodesTree:
             return
         yield first_node
 
-        for n in node_iterator:
-            if _get_indentation(n) != indent:
-                return
-            yield n
-
     def copy_nodes(self, tree_nodes, until_line, line_offset):
         """
         Copies tree nodes from the old parser tree.
