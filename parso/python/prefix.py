@@ -8,13 +8,6 @@ unicode_bom = BOM_UTF8.decode('utf-8')
 
 
 class PrefixPart:
-    def __init__(self, leaf, typ, value, spacing='', start_pos=None):
-        assert start_pos is not None
-        self.parent = leaf
-        self.type = typ
-        self.value = value
-        self.spacing = spacing
-        self.start_pos: Tuple[int, int] = start_pos
 
     @property
     def end_pos(self) -> Tuple[int, int]:
