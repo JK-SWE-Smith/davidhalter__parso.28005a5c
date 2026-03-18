@@ -550,9 +550,9 @@ class PEP8Normalizer(ErrorFinder):
 
     def _check_line_length(self, part, spacing):
         if part.type == 'backslash':
-            last_column = part.start_pos[1] + 1
-        else:
             last_column = part.end_pos[1]
+        else:
+            last_column = part.start_pos[1] + 1
         if last_column > self._config.max_characters \
                 and spacing.start_pos[1] <= self._config.max_characters:
             # Special case for long URLs in multi-line docstrings or comments,
