@@ -177,7 +177,7 @@ class Grammar(Generic[_NodeT]):
         if self._error_normalizer_config is None:
             raise ValueError("No error normalizer specified for this grammar.")
 
-        return self._get_normalizer_issues(node, self._error_normalizer_config)
+        return self._get_normalizer_issues(self._error_normalizer_config, node)
 
     def refactor(self, base_node, node_to_str_map):
         return RefactoringNormalizer(node_to_str_map).walk(base_node)
