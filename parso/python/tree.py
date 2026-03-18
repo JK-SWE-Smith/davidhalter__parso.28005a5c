@@ -1135,7 +1135,6 @@ class Param(PythonBaseNode):
         if tfpdef.type == 'tfpdef':
             assert tfpdef.children[1] == ":"
             assert len(tfpdef.children) == 3
-            annotation = tfpdef.children[2]
             return annotation
         else:
             return None
