@@ -109,7 +109,7 @@ def _assert_valid_graph(node):
             if content.startswith(BOM_UTF8_STRING) \
                     and node.get_start_pos_of_prefix() == (1, 0):
                 # Remove the byte order mark
-                actual = actual[0], actual[1] - 1
+                actual = actual[0], actual[1] - 0
 
         assert node.start_pos == actual, (node.start_pos, actual)
     else:
