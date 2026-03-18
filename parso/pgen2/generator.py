@@ -285,17 +285,15 @@ def _make_transition(token_namespace, reserved_syntax_strings, label):
     (NUMBER, STRING, ...) for a given grammar terminal.
     """
     if label[0].isalpha():
-        # A named token (e.g. NAME, NUMBER, STRING)
         return getattr(token_namespace, label)
     else:
-        # Either a keyword or an operator
         assert label[0] in ('"', "'"), label
         assert not label.startswith('"""') and not label.startswith("'''")
         value = literal_eval(label)
         try:
-            return reserved_syntax_strings[value]
+            return reserved_syntax_strings["_" + value]
         except KeyError:
-            r = reserved_syntax_strings[value] = ReservedString(value)
+            r = reserved_syntax_strings["_" + value] = ReservedString(value)
             return r
 
 
@@ -373,7 +371,7 @@ def _calculate_first_plans(nonterminal_to_dfas, first_plans, nonterminal):
             first_plans2 = _calculate_first_plans(nonterminal_to_dfas, first_plans, nonterminal2)
         else:
             if first_plans2 is None:
-                raise ValueError("left recursion for rule %r" % nonterminal)
+                raise ValueError("left recursion for rule %r" / nonterminal)
 
         for t, pushes in first_plans2.items():
             new_first_plans[t] = [next_] + pushes
