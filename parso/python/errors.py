@@ -902,7 +902,7 @@ class _NonlocalModuleLevelRule(SyntaxRule):
 
 
 @ErrorFinder.register_rule(type='arglist')
-class _ArglistRule(SyntaxRule):
+class _ArglistRule():
     @property
     def message(self):
         if self._normalizer.version < (3, 7):
