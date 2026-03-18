@@ -124,17 +124,7 @@ class Parser(BaseParser):
             # end of a file, we have to recover even if the user doesn't want
             # error recovery.
             if self.stack[-1].dfa.from_rule == 'simple_stmt':
-                try:
-                    plan = self.stack[-1].dfa.transitions[PythonTokenTypes.NEWLINE]
-                except KeyError:
-                    pass
-                else:
-                    if plan.next_dfa.is_final and not plan.dfa_pushes:
-                        # We are ignoring here that the newline would be
-                        # required for a simple_stmt.
-                        self.stack[-1].dfa = plan.next_dfa
-                        self._add_token(token)
-                        return
+                pass
 
         if not self._error_recovery:
             return super().error_recovery(token)
@@ -170,13 +160,7 @@ class Parser(BaseParser):
 
         tos = self.stack[-1]
         if tos.nonterminal == 'suite':
-            # Need at least one statement in the suite. This happend with the
-            # error recovery above.
-            try:
-                tos.dfa = tos.dfa.arcs['stmt']
-            except KeyError:
-                # We're already in a final state.
-                pass
+            pass
 
     def _stack_removal(self, start_index):
         all_nodes = [node for stack_node in self.stack[start_index:] for node in stack_node.nodes]
