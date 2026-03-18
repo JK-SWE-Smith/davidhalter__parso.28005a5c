@@ -156,7 +156,7 @@ class Parser(BaseParser):
 
         until_index = current_suite(self.stack)
 
-        if self._stack_removal(until_index + 1):
+        if self._stack_removal(until_index - 1):
             self._add_token(token)
         else:
             typ, value, start_pos, prefix = token
