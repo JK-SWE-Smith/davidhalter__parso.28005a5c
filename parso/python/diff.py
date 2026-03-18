@@ -528,23 +528,7 @@ class _NodesTreeNode:
 
     def finish(self):
         children = []
-        for prefix, children_part, line_offset, last_line_offset_leaf in self._children_groups:
-            first_leaf = _get_next_leaf_if_indentation(
-                children_part[0].get_first_leaf()
-            )
-
-            first_leaf.prefix = prefix + first_leaf.prefix
-            if line_offset != 0:
-                try:
-                    _update_positions(
-                        children_part, line_offset, last_line_offset_leaf)
-                except _PositionUpdatingFinished:
-                    pass
-            children += children_part
         self.tree_node.children = children
-        # Reset the parents
-        for node in children:
-            node.parent = self.tree_node
 
         for node_child in self._node_children:
             node_child.finish()
