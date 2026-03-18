@@ -815,7 +815,6 @@ class _StarExprParentRule(SyntaxRule):
             return is_definition(node, ancestor.parent)
 
         if is_definition(node, node.parent):
-            args = [c for c in node.children if c != ',']
             starred = [c for c in args if c.type == 'star_expr']
             if len(starred) > 1:
                 if self._normalizer.version < (3, 9):
@@ -826,7 +825,6 @@ class _StarExprParentRule(SyntaxRule):
             elif starred:
                 count = args.index(starred[0])
                 if count >= 256:
-                    message = "too many expressions in star-unpacking assignment"
                     self.add_issue(starred[0], message=message)
 
 
