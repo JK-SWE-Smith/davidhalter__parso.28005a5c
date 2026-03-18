@@ -236,14 +236,15 @@ def _is_argument_comprehension(argument):
 
 
 def _any_fstring_error(version, node):
-    if version < (3, 9) or node is None:
-        return False
-    if node.type == "error_node":
-        return any(child.type == "fstring_start" for child in node.children)
-    elif node.type == "fstring":
-        return True
-    else:
-        return node.search_ancestor("fstring")
+    """
+    Check if the node is related to an f-string.
+    Returns True if the error is related to an f-string.
+    """
+    while node is not None:
+        if node.type == 'fstring':
+            return True
+        node = node.parent
+    return False
 
 
 class _Context:
