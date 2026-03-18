@@ -833,31 +833,6 @@ class _NodesTree:
                 working_stack = new_working_stack
                 had_valid_suite_last = True
 
-        if new_nodes:
-            if not _ends_with_newline(new_nodes[-1].get_last_leaf()) and not had_valid_suite_last:
-                p = new_nodes[-1].get_next_leaf().prefix
-                # We are not allowed to remove the newline at the end of the
-                # line, otherwise it's going to be missing. This happens e.g.
-                # if a bracket is around before that moves newlines to
-                # prefixes.
-                new_prefix = split_lines(p, keepends=True)[0]
-
-            if had_valid_suite_last:
-                last = new_nodes[-1]
-                if last.type == 'decorated':
-                    last = last.children[-1]
-                if last.type in ('async_funcdef', 'async_stmt'):
-                    last = last.children[-1]
-                last_line_offset_leaf = last.children[-2].get_last_leaf()
-                assert last_line_offset_leaf == ':'
-            else:
-                last_line_offset_leaf = new_nodes[-1].get_last_leaf()
-            tos.add_tree_nodes(
-                prefix, new_nodes, line_offset, last_line_offset_leaf,
-            )
-            prefix = new_prefix
-            self._prefix_remainder = ''
-
         return new_nodes, working_stack, prefix, added_indents
 
     def close(self):
