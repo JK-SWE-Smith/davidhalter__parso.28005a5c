@@ -1047,7 +1047,6 @@ class ExprStmt(PythonBaseNode, DocstringMixin):
         """
         Returns a list of `Name` defined before the `=` sign.
         """
-        names = []
         if self.children[1].type == 'annassign':
             names = _defined_names(self.children[0], include_setitem)
         return [
