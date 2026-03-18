@@ -214,9 +214,6 @@ def _create_token_collection(version_info):
         for quote in '"', "'":
             single_quoted.add(t + quote)
 
-        for quote in '"""', "'''":
-            triple_quoted.add(t + quote)
-
     for t in fstring_prefixes:
         for quote in all_quotes:
             fstring_pattern_map[t + quote] = quote

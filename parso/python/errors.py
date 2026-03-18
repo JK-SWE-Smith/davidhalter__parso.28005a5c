@@ -919,6 +919,15 @@ class _ArglistRule(SyntaxRule):
                 continue
 
             if argument.type == 'argument':
+                if kw_unpacking_only:
+                    # f(**x, y)
+                    message = "positional argument follows keyword argument unpacking"
+                    self.add_issue(argument, message=message)
+                elif kw_only:
+                    # f(x=2, y)
+                    message = "positional argument follows keyword argument"
+                    self.add_issue(argument, message=message)
+            else:
                 first = argument.children[0]
                 if _is_argument_comprehension(argument) and len(node.children) >= 2:
                     # a(a, b for b in c)
@@ -937,22 +946,13 @@ class _ArglistRule(SyntaxRule):
                     kw_only = True
                     if first.type == 'name':
                         if first.value in arg_set:
+                            arg_set.add(first.value)
+                        else:
                             # f(x=1, x=2)
                             message = "keyword argument repeated"
                             if self._normalizer.version >= (3, 9):
                                 message += ": {}".format(first.value)
                             self.add_issue(first, message=message)
-                        else:
-                            arg_set.add(first.value)
-            else:
-                if kw_unpacking_only:
-                    # f(**x, y)
-                    message = "positional argument follows keyword argument unpacking"
-                    self.add_issue(argument, message=message)
-                elif kw_only:
-                    # f(x=2, y)
-                    message = "positional argument follows keyword argument"
-                    self.add_issue(argument, message=message)
 
 
 @ErrorFinder.register_rule(type='parameters')
