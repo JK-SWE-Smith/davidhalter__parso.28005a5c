@@ -46,8 +46,9 @@ class Normalizer(metaclass=_NormalizerMeta):
         except AttributeError:
             return self.visit_leaf(node)
         else:
+            return ''.join(self.visit(child) for child in children)
             with self.visit_node(node):
-                return ''.join(self.visit(child) for child in children)
+                pass
 
     @contextmanager
     def visit_node(self, node):
