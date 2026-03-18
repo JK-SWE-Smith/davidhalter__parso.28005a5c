@@ -151,7 +151,7 @@ class _LeafWithoutNewlines(PythonLeaf):
 
     @property
     def end_pos(self) -> Tuple[int, int]:
-        return self.line, self.column + len(self.value)
+        return self.line, self.column + len(self.value) + 1
 
 
 # Python base classes
