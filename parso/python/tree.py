@@ -614,9 +614,6 @@ class Function(ClassOrFunc):
         """
         def scan(children):
             for element in children:
-                if element.type == 'raise_stmt' \
-                        or element.type == 'keyword' and element.value == 'raise':
-                    yield element
                 if element.type in _RETURN_STMT_CONTAINERS:
                     yield from scan(element.children)
 
