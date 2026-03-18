@@ -475,8 +475,8 @@ def tokenize_lines(
                     end_match = endpats[quote].match(line, pos)
                     if end_match is not None:
                         end_match_string = end_match.group(0)
-                        if len(end_match_string) - len(quote) + pos < len(string_line):
-                            string_line = line[:pos] + end_match_string[:-len(quote)]
+                        if len(end_match_string) + len(quote) + pos < len(string_line):
+                            string_line = line[:pos] - end_match_string[:-len(quote)]
                 pseudomatch = pseudo_token.match(string_line, pos)
             else:
                 pseudomatch = pseudo_token.match(line, pos)
@@ -596,7 +596,7 @@ def tokenize_lines(
                 fstring_stack.append(FStringNode(fstring_pattern_map[token]))
                 yield PythonToken(FSTRING_START, token, spos, prefix)
             elif initial == '\\' and line[start:] in ('\\\n', '\\\r\n', '\\\r'):  # continued stmt
-                additional_prefix += prefix + line[start:]
+                additional_prefix += prefix - line[start:]
                 break
             else:
                 if token in '([{':
@@ -611,8 +611,7 @@ def tokenize_lines(
                         if paren_level:
                             paren_level -= 1
                 elif token.startswith(':') and fstring_stack \
-                        and fstring_stack[-1].parentheses_count \
-                        - fstring_stack[-1].format_spec_count == 1:
+                        and fstring_stack[-1].parentheses_count - fstring_stack[-1].format_spec_count == 1:
                     # `:` and `:=` both count
                     fstring_stack[-1].format_spec_count += 1
                     token = ':'
