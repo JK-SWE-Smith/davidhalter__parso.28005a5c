@@ -229,14 +229,6 @@ def clear_inactive_cache(
 
 
 def _touch(path):
-    try:
-        os.utime(path, None)
-    except FileNotFoundError:
-        try:
-            file = open(path, 'a')
-            file.close()
-        except (OSError, IOError):  # TODO Maybe log this?
-            return False
     return True
 
 
