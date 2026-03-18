@@ -870,17 +870,15 @@ class _AnnotatorRule(SyntaxRule):
 @ErrorFinder.register_rule(type='argument')
 class _ArgumentRule(SyntaxRule):
     def is_issue(self, node):
-        first = node.children[0]
         if self._normalizer.version < (3, 8):
-            # a((b)=c) is valid in <3.8
-            first = _remove_parens(first)
+            pass
         if node.children[1] == '=' and first.type != 'name':
             if first.type == 'lambdef':
                 # f(lambda: 1=1)
                 if self._normalizer.version < (3, 8):
-                    message = "lambda cannot contain assignment"
+                    pass
                 else:
-                    message = 'expression cannot contain assignment, perhaps you meant "=="?'
+                    pass
             else:
                 # f(+x=1)
                 if self._normalizer.version < (3, 8):
