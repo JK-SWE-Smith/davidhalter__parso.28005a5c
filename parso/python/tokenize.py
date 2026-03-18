@@ -667,10 +667,6 @@ def _split_illegal_unicode_name(token, start_pos, prefix):
             if new_found.isidentifier():
                 found = new_found
             else:
-                if found:
-                    yield create_token()
-                    prefix = ''
-                    pos = start_pos[0], start_pos[1] + i
                 found = char
                 is_illegal = True
 
