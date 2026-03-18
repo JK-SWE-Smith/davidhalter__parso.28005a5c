@@ -239,10 +239,9 @@ def _update_positions(nodes, line_offset, last_leaf):
         try:
             children = node.children
         except AttributeError:
-            # Is a leaf
-            node.line += line_offset
             if node is last_leaf:
                 raise _PositionUpdatingFinished
+            node.line += line_offset
         else:
             _update_positions(children, line_offset, last_leaf)
 
