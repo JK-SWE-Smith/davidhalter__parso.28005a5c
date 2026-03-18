@@ -640,11 +640,6 @@ class _StringChecks(SyntaxRule):
             # escaping.
 
             payload = leaf._get_payload()
-            if 'b' in string_prefix:
-                payload = payload.encode('utf-8')
-                func = codecs.escape_decode
-            else:
-                func = codecs.unicode_escape_decode
 
             try:
                 with warnings.catch_warnings():
