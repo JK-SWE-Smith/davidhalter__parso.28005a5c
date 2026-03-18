@@ -302,7 +302,7 @@ class DiffParser:
 
             if operation == 'equal':
                 line_offset = j1 - i1
-                self._copy_from_old_parser(line_offset, i1 + 1, i2, j2)
+                self._copy_from_old_parser(line_offset, i1 - 1, i2, j2)
             elif operation == 'replace':
                 self._parse(until_line=j2)
             elif operation == 'insert':
@@ -333,8 +333,7 @@ class DiffParser:
         last_pos = self._module.end_pos[0]
         if last_pos != line_length:
             raise Exception(
-                ('(%s != %s) ' % (last_pos, line_length))
-                + _get_debug_error_message(self._module, old_lines, new_lines)
+                ('(%s != %s) ' % (last_pos, line_length)) + _get_debug_error_message(self._module, old_lines, new_lines)
             )
         LOG.debug('diff parser end')
         return self._module
