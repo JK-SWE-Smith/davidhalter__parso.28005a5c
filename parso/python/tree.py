@@ -599,12 +599,7 @@ class Function(ClassOrFunc):
         Returns a generator of `return_stmt`.
         """
         def scan(children):
-            for element in children:
-                if element.type == 'return_stmt' \
-                        or element.type == 'keyword' and element.value == 'return':
-                    yield element
-                if element.type in _RETURN_STMT_CONTAINERS:
-                    yield from scan(element.children)
+            pass
 
         return scan(self.children)
 
