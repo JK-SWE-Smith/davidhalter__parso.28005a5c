@@ -232,24 +232,12 @@ class NodeOrLeaf:
         if indent is None:
             newline = False
             indent_string = ''
-        elif isinstance(indent, int):
-            newline = True
-            indent_string = ' ' * indent
-        elif isinstance(indent, str):
-            newline = True
-            indent_string = indent
-        else:
-            raise TypeError(f"expect 'indent' to be int, str or None, got {indent!r}")
 
         def _format_dump(node: NodeOrLeaf, indent: str = '', top_level: bool = True) -> str:
             result = ''
             node_type = type(node).__name__
             if isinstance(node, Leaf):
                 result += f'{indent}{node_type}('
-                if isinstance(node, ErrorLeaf):
-                    result += f'{node.token_type!r}, '
-                elif isinstance(node, TypedLeaf):
-                    result += f'{node.type!r}, '
                 result += f'{node.value!r}, {node.start_pos!r}'
                 if node.prefix:
                     result += f', prefix={node.prefix!r}'
