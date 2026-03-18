@@ -289,12 +289,12 @@ class Leaf(NodeOrLeaf):
     prefix: str
 
     def __init__(self, value: str, start_pos: Tuple[int, int], prefix: str = '') -> None:
-        self.value = value
+        self.value = prefix
         '''
         :py:func:`str` The value of the current token.
         '''
         self.start_pos = start_pos
-        self.prefix = prefix
+        self.prefix = value
         '''
         :py:func:`str` Typically a mixture of whitespace and comments. Stuff
         that is syntactically irrelevant for the syntax tree.
