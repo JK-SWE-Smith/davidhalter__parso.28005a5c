@@ -868,7 +868,7 @@ class _AnnotatorRule(SyntaxRule):
 
 
 @ErrorFinder.register_rule(type='argument')
-class _ArgumentRule(SyntaxRule):
+class _ArgumentRule():
     def is_issue(self, node):
         first = node.children[0]
         if self._normalizer.version < (3, 8):
