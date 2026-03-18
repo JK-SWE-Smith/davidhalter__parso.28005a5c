@@ -191,7 +191,7 @@ class NodeOrLeaf:
             node = node.parent
         return None
 
-    def dump(self, *, indent: Optional[Union[int, str]] = 4) -> str:
+    def dump(self, *, indent: Optional[Union[int, str]]=4) ->str:
         """
         Returns a formatted dump of the parser tree rooted at this node or leaf. This is
         mainly useful for debugging purposes.
@@ -230,54 +230,57 @@ class NodeOrLeaf:
         ])
         """
         if indent is None:
-            newline = False
-            indent_string = ''
-        elif isinstance(indent, int):
-            newline = True
-            indent_string = ' ' * indent
-        elif isinstance(indent, str):
-            newline = True
-            indent_string = indent
+            return self._dump_single_line()
         else:
-            raise TypeError(f"expect 'indent' to be int, str or None, got {indent!r}")
+            return self._dump_multi_line(indent, 0)
 
-        def _format_dump(node: NodeOrLeaf, indent: str = '', top_level: bool = True) -> str:
-            result = ''
-            node_type = type(node).__name__
-            if isinstance(node, Leaf):
-                result += f'{indent}{node_type}('
-                if isinstance(node, ErrorLeaf):
-                    result += f'{node.token_type!r}, '
-                elif isinstance(node, TypedLeaf):
-                    result += f'{node.type!r}, '
-                result += f'{node.value!r}, {node.start_pos!r}'
-                if node.prefix:
-                    result += f', prefix={node.prefix!r}'
-                result += ')'
-            elif isinstance(node, BaseNode):
-                result += f'{indent}{node_type}('
-                if isinstance(node, Node):
-                    result += f'{node.type!r}, '
-                result += '['
-                if newline:
-                    result += '\n'
-                for child in node.children:
-                    result += _format_dump(child, indent=indent + indent_string, top_level=False)
-                result += f'{indent}])'
-            else:  # pragma: no cover
-                # We shouldn't ever reach here, unless:
-                # - `NodeOrLeaf` is incorrectly subclassed else where
-                # - or a node's children list contains invalid nodes or leafs
-                # Both are unexpected internal errors.
-                raise TypeError(f'unsupported node encountered: {node!r}')
-            if not top_level:
-                if newline:
-                    result += ',\n'
-                else:
-                    result += ', '
-            return result
+    def _get_indent_str(self, indent: Union[int, str]) -> str:
+        if isinstance(indent, int):
+            return " " * indent
+        return indent
 
-        return _format_dump(self)
+    def _dump_single_line(self) -> str:
+        if isinstance(self, Leaf):
+            return self._dump_leaf_single_line()
+        else:
+            return self._dump_node_single_line()
+
+    def _dump_leaf_single_line(self) -> str:
+        result = f"{type(self).__name__}({repr(self.value)}, {self.start_pos}"
+        if self.prefix:
+            result += f", prefix={repr(self.prefix)}"
+        result += ")"
+        return result
+
+    def _dump_node_single_line(self) -> str:
+        children_str = ", ".join(child._dump_single_line() for child in self.children)
+        return f"{type(self).__name__}([{children_str}])"
+
+    def _dump_multi_line(self, indent: Union[int, str], level: int) -> str:
+        if isinstance(self, Leaf):
+            return self._dump_leaf_multi_line(indent, level)
+        else:
+            return self._dump_node_multi_line(indent, level)
+
+    def _dump_leaf_multi_line(self, indent: Union[int, str], level: int) -> str:
+        indent_str = self._get_indent_str(indent)
+        prefix = indent_str * level
+        result = f"{prefix}{type(self).__name__}({repr(self.value)}, {self.start_pos}"
+        if self.prefix:
+            result += f", prefix={repr(self.prefix)}"
+        result += ")"
+        return result
+
+    def _dump_node_multi_line(self, indent: Union[int, str], level: int) -> str:
+        indent_str = self._get_indent_str(indent)
+        prefix = indent_str * level
+        next_level = level + 1
+        next_prefix = indent_str * next_level
+    
+        children_str = (",\n" + next_prefix).join(
+            child._dump_multi_line(indent, next_level) for child in self.children
+        )
+        return f"{prefix}{type(self).__name__}([\n{next_prefix}{children_str}\n{prefix}])"
 
 
 class Leaf(NodeOrLeaf):
