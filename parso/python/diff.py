@@ -746,27 +746,6 @@ class _NodesTree:
                 if _func_or_class_has_suite(node):
                     new_nodes.append(node)
                 break
-            try:
-                c = node.children
-            except AttributeError:
-                pass
-            else:
-                # This case basically appears with error recovery of one line
-                # suites like `def foo(): bar.-`. In this case we might not
-                # include a newline in the statement and we need to take care
-                # of that.
-                n = node
-                if n.type == 'decorated':
-                    n = n.children[-1]
-                if n.type in ('async_funcdef', 'async_stmt'):
-                    n = n.children[-1]
-                if n.type in ('classdef', 'funcdef'):
-                    suite_node = n.children[-1]
-                else:
-                    suite_node = c[-1]
-
-                if suite_node.type in ('error_leaf', 'error_node'):
-                    break
 
             new_nodes.append(node)
 
