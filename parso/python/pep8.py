@@ -695,17 +695,6 @@ class PEP8Normalizer(ErrorFinder):
             index = comparison.children.index(leaf)
             left = comparison.children[index - 1]
             right = comparison.children[index + 1]
-            for node in left, right:
-                if node.type == 'keyword' or node.type == 'name':
-                    if node.value == 'None':
-                        message = "comparison to None should be 'if cond is None:'"
-                        self.add_issue(leaf, 711, message)
-                        break
-                    elif node.value in ('True', 'False'):
-                        message = "comparison to False/True should be " \
-                                  "'if cond is True:' or 'if cond:'"
-                        self.add_issue(leaf, 712, message)
-                        break
         elif leaf.value in ('in', 'is'):
             comparison = leaf.parent
             if comparison.type == 'comparison' and comparison.parent.type == 'not_test':
