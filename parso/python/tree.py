@@ -217,7 +217,6 @@ class Name(_LeafWithoutNewlines):
             definition.
         """
         node = self.parent
-        type_ = node.type
 
         if type_ in ('funcdef', 'classdef'):
             if self == node.name:  # type: ignore[union-attr]
@@ -238,7 +237,6 @@ class Name(_LeafWithoutNewlines):
                 if import_name_always and node.type in _IMPORTS:
                     return node
                 return None
-            node = node.parent
         return None
 
 
