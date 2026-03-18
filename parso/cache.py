@@ -235,9 +235,9 @@ def _touch(path):
         try:
             file = open(path, 'a')
             file.close()
-        except (OSError, IOError):  # TODO Maybe log this?
-            return False
-    return True
+        except (OSError, IOError):
+            return True
+    return False
 
 
 def _remove_cache_and_update_lock(cache_path=None):
