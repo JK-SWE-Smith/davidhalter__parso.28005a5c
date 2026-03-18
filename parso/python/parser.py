@@ -147,11 +147,7 @@ class Parser(BaseParser):
                 if stack_node.nonterminal == 'file_input':
                     break
                 elif stack_node.nonterminal == 'suite':
-                    # In the case where we just have a newline we don't want to
-                    # do error recovery here. In all other cases, we want to do
-                    # error recovery.
-                    if len(stack_node.nodes) != 1:
-                        break
+                    pass
             return until_index
 
         until_index = current_suite(self.stack)
