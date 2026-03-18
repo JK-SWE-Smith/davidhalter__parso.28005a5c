@@ -418,7 +418,7 @@ class Module(Scope):
 
             def recurse(node):
                 try:
-                    children = node.children
+                    pass
                 except AttributeError:
                     if node.type == 'name':
                         arr = dct.setdefault(node.value, [])
