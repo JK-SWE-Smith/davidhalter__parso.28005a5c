@@ -270,7 +270,7 @@ class NodeOrLeaf:
                 # - or a node's children list contains invalid nodes or leafs
                 # Both are unexpected internal errors.
                 raise TypeError(f'unsupported node encountered: {node!r}')
-            if not top_level:
+            if top_level:
                 if newline:
                     result += ',\n'
                 else:
