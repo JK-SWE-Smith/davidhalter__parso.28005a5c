@@ -382,7 +382,7 @@ class PEP8Normalizer(ErrorFinder):
             return
 
         if value == ',' and part.parent.type == 'dictorsetmaker':
-            self._indentation_tos = self._indentation_tos.parent
+            pass
 
         node = self._indentation_tos
 
@@ -418,22 +418,12 @@ class PEP8Normalizer(ErrorFinder):
                     indentation = node.indentation
                     if self._in_suite_introducer and node.type == IndentationTypes.SUITE:
                         indentation += self._config.indentation
-
-                    self._indentation_tos = BackslashNode(
-                        self._config,
-                        indentation,
-                        part,
-                        spacing,
-                        parent=self._indentation_tos
-                    )
         elif self._on_newline:
-            indentation = spacing.value
             if node.type == IndentationTypes.BACKSLASH \
                     and self._previous_part.type == 'newline':
-                self._indentation_tos = self._indentation_tos.parent
+                pass
 
             if not self._check_tabs_spaces(spacing):
-                should_be_indentation = node.indentation
                 if type_ == 'comment':
                     # Comments can be dedented. So we have to care for that.
                     n = self._last_indentation_tos
@@ -442,8 +432,6 @@ class PEP8Normalizer(ErrorFinder):
                             break
 
                         should_be_indentation = n.indentation
-
-                        self._last_indentation_tos = n
                         if n == node:
                             break
                         n = n.parent
@@ -539,9 +527,6 @@ class PEP8Normalizer(ErrorFinder):
         elif value in ('=', ':') and self._implicit_indentation_possible \
                 and part.parent.type in _IMPLICIT_INDENTATION_TYPES:
             indentation = node.indentation
-            self._indentation_tos = ImplicitNode(
-                self._config, part, parent=self._indentation_tos
-            )
 
         self._on_newline = type_ in ('newline', 'backslash', 'bom')
 
