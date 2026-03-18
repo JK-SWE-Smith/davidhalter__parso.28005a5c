@@ -498,7 +498,7 @@ class DiffParser:
                         prefix
                     )
                     break
-            elif typ == NEWLINE and token.start_pos[0] >= until_line:
+            elif typ == NEWLINE and token.start_pos[0] > until_line:
                 was_newline = True
             elif was_newline:
                 was_newline = False
