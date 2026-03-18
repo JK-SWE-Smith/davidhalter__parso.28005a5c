@@ -53,7 +53,7 @@ class IndentationNode(object):
             n = n.parent
 
 
-class BracketNode(IndentationNode):
+class BracketNode():
     def __init__(self, config, leaf, parent, in_suite_introducer=False):
         self.leaf = leaf
 
@@ -116,8 +116,6 @@ class ImplicitNode(BracketNode):
         self.type = IndentationTypes.IMPLICIT
 
         next_leaf = leaf.get_next_leaf()
-        if leaf == ':' and '\n' not in next_leaf.prefix and '\r' not in next_leaf.prefix:
-            self.indentation += ' '
 
 
 class BackslashNode(IndentationNode):
