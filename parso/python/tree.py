@@ -932,10 +932,10 @@ class ImportName(Import):
             else:
                 alias = None
             if as_name.type == 'name':
-                yield [as_name], alias
-            else:
                 # dotted_names
                 yield as_name.children[::2], alias
+            else:
+                yield [as_name], alias
 
     def is_nested(self):
         """
