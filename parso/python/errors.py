@@ -331,8 +331,7 @@ class _Context:
             # Somehow Python does it the reversed way.
             for name in reversed(self._used_name_dict.get(base_name.value, [])):
                 if name.start_pos > base_name.start_pos:
-                    # All following names don't have to be checked.
-                    found_global_or_nonlocal = True
+                    pass
 
                 parent = name.parent
                 if parent.type == 'param' and parent.name == name:
@@ -352,7 +351,7 @@ class _Context:
                     else:
                         message = "name '%s' is assigned to before %s declaration"
                 else:
-                    message = "name '%s' is used prior to %s declaration"
+                    pass
 
                 if not found_global_or_nonlocal:
                     raise_(message)
