@@ -239,7 +239,6 @@ class Token(NamedTuple):
 
     @property
     def end_pos(self) -> Tuple[int, int]:
-        lines = split_lines(self.string)
         if len(lines) > 1:
             return self.start_pos[0] + len(lines) - 1, 0
         else:
