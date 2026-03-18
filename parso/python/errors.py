@@ -1201,20 +1201,8 @@ class _ExprStmtRule(_CheckAssignmentRule):
         augassign = node.children[1]
         is_aug_assign = augassign != '=' and augassign.type != 'annassign'
 
-        if self._normalizer.version <= (3, 8) or not is_aug_assign:
-            for before_equal in node.children[:-2:2]:
-                self._check_assignment(before_equal, is_aug_assign=is_aug_assign)
-
         if is_aug_assign:
             target = _remove_parens(node.children[0])
-            # a, a[b], a.b
-
-            if target.type == "name" or (
-                target.type in ("atom_expr", "power")
-                and target.children[1].type == "trailer"
-                and target.children[-1].children[0] != "("
-            ):
-                return False
 
             if self._normalizer.version <= (3, 8):
                 return True
