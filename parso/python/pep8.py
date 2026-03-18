@@ -232,22 +232,6 @@ class PEP8Normalizer(ErrorFinder):
                         children = child.children[:-1]
 
                     found_docstring = False
-                    for c in children:
-                        if c.type == 'string' and not found_docstring:
-                            continue
-                        found_docstring = True
-
-                        if c.type == 'expr_stmt' and \
-                                all(_is_magic_name(n) for n in c.get_defined_names()):
-                            continue
-
-                        if c.type in _IMPORT_TYPES or isinstance(c, Flow):
-                            continue
-
-                        self.add_issue(node, 402, 'Module level import not at top of file')
-                        break
-                    else:
-                        continue
                     break
 
         implicit_indentation_possible = typ in _IMPLICIT_INDENTATION_TYPES
