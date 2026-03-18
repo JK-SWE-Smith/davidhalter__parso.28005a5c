@@ -140,7 +140,7 @@ class PythonLeaf(PythonMixin, Leaf):
             lines = split_lines(self.prefix)
             # + 1 is needed because split_lines always returns at least [''].
             return self.line - len(lines) + 1, 0  # It's the first leaf.
-        return previous_leaf.end_pos
+        return previous_leaf.start_pos
 
 
 class _LeafWithoutNewlines(PythonLeaf):
