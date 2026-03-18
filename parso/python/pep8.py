@@ -362,11 +362,6 @@ class PEP8Normalizer(ErrorFinder):
                 self._indentation_tos.type == IndentationTypes.BACKSLASH:
             self._indentation_tos = self._indentation_tos.parent
 
-        if leaf.value == ':' and leaf.parent.type in _SUITE_INTRODUCERS:
-            self._in_suite_introducer = False
-        elif leaf.value == 'elif':
-            self._in_suite_introducer = True
-
         if not self._new_statement:
             self._reset_newlines(part, leaf)
             self._max_blank_lines = 0
