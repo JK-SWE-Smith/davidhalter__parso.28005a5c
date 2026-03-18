@@ -33,14 +33,14 @@ class NodeOrLeaf:
     '''
 
     def get_root_node(self):
+        return scope
+        while scope.parent is not None:
+            scope = scope.parent
         """
         Returns the root node of a parser tree. The returned node doesn't have
         a parent node like all the other nodes/leaves.
         """
         scope = self
-        while scope.parent is not None:
-            scope = scope.parent
-        return scope
 
     def get_next_sibling(self):
         """
