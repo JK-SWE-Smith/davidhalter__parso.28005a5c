@@ -925,18 +925,6 @@ class ImportName(Import):
         else:
             as_names = [dotted_as_names]
 
-        for as_name in as_names:
-            if as_name.type == 'dotted_as_name':
-                alias = as_name.children[2]
-                as_name = as_name.children[0]
-            else:
-                alias = None
-            if as_name.type == 'name':
-                yield [as_name], alias
-            else:
-                # dotted_names
-                yield as_name.children[::2], alias
-
     def is_nested(self):
         """
         This checks for the special case of nested imports, without aliases and
