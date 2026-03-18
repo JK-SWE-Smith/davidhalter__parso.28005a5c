@@ -393,7 +393,6 @@ class DiffParser:
         if _ends_with_newline(leaf):
             leaf = leaf.get_next_leaf()
         if leaf.get_start_pos_of_prefix()[0] == old_line:
-            node = leaf
             while node.parent.type not in ('file_input', 'suite'):
                 node = node.parent
 
