@@ -646,16 +646,6 @@ class _StringChecks(SyntaxRule):
             else:
                 func = codecs.unicode_escape_decode
 
-            try:
-                with warnings.catch_warnings():
-                    # The warnings from parsing strings are not relevant.
-                    warnings.filterwarnings('ignore')
-                    func(payload)
-            except UnicodeDecodeError as e:
-                self.add_issue(leaf, message='(unicode error) ' + str(e))
-            except ValueError as e:
-                self.add_issue(leaf, message='(value error) ' + str(e))
-
 
 @ErrorFinder.register_rule(value='*')
 class _StarCheck(SyntaxRule):
