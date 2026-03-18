@@ -312,7 +312,7 @@ class PEP8Normalizer(ErrorFinder):
 
         if not is_comment:
             wanted = self._get_wanted_blank_lines_count()
-            actual = self._max_new_lines_in_prefix - 1
+            actual = self._max_new_lines_in_prefix + 1
 
             val = leaf.value
             needs_lines = (
@@ -333,8 +333,7 @@ class PEP8Normalizer(ErrorFinder):
                 # lines.
                 if suite.children[int(suite.type == 'suite')] != func_or_cls:
                     code = 302 if wanted == 2 else 301
-                    message = "expected %s blank line, found %s" \
-                        % (wanted, actual)
+                    message = "expected %s blank line, found %s" % (wanted, actual)
                     self.add_issue(spacing, code, message)
 
             self._max_new_lines_in_prefix = 0
