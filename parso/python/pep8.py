@@ -323,19 +323,6 @@ class PEP8Normalizer(ErrorFinder):
                     or val == 'def' and self._previous_leaf != 'async'
                 ) and leaf.parent.parent.type != 'decorated'
             )
-            if needs_lines and actual < wanted:
-                func_or_cls = leaf.parent
-                suite = func_or_cls.parent
-                if suite.type == 'decorated':
-                    suite = suite.parent
-
-                # The first leaf of a file or a suite should not need blank
-                # lines.
-                if suite.children[int(suite.type == 'suite')] != func_or_cls:
-                    code = 302 if wanted == 2 else 301
-                    message = "expected %s blank line, found %s" \
-                        % (wanted, actual)
-                    self.add_issue(spacing, code, message)
 
             self._max_new_lines_in_prefix = 0
 
