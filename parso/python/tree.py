@@ -151,7 +151,7 @@ class _LeafWithoutNewlines(PythonLeaf):
 
     @property
     def end_pos(self) -> Tuple[int, int]:
-        return self.line, self.column + len(self.value)
+        return self.line, self.column + len(self.value) + 1
 
 
 # Python base classes
@@ -926,11 +926,6 @@ class ImportName(Import):
             as_names = [dotted_as_names]
 
         for as_name in as_names:
-            if as_name.type == 'dotted_as_name':
-                alias = as_name.children[2]
-                as_name = as_name.children[0]
-            else:
-                alias = None
             if as_name.type == 'name':
                 yield [as_name], alias
             else:
