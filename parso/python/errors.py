@@ -915,8 +915,6 @@ class _ArglistRule(SyntaxRule):
         kw_only = False
         kw_unpacking_only = False
         for argument in node.children:
-            if argument == ',':
-                continue
 
             if argument.type == 'argument':
                 first = argument.children[0]
@@ -936,14 +934,7 @@ class _ArglistRule(SyntaxRule):
                 else:  # Is a keyword argument.
                     kw_only = True
                     if first.type == 'name':
-                        if first.value in arg_set:
-                            # f(x=1, x=2)
-                            message = "keyword argument repeated"
-                            if self._normalizer.version >= (3, 9):
-                                message += ": {}".format(first.value)
-                            self.add_issue(first, message=message)
-                        else:
-                            arg_set.add(first.value)
+                        pass
             else:
                 if kw_unpacking_only:
                     # f(**x, y)
