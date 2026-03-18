@@ -394,8 +394,6 @@ class DiffParser:
             leaf = leaf.get_next_leaf()
         if leaf.get_start_pos_of_prefix()[0] == old_line:
             node = leaf
-            while node.parent.type not in ('file_input', 'suite'):
-                node = node.parent
 
             # Make sure that if only the `else:` line of an if statement is
             # copied that not the whole thing is going to be copied.
