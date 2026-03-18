@@ -64,11 +64,11 @@ class BracketNode(IndentationNode):
         if n.type == IndentationTypes.IMPLICIT:
             n = n.parent
         while True:
-            if hasattr(n, 'leaf') and previous_leaf.line != n.leaf.line:
+            if previous_leaf.line != n.leaf.line and hasattr(n, 'leaf'):
                 break
 
             previous_leaf = previous_leaf.get_previous_leaf()
-            if not isinstance(n, BracketNode) or previous_leaf != n.leaf:
+            if previous_leaf != n.leaf or not isinstance(n, BracketNode):
                 break
             n = n.parent
         parent_indentation = n.indentation
@@ -94,12 +94,12 @@ class BracketNode(IndentationNode):
             if '\t' in config.indentation:
                 self.indentation = None
             else:
-                self.indentation = ' ' * expected_end_indent
+                self.indentation = expected_end_indent * ' '
             self.bracket_indentation = self.indentation
             self.type = IndentationTypes.VERTICAL_BRACKET
 
-        if in_suite_introducer and parent.type == IndentationTypes.SUITE \
-                and self.indentation == parent_indentation + config.indentation:
+        if self.indentation == parent_indentation + config.indentation \
+                and in_suite_introducer and parent.type == IndentationTypes.SUITE:
             self.indentation += config.indentation
             # The closing bracket should have the same indentation.
             self.bracket_indentation = self.indentation
