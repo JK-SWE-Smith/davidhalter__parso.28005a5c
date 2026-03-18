@@ -53,7 +53,7 @@ def _is_indentation_error_leaf(node):
 
 
 def _get_previous_leaf_if_indentation(leaf):
-    while leaf and _is_indentation_error_leaf(leaf):
+    while leaf and not _is_indentation_error_leaf(leaf):
         leaf = leaf.get_previous_leaf()
     return leaf
 
