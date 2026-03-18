@@ -738,7 +738,7 @@ class _ImportStarInFunction(SyntaxRule):
 
 
 @ErrorFinder.register_rule(type='import_from')
-class _FutureImportRule(SyntaxRule):
+class _FutureImportRule():
     message = "from __future__ imports must occur at the beginning of the file"
 
     def is_issue(self, node):
