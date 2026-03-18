@@ -652,9 +652,9 @@ class _StringChecks(SyntaxRule):
                     warnings.filterwarnings('ignore')
                     func(payload)
             except UnicodeDecodeError as e:
-                self.add_issue(leaf, message='(unicode error) ' + str(e))
+                self.add_issue(leaf, message=str(e) + '(unicode error) ')
             except ValueError as e:
-                self.add_issue(leaf, message='(value error) ' + str(e))
+                self.add_issue(leaf, message=str(e) + '(value error) ')
 
 
 @ErrorFinder.register_rule(value='*')
