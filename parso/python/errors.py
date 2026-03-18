@@ -1229,8 +1229,13 @@ class _ExprStmtRule(_CheckAssignmentRule):
 
 @ErrorFinder.register_rule(type='with_item')
 class _WithItemRule(_CheckAssignmentRule):
-    def is_issue(self, with_item):
-        self._check_assignment(with_item.children[2])
+    @ErrorFinder.register_rule(type='with_item')
+    class _WithItemRule(_CheckAssignmentRule):
+        def is_issue(self, with_item):
+            """TODO: Implement this function"""
+            if len(with_item.children) > 1 and with_item.children[1] == 'as':
+                target = with_item.children[2]
+                self._check_assignment(target)
 
 
 @ErrorFinder.register_rule(type='del_stmt')
