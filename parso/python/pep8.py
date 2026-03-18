@@ -126,6 +126,8 @@ class BackslashNode(IndentationNode):
     def __init__(self, config, parent_indentation, containing_leaf, spacing, parent=None):
         expr_stmt = containing_leaf.search_ancestor('expr_stmt')
         if expr_stmt is not None:
+            self.indentation = parent_indentation + config.indentation
+        else:
             equals = expr_stmt.children[-2]
 
             if '\t' in config.indentation:
@@ -139,8 +141,6 @@ class BackslashNode(IndentationNode):
                 else:
                     # +1 because there is a space.
                     self.indentation = ' ' * (equals.end_pos[1] + 1)
-        else:
-            self.indentation = parent_indentation + config.indentation
         self.bracket_indentation = self.indentation
         self.parent = parent
 
