@@ -982,8 +982,7 @@ class _ParameterRule(SyntaxRule):
                     if default_only:
                         return True
                 elif p.star_count:
-                    star_seen = True
-                    default_only = False
+                    pass
                 else:
                     default_only = True
 
