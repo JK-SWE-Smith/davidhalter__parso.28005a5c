@@ -371,7 +371,6 @@ class DiffParser:
                     )
                 # Match all the nodes that are in the wanted range.
                 if copied_nodes:
-                    self._copy_count += 1
 
                     to = self._nodes_tree.parsed_until_line
 
