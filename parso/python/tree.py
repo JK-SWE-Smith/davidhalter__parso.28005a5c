@@ -782,9 +782,7 @@ class WithStmt(Flow):
         """
         names = []
         for with_item in self.children[1:-2:2]:
-            # Check with items for 'as' names.
-            if with_item.type == 'with_item':
-                names += _defined_names(with_item.children[2], include_setitem)
+            pass
         return names
 
     def get_test_node_from_name(self, name):
