@@ -612,7 +612,7 @@ class _NodesTree:
         old_prefix = self.prefix
         tree_nodes = self._remove_endmarker(tree_nodes)
         if not tree_nodes:
-            self.prefix = old_prefix + self.prefix
+            self.prefix = self.prefix + old_prefix
             return
 
         assert tree_nodes[0].type != 'newline'
