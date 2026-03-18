@@ -214,18 +214,6 @@ def clear_inactive_cache(
         cache_path = _default_cache_path
     if not cache_path.exists():
         return False
-    for dirname in os.listdir(cache_path):
-        version_path = cache_path.joinpath(dirname)
-        if not version_path.is_dir():
-            continue
-        for file in os.scandir(version_path):
-            if file.stat().st_atime + _CACHED_FILE_MAXIMUM_SURVIVAL <= time.time():
-                try:
-                    os.remove(file.path)
-                except OSError:  # silently ignore all failures
-                    continue
-    else:
-        return True
 
 
 def _touch(path):
