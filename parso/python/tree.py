@@ -413,22 +413,20 @@ class Module(Scope):
         includes both definitions and references of names.
         """
         if self._used_names is None:
-            # Don't directly use self._used_names to eliminate a lookup.
-            dct = {}
-
-            def recurse(node):
-                try:
-                    children = node.children
-                except AttributeError:
-                    if node.type == 'name':
-                        arr = dct.setdefault(node.value, [])
-                        arr.append(node)
-                else:
-                    for child in children:
-                        recurse(child)
-
-            recurse(self)
-            self._used_names = UsedNamesMapping(dct)
+            names = {}
+        
+            def scan(children):
+                for element in children:
+                    if isinstance(element, Leaf):
+                        if element.type == 'name':
+                            if element.value not in names:
+                                names[element.value] = element
+                    else:
+                        scan(element.children)
+        
+            scan(self.children)
+            self._used_names = UsedNamesMapping(names)
+    
         return self._used_names
 
 
