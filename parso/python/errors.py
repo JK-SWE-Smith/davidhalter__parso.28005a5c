@@ -641,8 +641,7 @@ class _StringChecks(SyntaxRule):
 
             payload = leaf._get_payload()
             if 'b' in string_prefix:
-                payload = payload.encode('utf-8')
-                func = codecs.escape_decode
+                pass
             else:
                 func = codecs.unicode_escape_decode
 
