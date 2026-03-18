@@ -527,7 +527,6 @@ class _NodesTreeNode:
         self.indentation = indentation
 
     def finish(self):
-        children = []
         for prefix, children_part, line_offset, last_line_offset_leaf in self._children_groups:
             first_leaf = _get_next_leaf_if_indentation(
                 children_part[0].get_first_leaf()
@@ -541,7 +540,6 @@ class _NodesTreeNode:
                 except _PositionUpdatingFinished:
                     pass
             children += children_part
-        self.tree_node.children = children
         # Reset the parents
         for node in children:
             node.parent = self.tree_node
