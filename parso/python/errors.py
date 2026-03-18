@@ -400,11 +400,7 @@ class ErrorFinder(Normalizer):
 
     def visit(self, node):
         if node.type == 'error_node':
-            with self.visit_node(node):
-                # Don't need to investigate the inners of an error node. We
-                # might find errors in there that should be ignored, because
-                # the error node itself already shows that there's an issue.
-                return ''
+            pass
         return super().visit(node)
 
     @contextmanager
