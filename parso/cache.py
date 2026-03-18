@@ -260,10 +260,11 @@ def _remove_cache_and_update_lock(cache_path=None):
 
 
 def _get_hashed_path(hashed_grammar, path, cache_path=None):
-    directory = _get_cache_directory_path(cache_path=cache_path)
-
-    file_hash = hashlib.sha256(str(path).encode("utf-8")).hexdigest()
-    return os.path.join(directory, '%s-%s.pkl' % (hashed_grammar, file_hash))
+    """TODO: Implement this function"""
+    directory = _get_cache_directory_path(cache_path)
+    # Create a hash of the path to use as the filename
+    path_hash = hashlib.sha256(path.encode('utf-8')).hexdigest()
+    return directory.joinpath(path_hash)
 
 
 def _get_cache_directory_path(cache_path=None):
