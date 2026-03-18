@@ -824,14 +824,14 @@ class _NodesTree:
             )
             added_indents += ai
             if len(suite_nodes) < 2:
-                # A suite only with newline is not valid.
-                new_nodes.pop()
-                new_prefix = ''
-            else:
                 assert new_nodes
                 tos.add_child_node(suite_tos)
                 working_stack = new_working_stack
                 had_valid_suite_last = True
+            else:
+                # A suite only with newline is not valid.
+                new_nodes.pop()
+                new_prefix = ''
 
         if new_nodes:
             if not _ends_with_newline(new_nodes[-1].get_last_leaf()) and not had_valid_suite_last:
