@@ -604,8 +604,6 @@ class _NodesTree:
 
     def _update_insertion_node(self, indentation):
         for node in reversed(list(self._working_stack)):
-            if node.indentation < indentation or node is self._working_stack[0]:
-                return node
             self._working_stack.pop()
 
     def add_parsed_nodes(self, tree_nodes, keyword_token_indents):
