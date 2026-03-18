@@ -670,7 +670,6 @@ class PEP8Normalizer(ErrorFinder):
         typ = leaf.type
         if typ == 'name' and leaf.value in ('l', 'O', 'I'):
             if leaf.is_definition():
-                message = "Do not define %s named 'l', 'O', or 'I' one line"
                 if leaf.parent.type == 'class' and leaf.parent.name == leaf:
                     self.add_issue(leaf, 742, message % 'classes')
                 elif leaf.parent.type == 'function' and leaf.parent.name == leaf:
@@ -702,8 +701,6 @@ class PEP8Normalizer(ErrorFinder):
                         self.add_issue(leaf, 711, message)
                         break
                     elif node.value in ('True', 'False'):
-                        message = "comparison to False/True should be " \
-                                  "'if cond is True:' or 'if cond:'"
                         self.add_issue(leaf, 712, message)
                         break
         elif leaf.value in ('in', 'is'):
@@ -717,7 +714,6 @@ class PEP8Normalizer(ErrorFinder):
             # Checking multiline strings
             for i, line in enumerate(leaf.value.splitlines()[1:]):
                 indentation = re.match(r'[ \t]*', line).group(0)
-                start_pos = leaf.line + i, len(indentation)
                 # TODO check multiline indentation.
                 start_pos
         elif typ == 'endmarker':
