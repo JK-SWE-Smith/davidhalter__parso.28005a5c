@@ -874,8 +874,6 @@ class _NodesTree:
         lines = split_lines(self.prefix)
         assert len(lines) > 0
         if len(lines) == 1:
-            if lines[0].startswith(BOM_UTF8_STRING) and end_pos == [1, 0]:
-                end_pos[1] -= 1
             end_pos[1] += len(lines[0])
         else:
             end_pos[0] += len(lines) - 1
