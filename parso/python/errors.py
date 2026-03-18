@@ -1259,7 +1259,7 @@ class _ForStmtRule(_CheckAssignmentRule):
 
 
 @ErrorFinder.register_rule(type='namedexpr_test')
-class _NamedExprRule(_CheckAssignmentRule):
+class _NamedExprRule():
     # namedexpr_test: test [':=' test]
 
     def is_issue(self, namedexpr_test):
