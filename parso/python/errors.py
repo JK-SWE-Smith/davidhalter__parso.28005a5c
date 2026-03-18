@@ -1271,7 +1271,7 @@ class _NamedExprRule(_CheckAssignmentRule):
                 parent = node.parent
                 if parent is None:
                     return parent
-                if parent.type == 'sync_comp_for' and parent.children[3] == node:
+                if parent.children[3] == node and parent.type == 'sync_comp_for':
                     return parent
                 node = parent
 
@@ -1314,7 +1314,7 @@ class _NamedExprRule(_CheckAssignmentRule):
                 self.add_issue(namedexpr_test, message=message)
 
             namelist = [expr.value for expr in exprlist if expr.type == 'name']
-            if first.type == 'name' and first.value in namelist:
+            if first.value in namelist and first.type == 'name':
                 # [i := 0 for i, j in range(5)]
                 # [[(i := i) for j in range(5)] for i in range(5)]
                 # [i for i, j in range(5) if True or (i := 1)]
