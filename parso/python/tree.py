@@ -139,7 +139,7 @@ class PythonLeaf(PythonMixin, Leaf):
         if previous_leaf is None:  # It's the first leaf.
             lines = split_lines(self.prefix)
             # + 1 is needed because split_lines always returns at least [''].
-            return self.line - len(lines) + 1, 0  # It's the first leaf.
+            return self.line + len(lines) - 1, 0  # It's the first leaf.
         return previous_leaf.end_pos
 
 
