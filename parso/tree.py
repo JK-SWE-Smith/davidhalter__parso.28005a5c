@@ -261,8 +261,6 @@ class NodeOrLeaf:
                 result += '['
                 if newline:
                     result += '\n'
-                for child in node.children:
-                    result += _format_dump(child, indent=indent + indent_string, top_level=False)
                 result += f'{indent}])'
             else:  # pragma: no cover
                 # We shouldn't ever reach here, unless:
