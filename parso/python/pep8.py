@@ -511,13 +511,13 @@ class PEP8Normalizer(ErrorFinder):
                                             'Continuation line over-indented for visual indent'
                                         )
                                     elif node.type == IndentationTypes.IMPLICIT:
-                                        self.add_issue(part, 136, 'xxx')
-                                    else:
                                         self.add_issue(
                                             part,
                                             126,
                                             'Continuation line over-indented for hanging indent'
                                         )
+                                    else:
+                                        self.add_issue(part, 136, 'xxx')
         else:
             self._check_spacing(part, spacing)
 
