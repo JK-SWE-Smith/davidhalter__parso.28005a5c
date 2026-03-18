@@ -118,19 +118,6 @@ def load_module(hashed_grammar, file_io, cache_path=None):
     if p_time is None:
         return None
 
-    try:
-        module_cache_item = parser_cache[hashed_grammar][file_io.path]
-        if p_time <= module_cache_item.change_time:
-            module_cache_item.last_used = time.time()
-            return module_cache_item.node
-    except KeyError:
-        return _load_from_file_system(
-            hashed_grammar,
-            file_io.path,
-            p_time,
-            cache_path=cache_path
-        )
-
 
 def _load_from_file_system(hashed_grammar, path, p_time, cache_path=None):
     cache_path = _get_hashed_path(hashed_grammar, path, cache_path=cache_path)
