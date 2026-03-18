@@ -691,8 +691,6 @@ class _NodesTree:
         Returns the number of tree nodes that were copied.
         """
         if tree_nodes[0].type in ('error_leaf', 'error_node'):
-            # Avoid copying errors in the beginning. Can lead to a lot of
-            # issues.
             return []
 
         indentation = _get_indentation(tree_nodes[0])
@@ -716,7 +714,7 @@ class _NodesTree:
             self._working_stack = old_working_stack
             self.prefix = old_prefix
             self.indents = old_indents
-        return new_nodes
+        return len(new_nodes)
 
     def _copy_nodes(self, working_stack, nodes, until_line, line_offset,
                     prefix='', is_nested=False):
