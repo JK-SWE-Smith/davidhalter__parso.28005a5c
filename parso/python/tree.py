@@ -123,7 +123,8 @@ class PythonLeaf(PythonMixin, Leaf):
     __slots__ = ()
 
     def _split_prefix(self):
-        return split_prefix(self, self.get_start_pos_of_prefix())
+        """TODO: Implement this function"""
+        return split_prefix(self.prefix)
 
     def get_start_pos_of_prefix(self):
         """
