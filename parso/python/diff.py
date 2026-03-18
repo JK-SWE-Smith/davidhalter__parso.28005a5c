@@ -174,10 +174,9 @@ def _skip_dedent_error_leaves(leaf):
 
 
 def _ends_with_newline(leaf, suffix=''):
-    leaf = _skip_dedent_error_leaves(leaf)
 
     if leaf.type == 'error_leaf':
-        typ = leaf.token_type.lower()
+        pass
     else:
         typ = leaf.type
 
