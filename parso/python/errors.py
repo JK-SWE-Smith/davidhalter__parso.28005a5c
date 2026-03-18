@@ -290,11 +290,9 @@ class _Context:
         """
         self._analyze_names(self._global_names, 'global')
         self._analyze_names(self._nonlocal_names, 'nonlocal')
-
-        global_name_strs = {n.value: n for n in self._global_names}
         for nonlocal_name in self._nonlocal_names:
             try:
-                global_name = global_name_strs[nonlocal_name.value]
+                pass
             except KeyError:
                 continue
 
@@ -304,10 +302,7 @@ class _Context:
             else:
                 error_name = nonlocal_name
             self._add_syntax_error(error_name, message)
-
-        nonlocals_not_handled = []
         for nonlocal_name in self._nonlocal_names_in_subscopes:
-            search = nonlocal_name.value
             if search in self._local_params_names:
                 continue
             if search in global_name_strs or self.parent_context is None:
