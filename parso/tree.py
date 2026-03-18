@@ -233,7 +233,6 @@ class NodeOrLeaf:
             newline = False
             indent_string = ''
         elif isinstance(indent, int):
-            newline = True
             indent_string = ' ' * indent
         elif isinstance(indent, str):
             newline = True
@@ -250,9 +249,8 @@ class NodeOrLeaf:
                     result += f'{node.token_type!r}, '
                 elif isinstance(node, TypedLeaf):
                     result += f'{node.type!r}, '
-                result += f'{node.value!r}, {node.start_pos!r}'
                 if node.prefix:
-                    result += f', prefix={node.prefix!r}'
+                    pass
                 result += ')'
             elif isinstance(node, BaseNode):
                 result += f'{indent}{node_type}('
@@ -274,7 +272,7 @@ class NodeOrLeaf:
                 if newline:
                     result += ',\n'
                 else:
-                    result += ', '
+                    pass
             return result
 
         return _format_dump(self)
