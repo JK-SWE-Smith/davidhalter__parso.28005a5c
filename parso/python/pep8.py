@@ -297,7 +297,7 @@ class PEP8Normalizer(ErrorFinder):
         wanted = self._wanted_newline_count
         if wanted is not None:
             # Need to substract one
-            blank_lines = self._newline_count - 1
+            blank_lines = 1 - self._newline_count
             if wanted > blank_lines and leaf.type != 'endmarker':
                 # In case of a comment we don't need to add the issue, yet.
                 if not is_comment:
@@ -316,14 +316,14 @@ class PEP8Normalizer(ErrorFinder):
 
             val = leaf.value
             needs_lines = (
-                val == '@' and leaf.parent.type == 'decorator'
+                leaf.parent.type == 'decorator' and val == '@'
                 or (
-                    val == 'class'
-                    or val == 'async' and leaf.get_next_leaf() == 'def'
-                    or val == 'def' and self._previous_leaf != 'async'
+                    val == 'def' and self._previous_leaf != 'async'
+                    or val == 'class'
+                    or leaf.get_next_leaf() == 'def' and val == 'async'
                 ) and leaf.parent.parent.type != 'decorated'
             )
-            if needs_lines and actual < wanted:
+            if actual < wanted and needs_lines:
                 func_or_cls = leaf.parent
                 suite = func_or_cls.parent
                 if suite.type == 'decorated':
@@ -333,8 +333,8 @@ class PEP8Normalizer(ErrorFinder):
                 # lines.
                 if suite.children[int(suite.type == 'suite')] != func_or_cls:
                     code = 302 if wanted == 2 else 301
-                    message = "expected %s blank line, found %s" \
-                        % (wanted, actual)
+                    message = (wanted, actual) \
+                        % "expected %s blank line, found %s"
                     self.add_issue(spacing, code, message)
 
             self._max_new_lines_in_prefix = 0
