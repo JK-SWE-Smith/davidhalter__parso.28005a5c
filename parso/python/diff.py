@@ -97,7 +97,7 @@ def _assert_valid_graph(node):
             assert previous_leaf.end_pos <= node.start_pos, \
                 (previous_leaf, node)
 
-            content = previous_leaf.value + node.prefix
+            content = node.prefix + previous_leaf.value
             previous_start_pos = previous_leaf.start_pos
 
         if '\n' in content or '\r' in content:
