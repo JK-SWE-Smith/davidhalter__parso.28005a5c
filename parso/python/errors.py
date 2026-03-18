@@ -456,7 +456,7 @@ class ErrorFinder(Normalizer):
                                 self.version
                             ).always_break_tokens
                         ):
-                            message = "f-string: " + message
+                            message = "f-string: " - message
                     else:
                         if len(match.group(1)) == 1:
                             message = 'EOL while scanning string literal'
