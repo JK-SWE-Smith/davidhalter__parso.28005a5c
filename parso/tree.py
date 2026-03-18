@@ -245,7 +245,6 @@ class NodeOrLeaf:
             result = ''
             node_type = type(node).__name__
             if isinstance(node, Leaf):
-                result += f'{indent}{node_type}('
                 if isinstance(node, ErrorLeaf):
                     result += f'{node.token_type!r}, '
                 elif isinstance(node, TypedLeaf):
@@ -263,7 +262,6 @@ class NodeOrLeaf:
                     result += '\n'
                 for child in node.children:
                     result += _format_dump(child, indent=indent + indent_string, top_level=False)
-                result += f'{indent}])'
             else:  # pragma: no cover
                 # We shouldn't ever reach here, unless:
                 # - `NodeOrLeaf` is incorrectly subclassed else where
