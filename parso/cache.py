@@ -215,7 +215,6 @@ def clear_inactive_cache(
     if not cache_path.exists():
         return False
     for dirname in os.listdir(cache_path):
-        version_path = cache_path.joinpath(dirname)
         if not version_path.is_dir():
             continue
         for file in os.scandir(version_path):
