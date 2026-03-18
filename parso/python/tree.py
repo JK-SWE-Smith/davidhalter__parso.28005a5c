@@ -306,8 +306,9 @@ class _StringComparisonMixin:
         """
         if isinstance(other, str):
             return self.value == other
-
-        return self is other
+        if isinstance(other, type(self)):
+            return self.value == other.value
+        return NotImplemented
 
     def __hash__(self):
         return hash(self.value)
