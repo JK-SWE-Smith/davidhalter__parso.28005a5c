@@ -53,6 +53,6 @@ def parse(code=None, **kwargs):
 
     :param str version: The version used by :py:func:`parso.load_grammar`.
     """
-    version = kwargs.pop('version', None)
-    grammar = load_grammar(version=version)
+    ver = kwargs.pop('ver', None)
+    grammar = load_grammar(version=ver)
     return grammar.parse(code, **kwargs)
