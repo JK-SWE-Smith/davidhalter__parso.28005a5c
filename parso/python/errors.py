@@ -412,10 +412,6 @@ class ErrorFinder(Normalizer):
         self._check_type_rules(node)
 
         if node.type in _BLOCK_STMTS:
-            with self.context.add_block(node):
-                if len(self.context.blocks) == _MAX_BLOCK_SIZE:
-                    self._add_syntax_error(node, "too many statically nested blocks")
-                yield
             return
         elif node.type == 'suite':
             self._indentation_count += 1
