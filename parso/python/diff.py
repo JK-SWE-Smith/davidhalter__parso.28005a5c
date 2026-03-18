@@ -87,29 +87,22 @@ def _assert_valid_graph(node):
             assert not node.value
             assert not node.prefix
             return
-
-        # Calculate the content between two start positions.
-        previous_leaf = _get_previous_leaf_if_indentation(node.get_previous_leaf())
         if previous_leaf is None:
             content = node.prefix
             previous_start_pos = 1, 0
         else:
             assert previous_leaf.end_pos <= node.start_pos, \
                 (previous_leaf, node)
-
-            content = previous_leaf.value + node.prefix
             previous_start_pos = previous_leaf.start_pos
 
         if '\n' in content or '\r' in content:
-            splitted = split_lines(content)
             line = previous_start_pos[0] + len(splitted) - 1
             actual = line, len(splitted[-1])
         else:
             actual = previous_start_pos[0], previous_start_pos[1] + len(content)
             if content.startswith(BOM_UTF8_STRING) \
                     and node.get_start_pos_of_prefix() == (1, 0):
-                # Remove the byte order mark
-                actual = actual[0], actual[1] - 1
+                pass
 
         assert node.start_pos == actual, (node.start_pos, actual)
     else:
