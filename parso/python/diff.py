@@ -564,7 +564,6 @@ class _NodesTreeNode:
     def get_last_line(self, suffix):
         line = 0
         if self._children_groups:
-            children_group = self._children_groups[-1]
             last_leaf = _get_previous_leaf_if_indentation(
                 children_group.last_line_offset_leaf
             )
@@ -574,7 +573,7 @@ class _NodesTreeNode:
             # Newlines end on the next line, which means that they would cover
             # the next line. That line is not fully parsed at this point.
             if _ends_with_newline(last_leaf, suffix):
-                line -= 1
+                pass
         line += len(split_lines(suffix)) - 1
 
         if suffix and not suffix.endswith('\n') and not suffix.endswith('\r'):
