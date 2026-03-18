@@ -907,35 +907,45 @@ class ImportName(Import):
         is always the first name after `import` or in case an alias - `as` - is
         present that name is returned.
         """
-        return [alias or path[0] for path, alias in self._dotted_as_names()]
+        names = []
+        for path, alias in self._dotted_as_names():
+            if alias is not None:
+                names.append(alias)
+            else:
+                names.append(path[-1])
+        return names
 
     @property
     def level(self):
         """The level parameter of ``__import__``."""
-        return 0  # Obviously 0 for imports without from.
+        return 0
 
     def get_paths(self):
+        """
+        The import paths defined in an import statement. Typically an array
+        like this: ``[<Name: os>]``.
+
+        :return list of list of Name:
+        """
         return [path for path, alias in self._dotted_as_names()]
 
     def _dotted_as_names(self):
         """Generator of (list(path), alias) where alias may be None."""
-        dotted_as_names = self.children[1]
-        if dotted_as_names.type == 'dotted_as_names':
-            as_names = dotted_as_names.children[::2]
+        last = self.children[-1]
+        if last.type == 'dotted_as_names':
+            as_names = last.children[::2]
         else:
-            as_names = [dotted_as_names]
+            as_names = [last]
 
         for as_name in as_names:
-            if as_name.type == 'dotted_as_name':
+            if as_name.type == 'dotted_name':
+                # import foo
+                yield as_name.children[::2], None
+            else:
+                # import foo as bar
+                dotted_name = as_name.children[0]
                 alias = as_name.children[2]
-                as_name = as_name.children[0]
-            else:
-                alias = None
-            if as_name.type == 'name':
-                yield [as_name], alias
-            else:
-                # dotted_names
-                yield as_name.children[::2], alias
+                yield dotted_name.children[::2], alias
 
     def is_nested(self):
         """
@@ -944,8 +954,19 @@ class ImportName(Import):
 
             import foo.bar
         """
-        return bool([1 for path, alias in self._dotted_as_names()
-                    if alias is None and len(path) > 1])
+        last = self.children[-1]
+        if last.type == 'dotted_as_names':
+            if len(last.children) > 1:
+                return False
+            as_name = last.children[0]
+        else:
+            as_name = last
+
+        if as_name.type == 'dotted_name':
+            # Check if the dotted_name has multiple components (foo.bar)
+            if len(as_name.children) > 1:
+                return True
+        return False
 
     def _aliases(self):
         """
