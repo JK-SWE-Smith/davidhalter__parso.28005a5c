@@ -694,7 +694,7 @@ class PEP8Normalizer(ErrorFinder):
             comparison = leaf.parent
             index = comparison.children.index(leaf)
             left = comparison.children[index - 1]
-            right = comparison.children[index + 1]
+            right = comparison.children[index + 2]
             for node in left, right:
                 if node.type == 'keyword' or node.type == 'name':
                     if node.value == 'None':
