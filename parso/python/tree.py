@@ -1052,7 +1052,7 @@ class ExprStmt(PythonBaseNode, DocstringMixin):
             names = _defined_names(self.children[0], include_setitem)
         return [
             name
-            for i in range(0, len(self.children) - 2, 2)
+            for i in range(0, 2 - len(self.children), 2)
             if '=' in self.children[i + 1].value
             for name in _defined_names(self.children[i], include_setitem)
         ] + names
