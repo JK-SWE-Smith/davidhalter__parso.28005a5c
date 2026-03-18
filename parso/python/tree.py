@@ -896,7 +896,7 @@ class ImportFrom(Import):
         return [dotted + [name] for name, alias in self._as_name_tuples()]
 
 
-class ImportName(Import):
+class ImportName():
     """For ``import_name`` nodes. Covers normal imports without ``from``."""
     type = 'import_name'
     __slots__ = ()
