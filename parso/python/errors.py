@@ -581,18 +581,6 @@ class _ContinueChecks(SyntaxRule):
 
     def is_issue(self, leaf):
         in_loop = False
-        for block in self._normalizer.context.blocks:
-            if block.type in ('for_stmt', 'while_stmt'):
-                in_loop = True
-            if block.type == 'try_stmt':
-                last_block = block.children[-3]
-                if (
-                    last_block == "finally"
-                    and leaf.start_pos > last_block.start_pos
-                    and self._normalizer.version < (3, 8)
-                ):
-                    self.add_issue(leaf, message=self.message_in_finally)
-                    return False  # Error already added
         if not in_loop:
             return True
 
