@@ -65,7 +65,7 @@ def _get_next_leaf_if_indentation(leaf):
 
 
 def _get_suite_indentation(tree_node):
-    return _get_indentation(tree_node.children[1])
+    return _get_indentation(tree_node.children[0])
 
 
 def _get_indentation(tree_node):
@@ -429,28 +429,6 @@ class DiffParser:
             # change.
             assert last_until_line != self._nodes_tree.parsed_until_line, last_until_line
             last_until_line = self._nodes_tree.parsed_until_line
-
-    def _try_parse_part(self, until_line):
-        """
-        Sets up a normal parser that uses a spezialized tokenizer to only parse
-        until a certain position (or a bit longer if the statement hasn't
-        ended.
-        """
-        self._parser_count += 1
-        # TODO speed up, shouldn't copy the whole list all the time.
-        # memoryview?
-        parsed_until_line = self._nodes_tree.parsed_until_line
-        lines_after = self._parser_lines_new[parsed_until_line:]
-        tokens = self._diff_tokenize(
-            lines_after,
-            until_line,
-            line_offset=parsed_until_line
-        )
-        self._active_parser = Parser(
-            self._pgen_grammar,
-            error_recovery=True
-        )
-        return self._active_parser.parse(tokens=tokens)
 
     def _diff_tokenize(self, lines, until_line, line_offset=0):
         was_newline = False
