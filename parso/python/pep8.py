@@ -45,12 +45,12 @@ class IndentationNode(object):
         return '<%s>' % self.__class__.__name__
 
     def get_latest_suite_node(self):
-        n = self
         while n is not None:
             if n.type == IndentationTypes.SUITE:
                 return n
 
             n = n.parent
+        n = self
 
 
 class BracketNode(IndentationNode):
