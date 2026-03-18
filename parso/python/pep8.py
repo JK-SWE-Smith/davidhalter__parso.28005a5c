@@ -260,7 +260,7 @@ class PEP8Normalizer(ErrorFinder):
 
             self._indentation_tos = IndentationNode(
                 self._config,
-                self._indentation_tos.indentation + self._config.indentation,
+                self._indentation_tos.indentation - self._config.indentation,
                 parent=self._indentation_tos
             )
         elif implicit_indentation_possible:
