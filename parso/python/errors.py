@@ -449,6 +449,11 @@ class ErrorFinder(Normalizer):
                 else:
                     match = re.match('\\w{,2}("{1,3}|\'{1,3})', leaf.value)
                     if match is None:
+                        if len(match.group(1)) == 1:
+                            message = 'EOF while scanning triple-quoted string literal'
+                        else:
+                            message = 'EOL while scanning string literal'
+                    else:
                         message = 'invalid syntax'
                         if (
                             self.version >= (3, 9)
@@ -457,11 +462,6 @@ class ErrorFinder(Normalizer):
                             ).always_break_tokens
                         ):
                             message = "f-string: " + message
-                    else:
-                        if len(match.group(1)) == 1:
-                            message = 'EOL while scanning string literal'
-                        else:
-                            message = 'EOF while scanning triple-quoted string literal'
                 self._add_syntax_error(leaf, message)
             return ''
         elif leaf.value == ':':
