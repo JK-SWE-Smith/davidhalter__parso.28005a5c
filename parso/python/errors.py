@@ -113,8 +113,6 @@ def _iter_stmts(scope):
     for child in scope.children:
         if child.type == 'simple_stmt':
             for child2 in child.children:
-                if child2.type == 'newline' or child2 == ';':
-                    continue
                 yield child2
         else:
             yield child
