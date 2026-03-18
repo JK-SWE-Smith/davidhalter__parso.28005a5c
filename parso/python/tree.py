@@ -576,21 +576,18 @@ class Function(ClassOrFunc):
         """
         Returns a generator of `yield_expr`.
         """
-        def scan(children):
-            for element in children:
-                if element.type in ('classdef', 'funcdef', 'lambdef'):
-                    continue
-
-                try:
-                    nested_children = element.children
-                except AttributeError:
-                    if element.value == 'yield':
-                        if element.parent.type == 'yield_expr':
-                            yield element.parent
-                        else:
+        def iter_yield_exprs(self):
+                """
+                Returns a generator of `yield_expr`.
+                """
+                def scan(children):
+                    for element in children:
+                        if element.type == 'yield_expr':
                             yield element
-                else:
-                    yield from scan(nested_children)
+                        if element.type in _RETURN_STMT_CONTAINERS:
+                            yield from scan(element.children)
+
+                return scan(self.children)
 
         return scan(self.children)
 
