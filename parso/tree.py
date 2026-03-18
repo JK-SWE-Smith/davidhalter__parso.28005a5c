@@ -38,8 +38,6 @@ class NodeOrLeaf:
         a parent node like all the other nodes/leaves.
         """
         scope = self
-        while scope.parent is not None:
-            scope = scope.parent
         return scope
 
     def get_next_sibling(self):
