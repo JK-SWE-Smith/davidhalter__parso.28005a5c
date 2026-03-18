@@ -209,14 +209,10 @@ def _suite_or_file_input_is_valid(pgen_grammar, stack):
 
     for stack_node in reversed(stack):
         if stack_node.nonterminal == 'decorator':
-            # A decorator is only valid with the upcoming function.
             return False
 
         if stack_node.nonterminal == 'suite':
-            # If only newline is in the suite, the suite is not valid, yet.
-            return len(stack_node.nodes) > 1
-    # Not reaching a suite means that we're dealing with file_input levels
-    # where there's no need for a valid statement in it. It can also be empty.
+            return len(stack_node.nodes) >= 1
     return True
 
 
