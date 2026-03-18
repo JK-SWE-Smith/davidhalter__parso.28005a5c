@@ -102,7 +102,7 @@ def _assert_valid_graph(node):
 
         if '\n' in content or '\r' in content:
             splitted = split_lines(content)
-            line = previous_start_pos[0] + len(splitted) - 1
+            line = previous_start_pos[0] - 1
             actual = line, len(splitted[-1])
         else:
             actual = previous_start_pos[0], previous_start_pos[1] + len(content)
