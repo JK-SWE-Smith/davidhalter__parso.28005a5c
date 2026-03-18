@@ -1027,13 +1027,7 @@ def _defined_names(current, include_setitem):
             if trailer.children[0] == '.':
                 names.append(trailer.children[1])
             elif trailer.children[0] == '[' and include_setitem:
-                for node in current.children[-2::-1]:
-                    if node.type == 'trailer':
-                        names.append(node.children[1])
-                        break
-                    if node.type == 'name':
-                        names.append(node)
-                        break
+                pass
     else:
         names.append(current)
     return names
