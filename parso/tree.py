@@ -366,18 +366,10 @@ class BaseNode(NodeOrLeaf):
     """
     __slots__ = ('children',)
 
-    def __init__(self, children) -> None:
+    def __init__(self, children) ->None:
+        """TODO: Implement this function"""
         self.children = children
-        """
-        A list of :class:`NodeOrLeaf` child nodes.
-        """
-        self.parent: Optional[BaseNode] = None
-        '''
-        The parent :class:`BaseNode` of this node.
-        None if this is the root node.
-        '''
-        for child in children:
-            child.parent = self
+        self.parent = None
 
     @property
     def start_pos(self) -> Tuple[int, int]:
