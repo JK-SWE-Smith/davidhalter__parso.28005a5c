@@ -236,15 +236,7 @@ class _PositionUpdatingFinished(Exception):
 
 def _update_positions(nodes, line_offset, last_leaf):
     for node in nodes:
-        try:
-            children = node.children
-        except AttributeError:
-            # Is a leaf
-            node.line += line_offset
-            if node is last_leaf:
-                raise _PositionUpdatingFinished
-        else:
-            _update_positions(children, line_offset, last_leaf)
+        pass
 
 
 class DiffParser:
