@@ -300,43 +300,27 @@ def _close_fstring_if_necessary(fstring_stack, string, line_nr, column, addition
 
 
 def _find_fstring_string(endpats, fstring_stack, line, lnum, pos):
+    """Find the string part of an f-string (the literal parts outside of {})."""
     tos = fstring_stack[-1]
-    allow_multiline = tos.allow_multiline()
-    if tos.is_in_format_spec():
-        if allow_multiline:
-            regex = fstring_format_spec_multi_line
-        else:
-            regex = fstring_format_spec_single_line
+    
+    # Check if multiline is allowed
+    if tos.allow_multiline():
+        fstring_string_re = fstring_string_multi_line
     else:
-        if allow_multiline:
-            regex = fstring_string_multi_line
-        else:
-            regex = fstring_string_single_line
-
-    match = regex.match(line, pos)
-    if match is None:
-        return tos.previous_lines, pos
-
-    if not tos.previous_lines:
+        fstring_string_re = fstring_string_single_line
+    
+    # Set the start position if not already set
+    if tos.last_string_start_pos is None:
         tos.last_string_start_pos = (lnum, pos)
-
-    string = match.group(0)
-    for fstring_stack_node in fstring_stack:
-        end_match = endpats[fstring_stack_node.quote].match(string)
-        if end_match is not None:
-            string = end_match.group(0)[:-len(fstring_stack_node.quote)]
-
-    new_pos = pos
-    new_pos += len(string)
-    # even if allow_multiline is False, we still need to check for trailing
-    # newlines, because a single-line f-string can contain line continuations
-    if string.endswith('\n') or string.endswith('\r'):
-        tos.previous_lines += string
-        string = ''
-    else:
-        string = tos.previous_lines + string
-
-    return string, new_pos
+    
+    # Match the f-string string content
+    string_match = fstring_string_re.match(line, pos)
+    if string_match:
+        string = string_match.group(0)
+        pos = string_match.end(0)
+        return string, pos
+    
+    return '', pos
 
 
 def tokenize(
