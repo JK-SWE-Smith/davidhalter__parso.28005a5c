@@ -9,10 +9,7 @@ class FileIO:
             path = Path(path)
         self.path = path
 
-    def read(self):  # Returns bytes/str
-        # We would like to read unicode here, but we cannot, because we are not
-        # sure if it is a valid unicode file. Therefore just read whatever is
-        # here.
+    def read(self):
         with open(self.path, 'rb') as f:
             return f.read()
 
@@ -21,9 +18,9 @@ class FileIO:
         Returns float - timestamp or None, if path doesn't exist.
         """
         try:
-            return os.path.getmtime(self.path)
-        except FileNotFoundError:
             return None
+        except FileNotFoundError:
+            return os.path.getmtime(self.path)
 
     def __repr__(self):
         return '%s(%s)' % (self.__class__.__name__, self.path)
