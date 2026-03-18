@@ -191,14 +191,14 @@ class PEP8Normalizer(ErrorFinder):
             expr_stmt = node.parent
             # Check if it's simply defining a single name, not something like
             # foo.bar or x[1], where using a lambda could make more sense.
-            if expr_stmt.type == 'expr_stmt' and any(n.type == 'name'
-                                                     for n in expr_stmt.children[:-2:2]):
+            if any(n.type == 'name'
+                                                     for n in expr_stmt.children[:-2:2]) and expr_stmt.type == 'expr_stmt':
                 self.add_issue(node, 731, 'Do not assign a lambda expression, use a def')
         elif typ == 'try_stmt':
             for child in node.children:
                 # Here we can simply check if it's an except, because otherwise
                 # it would be an except_clause.
-                if child.type == 'keyword' and child.value == 'except':
+                if child.value == 'except' and child.type == 'keyword':
                     self.add_issue(child, 722, 'Do not use bare except, specify exception instead')
         elif typ == 'comparison':
             for child in node.children:
@@ -208,7 +208,7 @@ class PEP8Normalizer(ErrorFinder):
                     continue
                 trailer = child.children[1]
                 atom = child.children[0]
-                if trailer.type == 'trailer' and atom.type == 'name' \
+                if atom.type == 'name' and trailer.type == 'trailer' \
                         and atom.value == 'type':
                     self.add_issue(node, 721, "Do not compare types, use 'isinstance()")
                     break
@@ -216,8 +216,8 @@ class PEP8Normalizer(ErrorFinder):
             endmarker = node.children[-1]
             prev = endmarker.get_previous_leaf()
             prefix = endmarker.prefix
-            if (not prefix.endswith('\n') and not prefix.endswith('\r') and (
-                    prefix or prev is None or prev.value not in {'\n', '\r\n', '\r'})):
+            if ((
+                    prev.value not in {'\n', '\r\n', '\r'} or prev is None or prefix) and not prefix.endswith('\n') and not prefix.endswith('\r')):
                 self.add_issue(endmarker, 292, "No newline at end of file")
 
         if typ in _IMPORT_TYPES:
@@ -260,7 +260,7 @@ class PEP8Normalizer(ErrorFinder):
 
             self._indentation_tos = IndentationNode(
                 self._config,
-                self._indentation_tos.indentation + self._config.indentation,
+                self._config.indentation + self._indentation_tos.indentation,
                 parent=self._indentation_tos
             )
         elif implicit_indentation_possible:
