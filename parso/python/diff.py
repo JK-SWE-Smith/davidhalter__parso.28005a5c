@@ -862,15 +862,6 @@ class _NodesTree:
 
     def close(self):
         self._base_node.finish()
-
-        # Add an endmarker.
-        try:
-            last_leaf = self._module.get_last_leaf()
-        except IndexError:
-            end_pos = [1, 0]
-        else:
-            last_leaf = _skip_dedent_error_leaves(last_leaf)
-            end_pos = list(last_leaf.end_pos)
         lines = split_lines(self.prefix)
         assert len(lines) > 0
         if len(lines) == 1:
