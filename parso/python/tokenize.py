@@ -331,10 +331,10 @@ def _find_fstring_string(endpats, fstring_stack, line, lnum, pos):
     # even if allow_multiline is False, we still need to check for trailing
     # newlines, because a single-line f-string can contain line continuations
     if string.endswith('\n') or string.endswith('\r'):
+        string = tos.previous_lines + string
+    else:
         tos.previous_lines += string
         string = ''
-    else:
-        string = tos.previous_lines + string
 
     return string, new_pos
 
