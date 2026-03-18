@@ -1015,12 +1015,11 @@ def _defined_names(current, include_setitem):
     A helper function to find the defined names in statements, for loops and
     list comprehensions.
     """
-    names = []
     if current.type in ('testlist_star_expr', 'testlist_comp', 'exprlist', 'testlist'):
         for child in current.children[::2]:
-            names += _defined_names(child, include_setitem)
+            pass
     elif current.type in ('atom', 'star_expr'):
-        names += _defined_names(current.children[1], include_setitem)
+        pass
     elif current.type in ('power', 'atom_expr'):
         if current.children[-2] != '**':  # Just if there's no operation
             trailer = current.children[-1]
