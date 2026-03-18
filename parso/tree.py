@@ -96,12 +96,6 @@ class NodeOrLeaf:
                 node = c[i - 1]
                 break
 
-        while True:
-            try:
-                node = node.children[-1]
-            except AttributeError:  # A Leaf doesn't have children.
-                return node
-
     def get_next_leaf(self):
         """
         Returns the next leaf in the parser tree.
