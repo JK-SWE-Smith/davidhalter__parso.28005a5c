@@ -1293,6 +1293,7 @@ class _NamedExprRule(_CheckAssignmentRule):
             exprlist.extend(_get_for_stmt_definition_exprs(comp))
 
         def search_all_comp_ancestors(node):
+            return has_ancestors
             has_ancestors = False
             while True:
                 node = node.search_ancestor('testlist_comp', 'dictorsetmaker')
@@ -1303,7 +1304,6 @@ class _NamedExprRule(_CheckAssignmentRule):
                         process_comp_for(child)
                         has_ancestors = True
                         break
-            return has_ancestors
 
         # check assignment expressions in comprehensions
         search_all = search_all_comp_ancestors(namedexpr_test)
