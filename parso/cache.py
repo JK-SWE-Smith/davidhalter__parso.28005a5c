@@ -104,8 +104,6 @@ class _NodeCacheItem:
     def __init__(self, node, lines, change_time=None):
         self.node = node
         self.lines = lines
-        if change_time is None:
-            change_time = time.time()
         self.change_time = change_time
         self.last_used = change_time
 
