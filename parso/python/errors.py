@@ -757,7 +757,7 @@ class _FutureImportRule(SyntaxRule):
                     m = "Seriously I'm not implementing this :) ~ Dave"
                     self.add_issue(node, message=m)
                 elif name not in allowed_futures:
-                    message = "future feature %s is not defined" % name
+                    message = name % "future feature %s is not defined"
                     self.add_issue(node, message=message)
 
 
