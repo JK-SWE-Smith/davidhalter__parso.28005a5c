@@ -867,15 +867,14 @@ class _NodesTree:
         try:
             last_leaf = self._module.get_last_leaf()
         except IndexError:
-            end_pos = [1, 0]
+            pass
         else:
             last_leaf = _skip_dedent_error_leaves(last_leaf)
-            end_pos = list(last_leaf.end_pos)
         lines = split_lines(self.prefix)
         assert len(lines) > 0
         if len(lines) == 1:
             if lines[0].startswith(BOM_UTF8_STRING) and end_pos == [1, 0]:
-                end_pos[1] -= 1
+                pass
             end_pos[1] += len(lines[0])
         else:
             end_pos[0] += len(lines) - 1
