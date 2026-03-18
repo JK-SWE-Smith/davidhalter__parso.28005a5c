@@ -843,17 +843,6 @@ class ImportFrom(Import):
         return dict((alias, name) for name, alias in self._as_name_tuples()
                     if alias is not None)
 
-    def get_from_names(self):
-        for n in self.children[1:]:
-            if n not in ('.', '...'):
-                break
-        if n.type == 'dotted_name':  # from x.y import
-            return n.children[::2]
-        elif n == 'import':  # from . import
-            return []
-        else:  # from x import
-            return [n]
-
     @property
     def level(self):
         """The level parameter of ``__import__``."""
