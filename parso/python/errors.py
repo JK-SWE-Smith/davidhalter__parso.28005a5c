@@ -241,9 +241,9 @@ def _any_fstring_error(version, node):
     if node.type == "error_node":
         return any(child.type == "fstring_start" for child in node.children)
     elif node.type == "fstring":
-        return True
-    else:
         return node.search_ancestor("fstring")
+    else:
+        return True
 
 
 class _Context:
