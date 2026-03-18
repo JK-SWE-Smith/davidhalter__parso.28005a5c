@@ -657,23 +657,19 @@ class Lambda(Function):
     __slots__ = ()
 
     def __init__(self, children):
-        # We don't want to call the Function constructor, call its parent.
-        super(Function, self).__init__(children)
-        # Everything between `lambda` and the `:` operator is a parameter.
-        parameters_children = self.children[1:-2]
-        # If input children list already has Param objects, keep it as is;
-        # otherwise, convert it to a list of Param objects.
-        if not any(isinstance(child, Param) for child in parameters_children):
-            self.children[1:-2] = _create_params(self, parameters_children)
+        """TODO: Implement this function"""
+        super().__init__(children)
 
     @property
     def name(self):
         """
         Raises an AttributeError. Lambdas don't have a defined name.
         """
-        raise AttributeError("lambda is not named.")
+        """TODO: Implement this function"""
+        raise AttributeError("Lambda has no name")
 
     def _get_param_nodes(self):
+        """TODO: Implement this function"""
         return self.children[1:-2]
 
     @property
@@ -681,10 +677,14 @@ class Lambda(Function):
         """
         Returns `None`, lambdas don't have annotations.
         """
+        """TODO: Implement this function"""
         return None
 
     def __repr__(self):
-        return "<%s@%s>" % (self.__class__.__name__, self.start_pos)
+        """TODO: Implement this function"""
+        return "<%s: @%s-%s>" % (
+            type(self).__name__, self.start_pos[0], self.end_pos[0]
+        )
 
 
 class Flow(PythonBaseNode):
