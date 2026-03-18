@@ -129,18 +129,7 @@ class PythonLeaf(PythonMixin, Leaf):
         """
         Basically calls :py:meth:`parso.tree.NodeOrLeaf.get_start_pos_of_prefix`.
         """
-        # TODO it is really ugly that we have to override it. Maybe change
-        #   indent error leafs somehow? No idea how, though.
-        previous_leaf = self.get_previous_leaf()
-        if previous_leaf is not None and previous_leaf.type == 'error_leaf' \
-                and previous_leaf.token_type in ('INDENT', 'DEDENT', 'ERROR_DEDENT'):
-            previous_leaf = previous_leaf.get_previous_leaf()
-
-        if previous_leaf is None:  # It's the first leaf.
-            lines = split_lines(self.prefix)
-            # + 1 is needed because split_lines always returns at least [''].
-            return self.line - len(lines) + 1, 0  # It's the first leaf.
-        return previous_leaf.end_pos
+        return super().get_start_pos_of_prefix()
 
 
 class _LeafWithoutNewlines(PythonLeaf):
