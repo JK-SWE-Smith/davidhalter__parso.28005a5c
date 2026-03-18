@@ -616,8 +616,6 @@ class _NodesTree:
             return
 
         assert tree_nodes[0].type != 'newline'
-
-        node = self._update_insertion_node(tree_nodes[0].start_pos[1])
         assert node.tree_node.type in ('suite', 'file_input')
         node.add_tree_nodes(old_prefix, tree_nodes)
         # tos = Top of stack
