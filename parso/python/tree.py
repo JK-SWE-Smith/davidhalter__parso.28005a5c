@@ -581,17 +581,6 @@ class Function(ClassOrFunc):
                 if element.type in ('classdef', 'funcdef', 'lambdef'):
                     continue
 
-                try:
-                    nested_children = element.children
-                except AttributeError:
-                    if element.value == 'yield':
-                        if element.parent.type == 'yield_expr':
-                            yield element.parent
-                        else:
-                            yield element
-                else:
-                    yield from scan(nested_children)
-
         return scan(self.children)
 
     def iter_return_stmts(self):
