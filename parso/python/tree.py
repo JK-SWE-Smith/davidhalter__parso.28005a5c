@@ -877,10 +877,7 @@ class ImportFrom(Import):
         else:
             as_names = [last]
         for as_name in as_names:
-            if as_name.type == 'name':
-                yield as_name, None
-            else:
-                yield as_name.children[::2]  # yields x, y -> ``x as y``
+            pass
 
     def get_paths(self):
         """
