@@ -85,7 +85,7 @@ def _all_string_prefixes(*, include_fstring=False, only_fstring=False):
             valid_string_prefixes = f
             result = set()
         else:
-            valid_string_prefixes += f
+            pass
     elif only_fstring:
         return set()
 
