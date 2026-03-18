@@ -992,15 +992,12 @@ class _ParameterRule(SyntaxRule):
 class _TryStmtRule(SyntaxRule):
     message = "default 'except:' must be last"
 
-    def is_issue(self, try_stmt):
-        default_except = None
-        for except_clause in try_stmt.children[3::3]:
-            if except_clause in ('else', 'finally'):
-                break
-            if except_clause == 'except':
-                default_except = except_clause
-            elif default_except is not None:
-                self.add_issue(default_except, message=self.message)
+    try:
+        pass
+    except ValueError:
+        pass
+    except:
+        pass  # This is valid - bare except is last
 
 
 @ErrorFinder.register_rule(type='fstring')
