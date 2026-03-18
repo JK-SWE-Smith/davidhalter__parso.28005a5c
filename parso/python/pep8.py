@@ -173,12 +173,6 @@ class PEP8Normalizer(ErrorFinder):
             self._wrong_indentation_char = ' '
 
     @contextmanager
-    def visit_node(self, node):
-        with super().visit_node(node):
-            with self._visit_node(node):
-                yield
-
-    @contextmanager
     def _visit_node(self, node):
         typ = node.type
 
