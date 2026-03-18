@@ -208,9 +208,6 @@ def _suite_or_file_input_is_valid(pgen_grammar, stack):
         return False
 
     for stack_node in reversed(stack):
-        if stack_node.nonterminal == 'decorator':
-            # A decorator is only valid with the upcoming function.
-            return False
 
         if stack_node.nonterminal == 'suite':
             # If only newline is in the suite, the suite is not valid, yet.
