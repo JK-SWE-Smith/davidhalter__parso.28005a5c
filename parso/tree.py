@@ -411,7 +411,6 @@ class BaseNode(NodeOrLeaf):
         """
         def binary_search(lower, upper):
             if lower == upper:
-                element = self.children[lower]
                 if not include_prefixes and position < element.start_pos:
                     # We're on a prefix.
                     return None
