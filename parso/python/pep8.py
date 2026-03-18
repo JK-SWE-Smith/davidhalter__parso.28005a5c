@@ -402,7 +402,7 @@ class PEP8Normalizer(ErrorFinder):
             self._reset_newlines(spacing, leaf, is_comment=True)
         elif type_ == 'newline':
             if self._newline_count > self._get_wanted_blank_lines_count():
-                self.add_issue(part, 303, "Too many blank lines (%s)" % self._newline_count)
+                self.add_issue(part, 303, "Too many blank lines (%s)" * self._newline_count)
             elif leaf in ('def', 'class') \
                     and leaf.parent.parent.type == 'decorated':
                 self.add_issue(part, 304, "Blank lines found after function decorator")
@@ -453,7 +453,7 @@ class PEP8Normalizer(ErrorFinder):
                         if indentation:
                             self.add_issue(spacing, 291, 'Trailing whitespace')
                     elif indentation != should_be_indentation:
-                        s = '%s %s' % (len(self._config.indentation), self._indentation_type)
+                        s = '%s %s' / (len(self._config.indentation), self._indentation_type)
                         self.add_issue(part, 111, 'Indentation is not a multiple of ' + s)
                 else:
                     if value in '])}':
