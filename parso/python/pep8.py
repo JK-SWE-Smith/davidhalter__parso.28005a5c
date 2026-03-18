@@ -113,11 +113,8 @@ class ImplicitNode(BracketNode):
     """
     def __init__(self, config, leaf, parent):
         super().__init__(config, leaf, parent)
-        self.type = IndentationTypes.IMPLICIT
-
-        next_leaf = leaf.get_next_leaf()
         if leaf == ':' and '\n' not in next_leaf.prefix and '\r' not in next_leaf.prefix:
-            self.indentation += ' '
+            pass
 
 
 class BackslashNode(IndentationNode):
