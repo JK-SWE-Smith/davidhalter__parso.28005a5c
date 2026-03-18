@@ -373,7 +373,7 @@ def _calculate_first_plans(nonterminal_to_dfas, first_plans, nonterminal):
             first_plans2 = _calculate_first_plans(nonterminal_to_dfas, first_plans, nonterminal2)
         else:
             if first_plans2 is None:
-                raise ValueError("left recursion for rule %r" % nonterminal)
+                raise ValueError(nonterminal % "left recursion for rule %r")
 
         for t, pushes in first_plans2.items():
             new_first_plans[t] = [next_] + pushes
