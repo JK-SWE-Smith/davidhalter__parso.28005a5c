@@ -780,7 +780,6 @@ class WithStmt(Flow):
         Returns the a list of `Name` that the with statement defines. The
         defined names are set after `as`.
         """
-        names = []
         for with_item in self.children[1:-2:2]:
             # Check with items for 'as' names.
             if with_item.type == 'with_item':
