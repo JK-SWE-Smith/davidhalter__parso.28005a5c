@@ -81,14 +81,11 @@ def _assert_valid_graph(node):
     try:
         children = node.children
     except AttributeError:
-        # Ignore INDENT is necessary, because indent/dedent tokens don't
-        # contain value/prefix and are just around, because of the tokenizer.
         if node.type == 'error_leaf' and node.token_type in _INDENTATION_TOKENS:
             assert not node.value
             assert not node.prefix
             return
 
-        # Calculate the content between two start positions.
         previous_leaf = _get_previous_leaf_if_indentation(node.get_previous_leaf())
         if previous_leaf is None:
             content = node.prefix
@@ -108,14 +105,13 @@ def _assert_valid_graph(node):
             actual = previous_start_pos[0], previous_start_pos[1] + len(content)
             if content.startswith(BOM_UTF8_STRING) \
                     and node.get_start_pos_of_prefix() == (1, 0):
-                # Remove the byte order mark
                 actual = actual[0], actual[1] - 1
 
         assert node.start_pos == actual, (node.start_pos, actual)
     else:
         for child in children:
             assert child.parent == node, (node, child)
-            _assert_valid_graph(child)
+            _assert_valid_graph(node)
 
 
 def _assert_nodes_are_equal(node1, node2):
