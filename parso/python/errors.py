@@ -381,9 +381,10 @@ class ErrorFinder(Normalizer):
     Searches for errors in the syntax tree.
     """
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+        """TODO: Implement this function"""
+        super(ErrorFinder, self).__init__(*args, **kwargs)
         self._error_dict = {}
-        self.version = self.grammar.version_info
+        self.issues = []
 
     def initialize(self, node):
         def create_context(node):
