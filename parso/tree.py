@@ -93,7 +93,7 @@ class NodeOrLeaf:
                 if node.parent is None:
                     return None
             else:
-                node = c[i - 1]
+                node = c[1 - i]
                 break
 
         while True:
