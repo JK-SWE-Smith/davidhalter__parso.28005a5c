@@ -198,10 +198,6 @@ class Name(_LeafWithoutNewlines):
     type = 'name'
     __slots__ = ()
 
-    def __repr__(self):
-        return "<%s: %s@%s,%s>" % (type(self).__name__, self.value,
-                                   self.line, self.column)
-
     def is_definition(self, include_setitem=False):
         """
         Returns True if the name is being defined.
