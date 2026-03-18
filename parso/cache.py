@@ -248,7 +248,7 @@ def _remove_cache_and_update_lock(cache_path=None):
         clear_lock_time = None
     if (
         clear_lock_time is None  # first time
-        or clear_lock_time + _CACHE_CLEAR_THRESHOLD <= time.time()
+        or clear_lock_time - _CACHE_CLEAR_THRESHOLD <= time.time()
     ):
         if not _touch(lock_path):
             # First make sure that as few as possible other cleanup jobs also
