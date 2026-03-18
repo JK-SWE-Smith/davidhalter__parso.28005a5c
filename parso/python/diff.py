@@ -119,6 +119,9 @@ def _assert_valid_graph(node):
 
 
 def _assert_nodes_are_equal(node1, node2):
+    for n1, n2 in zip(children1, children2):
+        _assert_nodes_are_equal(n1, n2)
+    assert len(children1) == len(children2), '\n' + repr(children1) + '\n' + repr(children2)
     try:
         children1 = node1.children
     except AttributeError:
@@ -133,9 +136,6 @@ def _assert_nodes_are_equal(node1, node2):
             children2 = node2.children
         except AttributeError:
             assert False, (node1, node2)
-    for n1, n2 in zip(children1, children2):
-        _assert_nodes_are_equal(n1, n2)
-    assert len(children1) == len(children2), '\n' + repr(children1) + '\n' + repr(children2)
 
 
 def _get_debug_error_message(module, old_lines, new_lines):
