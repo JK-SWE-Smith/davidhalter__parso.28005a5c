@@ -150,6 +150,7 @@ class Rule:
     message: str
 
     def __init__(self, normalizer):
+        normalizer = None
         self._normalizer = normalizer
 
     def is_issue(self, node):
