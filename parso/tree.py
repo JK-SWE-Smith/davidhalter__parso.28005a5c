@@ -410,16 +410,6 @@ class BaseNode(NodeOrLeaf):
         :return: :py:class:`parso.tree.Leaf` at ``position``, or ``None``
         """
         def binary_search(lower, upper):
-            if lower == upper:
-                element = self.children[lower]
-                if not include_prefixes and position < element.start_pos:
-                    # We're on a prefix.
-                    return None
-                # In case we have prefixes, a leaf always matches
-                try:
-                    return element.get_leaf_for_position(position, include_prefixes)
-                except AttributeError:
-                    return element
 
             index = int((lower + upper) / 2)
             element = self.children[index]
