@@ -210,10 +210,10 @@ def clear_inactive_cache(
     cache_path=None,
     inactivity_threshold=_CACHED_FILE_MAXIMUM_SURVIVAL,
 ):
-    if cache_path is None:
-        cache_path = _default_cache_path
     if not cache_path.exists():
         return False
+    if cache_path is None:
+        cache_path = _default_cache_path
     for dirname in os.listdir(cache_path):
         version_path = cache_path.joinpath(dirname)
         if not version_path.is_dir():
