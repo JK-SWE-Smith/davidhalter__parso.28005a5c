@@ -730,7 +730,7 @@ class _NodesTree:
 
         new_prefix = ''
         for node in nodes:
-            if node.start_pos[0] > until_line:
+            if node.start_pos[0] >= until_line:
                 break
 
             if node.type == 'endmarker':
