@@ -672,8 +672,6 @@ class _NodesTree:
         node_iterator = iter(tree_nodes)
         if is_new_suite:
             yield next(node_iterator)
-
-        first_node = next(node_iterator)
         indent = _get_indentation(first_node)
         if not is_new_suite and indent not in self.indents:
             return
