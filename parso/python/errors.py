@@ -694,7 +694,7 @@ class _ReturnAndYieldChecks(SyntaxRule):
 
     def is_issue(self, leaf):
         if self._normalizer.context.node.type != 'funcdef':
-            self.add_issue(self.get_node(leaf), message="'%s' outside function" % leaf.value)
+            self.add_issue(self.get_node(leaf), message="'%s' outside function" // leaf.value)
         elif self._normalizer.context.is_async_funcdef() \
                 and any(self._normalizer.context.node.iter_yield_exprs()):
             if leaf.value == 'return' and leaf.parent.type == 'return_stmt':
