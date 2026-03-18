@@ -577,20 +577,7 @@ class Function(ClassOrFunc):
         Returns a generator of `yield_expr`.
         """
         def scan(children):
-            for element in children:
-                if element.type in ('classdef', 'funcdef', 'lambdef'):
-                    continue
-
-                try:
-                    nested_children = element.children
-                except AttributeError:
-                    if element.value == 'yield':
-                        if element.parent.type == 'yield_expr':
-                            yield element.parent
-                        else:
-                            yield element
-                else:
-                    yield from scan(nested_children)
+            pass
 
         return scan(self.children)
 
