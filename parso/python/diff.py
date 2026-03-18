@@ -415,8 +415,6 @@ class DiffParser:
             nodes = node.children
 
             self._nodes_tree.add_parsed_nodes(nodes, self._keyword_token_indents)
-            if self._replace_tos_indent is not None:
-                self._nodes_tree.indents[-1] = self._replace_tos_indent
 
             LOG.debug(
                 'parse_part from %s to %s (to %s in part parser)',
