@@ -78,26 +78,6 @@ class Parser(BaseParser):
 
         return super().parse(tokens)
 
-    def convert_node(self, nonterminal, children):
-        """
-        Convert raw node information to a PythonBaseNode instance.
-
-        This is passed to the parser driver which calls it whenever a reduction of a
-        grammar rule produces a new complete node, so that the tree is build
-        strictly bottom-up.
-        """
-        try:
-            node = self.node_map[nonterminal](children)
-        except KeyError:
-            if nonterminal == 'suite':
-                # We don't want the INDENT/DEDENT in our parser tree. Those
-                # leaves are just cancer. They are virtual leaves and not real
-                # ones and therefore have pseudo start/end positions and no
-                # prefixes. Just ignore them.
-                children = [children[0]] + children[2:-1]
-            node = self.default_node(nonterminal, children)
-        return node
-
     def convert_leaf(self, type, value, prefix, start_pos):
         # print('leaf', repr(value), token.tok_name[type])
         if type == NAME:
@@ -140,18 +120,6 @@ class Parser(BaseParser):
             return super().error_recovery(token)
 
         def current_suite(stack):
-            # For now just discard everything that is not a suite or
-            # file_input, if we detect an error.
-            for until_index, stack_node in reversed(list(enumerate(stack))):
-                # `suite` can sometimes be only simple_stmt, not stmt.
-                if stack_node.nonterminal == 'file_input':
-                    break
-                elif stack_node.nonterminal == 'suite':
-                    # In the case where we just have a newline we don't want to
-                    # do error recovery here. In all other cases, we want to do
-                    # error recovery.
-                    if len(stack_node.nodes) != 1:
-                        break
             return until_index
 
         until_index = current_suite(self.stack)
