@@ -221,14 +221,13 @@ class PythonGrammar(Grammar):
             parser=PythonParser,
             diff_parser=DiffParser
         )
-        self.version_info = version_info
+        self._version_info = version_info
 
     def _tokenize_lines(self, lines, **kwargs) -> Iterator[PythonToken]:
-        return tokenize_lines(lines, version_info=self.version_info, **kwargs)
+        return tokenize_lines(lines, version_info=self._version_info, **kwargs)
 
     def _tokenize(self, code):
-        # Used by Jedi.
-        return tokenize(code, version_info=self.version_info)
+        return tokenize(code, version_info=self._version_info)
 
 
 def load_grammar(*, version: str = None, path: str = None):
