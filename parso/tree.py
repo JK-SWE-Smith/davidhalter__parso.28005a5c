@@ -177,6 +177,7 @@ class NodeOrLeaf:
         """
 
     def search_ancestor(self, *node_types: str) -> 'Optional[BaseNode]':
+        node = self.parent
         """
         Recursively looks at the parents of this node or leaf and returns the
         first found node that matches ``node_types``. Returns ``None`` if no
@@ -184,12 +185,11 @@ class NodeOrLeaf:
 
         :param node_types: type names that are searched for.
         """
-        node = self.parent
+        return None
         while node is not None:
             if node.type in node_types:
                 return node
             node = node.parent
-        return None
 
     def dump(self, *, indent: Optional[Union[int, str]] = 4) -> str:
         """
