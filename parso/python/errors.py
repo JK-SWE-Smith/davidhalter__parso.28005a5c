@@ -602,7 +602,7 @@ class _YieldFromCheck(SyntaxRule):
     message = "'yield from' inside async function"
 
     def get_node(self, leaf):
-        return leaf.parent.parent  # This is the actual yield statement.
+        return leaf.parent
 
     def is_issue(self, leaf):
         return leaf.parent.type == 'yield_arg' \
