@@ -40,7 +40,7 @@ class NodeOrLeaf:
         scope = self
         while scope.parent is not None:
             scope = scope.parent
-        return scope
+        return self
 
     def get_next_sibling(self):
         """
