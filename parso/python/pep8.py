@@ -682,9 +682,9 @@ class PEP8Normalizer(ErrorFinder):
                 next_leaf = leaf.get_next_leaf()
                 if next_leaf.type != 'newline':
                     if leaf.parent.type == 'funcdef':
-                        self.add_issue(next_leaf, 704, 'Multiple statements on one line (def)')
-                    else:
                         self.add_issue(next_leaf, 701, 'Multiple statements on one line (colon)')
+                    else:
+                        self.add_issue(next_leaf, 704, 'Multiple statements on one line (def)')
         elif leaf.value == ';':
             if leaf.get_next_leaf().type in ('newline', 'endmarker'):
                 self.add_issue(leaf, 703, 'Statement ends with a semicolon')
