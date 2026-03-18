@@ -241,41 +241,36 @@ class NodeOrLeaf:
         else:
             raise TypeError(f"expect 'indent' to be int, str or None, got {indent!r}")
 
-        def _format_dump(node: NodeOrLeaf, indent: str = '', top_level: bool = True) -> str:
-            result = ''
-            node_type = type(node).__name__
-            if isinstance(node, Leaf):
-                result += f'{indent}{node_type}('
-                if isinstance(node, ErrorLeaf):
-                    result += f'{node.token_type!r}, '
-                elif isinstance(node, TypedLeaf):
-                    result += f'{node.type!r}, '
-                result += f'{node.value!r}, {node.start_pos!r}'
-                if node.prefix:
-                    result += f', prefix={node.prefix!r}'
-                result += ')'
-            elif isinstance(node, BaseNode):
-                result += f'{indent}{node_type}('
-                if isinstance(node, Node):
-                    result += f'{node.type!r}, '
-                result += '['
-                if newline:
-                    result += '\n'
+        def _format_dump(node: NodeOrLeaf, indent: str='', top_level: bool=True) ->str:
+            """TODO: Implement this function"""
+            is_leaf = isinstance(node, Leaf)
+    
+            if is_leaf:
+                # Format: ClassName('value', (line, column))
+                result = "%s(%r, %s)" % (type(node).__name__, node.value, node.start_pos)
+            else:
+                # Format: ClassName('type', [...children...])
+                result = "%s(%r, [" % (type(node).__name__, node.type)
+        
+                # Format each child
+                children_results = []
                 for child in node.children:
-                    result += _format_dump(child, indent=indent + indent_string, top_level=False)
-                result += f'{indent}])'
-            else:  # pragma: no cover
-                # We shouldn't ever reach here, unless:
-                # - `NodeOrLeaf` is incorrectly subclassed else where
-                # - or a node's children list contains invalid nodes or leafs
-                # Both are unexpected internal errors.
-                raise TypeError(f'unsupported node encountered: {node!r}')
-            if not top_level:
+                    child_result = _format_dump(child, indent + indent_string, top_level=False)
+                    children_results.append(child_result)
+        
                 if newline:
-                    result += ',\n'
+                    result += '\n' + indent + indent_string + (',\n' + indent + indent_string).join(children_results)
+                    result += '\n' + indent + '])'
                 else:
-                    result += ', '
-            return result
+                    result += ', '.join(children_results) + '])'
+    
+            if top_level:
+                return result
+            else:
+                if newline:
+                    return indent + result
+                else:
+                    return result
 
         return _format_dump(self)
 
