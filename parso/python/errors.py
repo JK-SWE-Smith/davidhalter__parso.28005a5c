@@ -766,14 +766,11 @@ class _StarExprRule(SyntaxRule):
     message_iterable_unpacking = "iterable unpacking cannot be used in comprehension"
 
     def is_issue(self, node):
-        def check_delete_starred(node):
-            while node.parent is not None:
-                node = node.parent
-                if node.type == 'del_stmt':
-                    return True
-                if node.type not in (*_STAR_EXPR_PARENTS, 'atom'):
-                    return False
-            return False
+        if check_delete_starred(node):
+            if self._normalizer.version >= (3, 9):
+                self.add_issue(node, message="cannot delete starred")
+            else:
+                self.add_issue(node, message="can't use starred expression here")
 
         if self._normalizer.version >= (3, 9):
             ancestor = node.parent
