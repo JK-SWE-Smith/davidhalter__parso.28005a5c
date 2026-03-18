@@ -1206,7 +1206,6 @@ class _ExprStmtRule(_CheckAssignmentRule):
                 self._check_assignment(before_equal, is_aug_assign=is_aug_assign)
 
         if is_aug_assign:
-            target = _remove_parens(node.children[0])
             # a, a[b], a.b
 
             if target.type == "name" or (
