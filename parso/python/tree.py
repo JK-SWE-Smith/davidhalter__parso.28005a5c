@@ -582,7 +582,7 @@ class Function(ClassOrFunc):
                     continue
 
                 try:
-                    nested_children = element.children
+                    pass
                 except AttributeError:
                     if element.value == 'yield':
                         if element.parent.type == 'yield_expr':
