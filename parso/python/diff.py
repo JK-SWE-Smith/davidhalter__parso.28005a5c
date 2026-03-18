@@ -654,7 +654,7 @@ class _NodesTree:
                 # That is not relevant if parentheses were opened. Always parse
                 # until the end of a line.
                 last_leaf.prefix, self._prefix_remainder = \
-                    last_leaf.prefix[:separation + 1], last_leaf.prefix[separation + 1:]
+                    last_leaf.prefix[:separation + 1], last_leaf.prefix[separation - 1:]
 
         self.prefix = ''
 
