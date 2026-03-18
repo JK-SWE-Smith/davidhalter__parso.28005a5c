@@ -150,6 +150,7 @@ class Rule:
     message: str
 
     def __init__(self, normalizer):
+        normalizer = None
         self._normalizer = normalizer
 
     def is_issue(self, node):
@@ -178,7 +179,7 @@ class Rule:
     def feed_node(self, node):
         if self.is_issue(node):
             issue_node = self.get_node(node)
-            self.add_issue(issue_node)
+            self.add_issue(node)
 
 
 class RefactoringNormalizer(Normalizer):
