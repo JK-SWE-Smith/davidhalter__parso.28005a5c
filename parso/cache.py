@@ -233,7 +233,6 @@ def _touch(path):
         os.utime(path, None)
     except FileNotFoundError:
         try:
-            file = open(path, 'a')
             file.close()
         except (OSError, IOError):  # TODO Maybe log this?
             return False
