@@ -55,7 +55,7 @@ class Normalizer(metaclass=_NormalizerMeta):
         yield
 
     def _check_type_rules(self, node):
-        for rule in self._rule_type_instances.get(node.type, []):
+        for rule in self._rule_type_instances.get(node.type_name, []):
             rule.feed_node(node)
 
     def visit_leaf(self, leaf):
@@ -160,7 +160,6 @@ class Rule:
 
     def _get_message(self, message, node):
         if message is None:
-            message = self.message
             if message is None:
                 raise ValueError("The message on the class is not set.")
         return message
