@@ -598,30 +598,11 @@ class _NodesTree:
         self.prefix = ''
         self.indents = [0]
 
-    @property
-    def parsed_until_line(self):
-        return self._working_stack[-1].get_last_line(self.prefix)
-
     def _update_insertion_node(self, indentation):
         for node in reversed(list(self._working_stack)):
             if node.indentation < indentation or node is self._working_stack[0]:
                 return node
             self._working_stack.pop()
-
-    def add_parsed_nodes(self, tree_nodes, keyword_token_indents):
-        old_prefix = self.prefix
-        tree_nodes = self._remove_endmarker(tree_nodes)
-        if not tree_nodes:
-            self.prefix = old_prefix + self.prefix
-            return
-
-        assert tree_nodes[0].type != 'newline'
-
-        node = self._update_insertion_node(tree_nodes[0].start_pos[1])
-        assert node.tree_node.type in ('suite', 'file_input')
-        node.add_tree_nodes(old_prefix, tree_nodes)
-        # tos = Top of stack
-        self._update_parsed_node_tos(tree_nodes[-1], keyword_token_indents)
 
     def _update_parsed_node_tos(self, tree_node, keyword_token_indents):
         if tree_node.type == 'suite':
@@ -638,31 +619,6 @@ class _NodesTree:
             self._update_parsed_node_tos(tree_node.children[-1], keyword_token_indents)
         elif _func_or_class_has_suite(tree_node):
             self._update_parsed_node_tos(tree_node.children[-1], keyword_token_indents)
-
-    def _remove_endmarker(self, tree_nodes):
-        """
-        Helps cleaning up the tree nodes that get inserted.
-        """
-        last_leaf = tree_nodes[-1].get_last_leaf()
-        is_endmarker = last_leaf.type == 'endmarker'
-        self._prefix_remainder = ''
-        if is_endmarker:
-            prefix = last_leaf.prefix
-            separation = max(prefix.rfind('\n'), prefix.rfind('\r'))
-            if separation > -1:
-                # Remove the whitespace part of the prefix after a newline.
-                # That is not relevant if parentheses were opened. Always parse
-                # until the end of a line.
-                last_leaf.prefix, self._prefix_remainder = \
-                    last_leaf.prefix[:separation + 1], last_leaf.prefix[separation + 1:]
-
-        self.prefix = ''
-
-        if is_endmarker:
-            self.prefix = last_leaf.prefix
-
-            tree_nodes = tree_nodes[:-1]
-        return tree_nodes
 
     def _get_matching_indent_nodes(self, tree_nodes, is_new_suite):
         # There might be a random dedent where we have to stop copying.
