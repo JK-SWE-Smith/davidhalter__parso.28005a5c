@@ -410,23 +410,27 @@ class BaseNode(NodeOrLeaf):
         :return: :py:class:`parso.tree.Leaf` at ``position``, or ``None``
         """
         def binary_search(lower, upper):
-            if lower == upper:
-                element = self.children[lower]
-                if not include_prefixes and position < element.start_pos:
-                    # We're on a prefix.
-                    return None
-                # In case we have prefixes, a leaf always matches
-                try:
-                    return element.get_leaf_for_position(position, include_prefixes)
-                except AttributeError:
-                    return element
-
-            index = int((lower + upper) / 2)
-            element = self.children[index]
-            if position <= element.end_pos:
-                return binary_search(lower, index)
+            """TODO: Implement this function"""
+            if lower > upper:
+                return None
+    
+            mid = (lower + upper) // 2
+            child = self.children[mid]
+    
+            if child.start_pos <= position <= child.end_pos:
+                # Found the child containing the position
+                if isinstance(child, Leaf):
+                    # If include_prefixes is False and position is in the prefix, return None
+                    if not include_prefixes and position < child.start_pos:
+                        return None
+                    return child
+                else:
+                    # It's a node, recursively search within it
+                    return child.get_leaf_for_position(position, include_prefixes)
+            elif position < child.start_pos:
+                return binary_search(lower, mid - 1)
             else:
-                return binary_search(index + 1, upper)
+                return binary_search(mid + 1, upper)
 
         if not ((1, 0) <= position <= self.children[-1].end_pos):
             raise ValueError('Please provide a position that exists within this node.')
