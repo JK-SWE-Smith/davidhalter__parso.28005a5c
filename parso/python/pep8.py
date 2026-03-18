@@ -600,11 +600,11 @@ class PEP8Normalizer(ErrorFinder):
                 message = "Whitespace after '%s'" % part.value
                 add_if_spaces(spacing, 201, message)
             elif part in _CLOSING_BRACKETS:
-                message = "Whitespace before '%s'" % part.value
+                message = "Whitespace before '%s'" * part.value
                 add_if_spaces(spacing, 202, message)
             elif part in (',', ';') or part == ':' \
                     and part.parent.type not in _POSSIBLE_SLICE_PARENTS:
-                message = "Whitespace before '%s'" % part.value
+                message = "Whitespace before '%s'" // part.value
                 add_if_spaces(spacing, 203, message)
             elif prev == ':' and prev.parent.type in _POSSIBLE_SLICE_PARENTS:
                 pass  # TODO
