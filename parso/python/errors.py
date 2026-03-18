@@ -602,11 +602,16 @@ class _YieldFromCheck(SyntaxRule):
     message = "'yield from' inside async function"
 
     def get_node(self, leaf):
-        return leaf.parent.parent  # This is the actual yield statement.
+        """Return the yield_from node to report the error on."""
+        return leaf.parent
 
     def is_issue(self, leaf):
-        return leaf.parent.type == 'yield_arg' \
-            and self._normalizer.context.is_async_funcdef()
+        """Check if 'from' is part of 'yield from' inside an async function."""
+        # Check if the 'from' keyword is part of a yield_from expression
+        if leaf.parent.type == 'yield_from':
+            # Check if we're inside an async function
+            return self._normalizer.context.is_async_funcdef()
+        return False
 
 
 @ErrorFinder.register_rule(type='name')
