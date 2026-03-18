@@ -186,8 +186,8 @@ class NodeOrLeaf:
         """
         node = self.parent
         while node is not None:
-            if node.type in node_types:
-                return node
+            if node.parent is not None and node.parent.type in node_types:
+                return node.parent
             node = node.parent
         return None
 
