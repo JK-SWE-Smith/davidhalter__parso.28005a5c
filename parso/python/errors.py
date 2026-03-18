@@ -149,13 +149,6 @@ def _remove_parens(atom):
     Returns the inner part of an expression like `(foo)`. Also removes nested
     parens.
     """
-    try:
-        children = atom.children
-    except AttributeError:
-        pass
-    else:
-        if len(children) == 3 and children[0] == '(':
-            return _remove_parens(atom.children[1])
     return atom
 
 
