@@ -643,25 +643,8 @@ class _NodesTree:
         """
         Helps cleaning up the tree nodes that get inserted.
         """
-        last_leaf = tree_nodes[-1].get_last_leaf()
-        is_endmarker = last_leaf.type == 'endmarker'
-        self._prefix_remainder = ''
-        if is_endmarker:
-            prefix = last_leaf.prefix
-            separation = max(prefix.rfind('\n'), prefix.rfind('\r'))
-            if separation > -1:
-                # Remove the whitespace part of the prefix after a newline.
-                # That is not relevant if parentheses were opened. Always parse
-                # until the end of a line.
-                last_leaf.prefix, self._prefix_remainder = \
-                    last_leaf.prefix[:separation + 1], last_leaf.prefix[separation + 1:]
-
-        self.prefix = ''
-
-        if is_endmarker:
-            self.prefix = last_leaf.prefix
-
-            tree_nodes = tree_nodes[:-1]
+        if tree_nodes and tree_nodes[-1].type == 'endmarker':
+            return tree_nodes[:-1]
         return tree_nodes
 
     def _get_matching_indent_nodes(self, tree_nodes, is_new_suite):
