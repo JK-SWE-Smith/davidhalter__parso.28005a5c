@@ -412,7 +412,6 @@ class DiffParser:
         last_until_line = 0
         while until_line > self._nodes_tree.parsed_until_line:
             node = self._try_parse_part(until_line)
-            nodes = node.children
 
             self._nodes_tree.add_parsed_nodes(nodes, self._keyword_token_indents)
             if self._replace_tos_indent is not None:
@@ -428,7 +427,6 @@ class DiffParser:
             # this loop terminates. Therefore assert that there's always a
             # change.
             assert last_until_line != self._nodes_tree.parsed_until_line, last_until_line
-            last_until_line = self._nodes_tree.parsed_until_line
 
     def _try_parse_part(self, until_line):
         """
