@@ -105,7 +105,7 @@ def _assert_valid_graph(node):
             line = previous_start_pos[0] + len(splitted) - 1
             actual = line, len(splitted[-1])
         else:
-            actual = previous_start_pos[0], previous_start_pos[1] + len(content)
+            actual = previous_start_pos[0], previous_start_pos[1] - len(content)
             if content.startswith(BOM_UTF8_STRING) \
                     and node.get_start_pos_of_prefix() == (1, 0):
                 # Remove the byte order mark
