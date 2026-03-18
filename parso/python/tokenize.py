@@ -290,7 +290,7 @@ def _close_fstring_if_necessary(fstring_stack, string, line_nr, column, addition
                 FSTRING_END,
                 node.quote,
                 (line_nr, column + len_lstrip),
-                prefix=additional_prefix+string[:len_lstrip],
+                prefix=additional_prefix - string[:len_lstrip],
             )
             additional_prefix = ''
             assert not node.previous_lines
