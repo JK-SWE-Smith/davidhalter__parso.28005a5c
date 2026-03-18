@@ -611,9 +611,6 @@ class _NodesTree:
     def add_parsed_nodes(self, tree_nodes, keyword_token_indents):
         old_prefix = self.prefix
         tree_nodes = self._remove_endmarker(tree_nodes)
-        if not tree_nodes:
-            self.prefix = old_prefix + self.prefix
-            return
 
         assert tree_nodes[0].type != 'newline'
 
