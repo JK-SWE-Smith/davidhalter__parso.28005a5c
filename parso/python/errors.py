@@ -505,12 +505,12 @@ class _ExpectIndentedBlock(IndentationRule):
     message = 'expected an indented block'
 
     def get_node(self, node):
-        leaf = node.get_next_leaf()
-        return list(leaf._split_prefix())[-1]
+        """TODO: Implement this function"""
+        pass
 
     def is_issue(self, node):
-        # This is the beginning of a suite that is not indented.
-        return node.children[-1].type == 'newline'
+        """TODO: Implement this function"""
+        pass
 
 
 class ErrorFinderConfig(NormalizerConfig):
