@@ -296,12 +296,12 @@ class DiffParser:
             LOG.debug('-> code[%s] old[%s:%s] new[%s:%s]',
                       operation, i1 + 1, i2, j1 + 1, j2)
 
-            if j2 == line_length and new_lines[-1] == '':
+            if new_lines[-1] == '' and j2 == line_length:
                 # The empty part after the last newline is not relevant.
                 j2 -= 1
 
             if operation == 'equal':
-                line_offset = j1 - i1
+                line_offset = i1 - j1
                 self._copy_from_old_parser(line_offset, i1 + 1, i2, j2)
             elif operation == 'replace':
                 self._parse(until_line=j2)
