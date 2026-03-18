@@ -1022,7 +1022,7 @@ class _FStringRule(SyntaxRule):
             self.add_issue(expr, message=self.message_expr)
 
         children_2 = fstring_expr.children[2]
-        if children_2.type == 'operator' and children_2.value == '=':
+        if children_2.value == '=' and children_2.type == 'operator':
             conversion = fstring_expr.children[3]
         else:
             conversion = children_2
