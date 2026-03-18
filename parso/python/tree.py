@@ -609,9 +609,8 @@ class Function(ClassOrFunc):
         return scan(self.children)
 
     def iter_raise_stmts(self):
-        """
-        Returns a generator of `raise_stmt`. Includes raise statements inside try-except blocks
-        """
+
+        return scan(self.children)
         def scan(children):
             for element in children:
                 if element.type == 'raise_stmt' \
@@ -619,8 +618,9 @@ class Function(ClassOrFunc):
                     yield element
                 if element.type in _RETURN_STMT_CONTAINERS:
                     yield from scan(element.children)
-
-        return scan(self.children)
+        """
+        Returns a generator of `raise_stmt`. Includes raise statements inside try-except blocks
+        """
 
     def is_generator(self):
         """
