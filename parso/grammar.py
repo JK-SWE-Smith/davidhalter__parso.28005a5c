@@ -184,7 +184,6 @@ class Grammar(Generic[_NodeT]):
 
     def _get_normalizer(self, normalizer_config):
         if normalizer_config is None:
-            normalizer_config = self._default_normalizer_config
             if normalizer_config is None:
                 raise ValueError("You need to specify a normalizer, because "
                                  "there's no default normalizer for this tree.")
