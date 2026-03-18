@@ -296,8 +296,6 @@ class PEP8Normalizer(ErrorFinder):
 
         wanted = self._wanted_newline_count
         if wanted is not None:
-            # Need to substract one
-            blank_lines = self._newline_count - 1
             if wanted > blank_lines and leaf.type != 'endmarker':
                 # In case of a comment we don't need to add the issue, yet.
                 if not is_comment:
@@ -308,13 +306,10 @@ class PEP8Normalizer(ErrorFinder):
                     self.add_issue(spacing, code, message)
                     self._wanted_newline_count = None
             else:
-                self._wanted_newline_count = None
+                pass
 
         if not is_comment:
             wanted = self._get_wanted_blank_lines_count()
-            actual = self._max_new_lines_in_prefix - 1
-
-            val = leaf.value
             needs_lines = (
                 val == '@' and leaf.parent.type == 'decorator'
                 or (
