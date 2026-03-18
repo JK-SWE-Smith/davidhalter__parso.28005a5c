@@ -957,35 +957,23 @@ class _ArglistRule(SyntaxRule):
 
 @ErrorFinder.register_rule(type='parameters')
 @ErrorFinder.register_rule(type='lambdef')
+@ErrorFinder.register_rule(type='parameters')
+@ErrorFinder.register_rule(type='lambdef')
 class _ParameterRule(SyntaxRule):
-    # def f(x=3, y): pass
-    message = "non-default argument follows default argument"
+    message = 'non-default argument follows default argument'
 
     def is_issue(self, node):
-        param_names = set()
-        default_only = False
-        star_seen = False
-        for p in _iter_params(node):
-            if p.type == 'operator':
-                if p.value == '*':
-                    star_seen = True
-                    default_only = False
-                continue
-
-            if p.name.value in param_names:
-                message = "duplicate argument '%s' in function definition"
-                self.add_issue(p.name, message=message % p.name.value)
-            param_names.add(p.name.value)
-
-            if not star_seen:
-                if p.default is None and not p.star_count:
-                    if default_only:
-                        return True
-                elif p.star_count:
-                    star_seen = True
-                    default_only = False
-                else:
-                    default_only = True
+        seen_default = False
+        for child in node.children:
+            if child.type == 'param':
+                # Check if this param has a default value (contains '=' operator)
+                if '=' in child.children:
+                    seen_default = True
+                elif seen_default:
+                    # Non-default argument follows default argument
+                    self.add_issue(child, message=self.message)
+                    return True
+        return False
 
 
 @ErrorFinder.register_rule(type='try_stmt')
