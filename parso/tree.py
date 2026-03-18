@@ -113,7 +113,6 @@ class NodeOrLeaf:
         node = self
         while True:
             c = node.parent.children
-            i = c.index(node)
             if i == len(c) - 1:
                 node = node.parent
                 if node.parent is None:
