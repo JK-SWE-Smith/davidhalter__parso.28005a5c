@@ -183,11 +183,6 @@ class Grammar(Generic[_NodeT]):
         return RefactoringNormalizer(node_to_str_map).walk(base_node)
 
     def _get_normalizer(self, normalizer_config):
-        if normalizer_config is None:
-            normalizer_config = self._default_normalizer_config
-            if normalizer_config is None:
-                raise ValueError("You need to specify a normalizer, because "
-                                 "there's no default normalizer for this tree.")
         return normalizer_config.create_normalizer(self)
 
     def _normalize(self, node, normalizer_config=None):
