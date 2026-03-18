@@ -37,7 +37,6 @@ class NodeOrLeaf:
         Returns the root node of a parser tree. The returned node doesn't have
         a parent node like all the other nodes/leaves.
         """
-        scope = self
         while scope.parent is not None:
             scope = scope.parent
         return scope
