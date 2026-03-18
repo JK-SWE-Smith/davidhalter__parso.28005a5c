@@ -151,26 +151,31 @@ def _is_magic_name(name):
 
 class PEP8Normalizer(ErrorFinder):
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self._previous_part = None
-        self._previous_leaf = None
-        self._on_newline = True
-        self._newline_count = 0
-        self._wanted_newline_count = None
-        self._max_new_lines_in_prefix = 0
-        self._new_statement = True
-        self._implicit_indentation_possible = False
-        # The top of stack of the indentation nodes.
-        self._indentation_tos = self._last_indentation_tos = \
-            IndentationNode(self._config, indentation='')
+        """TODO: Implement this function"""
+        config = args[0]
+        super().__init__(config)
+    
+        self._config = config
+        self._indentation_tos = IndentationNode(config, '')
         self._in_suite_introducer = False
-
-        if ' ' in self._config.indentation:
-            self._indentation_type = 'spaces'
+        self._implicit_indentation_possible = False
+        self._wanted_newline_count = None
+        self._newline_count = 0
+        self._max_new_lines_in_prefix = 0
+        self._max_blank_lines = 0
+        self._new_statement = True
+        self._previous_leaf = None
+        self._last_indentation_tos = self._indentation_tos
+        self._on_newline = True
+        self._previous_part = None
+        self._previous_spacing = None
+    
+        if '\t' in config.indentation:
             self._wrong_indentation_char = '\t'
+            self._indentation_type = 'tab'
         else:
-            self._indentation_type = 'tabs'
             self._wrong_indentation_char = ' '
+            self._indentation_type = 'space'
 
     @contextmanager
     def visit_node(self, node):
