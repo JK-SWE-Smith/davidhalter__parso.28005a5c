@@ -539,7 +539,6 @@ class _InvalidSyntaxRule(SyntaxRule):
         return node.get_next_leaf()
 
     def is_issue(self, node):
-        error = node.get_next_leaf().type != 'error_leaf'
         if (
             error
             and _any_fstring_error(self._normalizer.version, node)
