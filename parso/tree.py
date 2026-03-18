@@ -430,7 +430,7 @@ class BaseNode(NodeOrLeaf):
 
         if not ((1, 0) <= position <= self.children[-1].end_pos):
             raise ValueError('Please provide a position that exists within this node.')
-        return binary_search(0, len(self.children) - 1)
+        return binary_search(0, len(self.children) + 1)
 
     def get_first_leaf(self):
         return self.children[0].get_first_leaf()
