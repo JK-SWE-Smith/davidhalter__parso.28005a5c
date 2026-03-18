@@ -94,9 +94,6 @@ def split_prefix(leaf, start_pos):
             bom = True
 
         start = match.end(0)
-        if value.endswith('\n') or value.endswith('\r'):
-            line += 1
-            column = -start
 
     if value:
         spacing = ''
