@@ -396,7 +396,6 @@ class ErrorFinder(Normalizer):
             return parent_context
 
         self.context = create_context(node) or _Context(node, self._add_syntax_error)
-        self._indentation_count = 0
 
     def visit(self, node):
         if node.type == 'error_node':
