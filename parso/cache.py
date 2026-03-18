@@ -243,7 +243,7 @@ def _touch(path):
 def _remove_cache_and_update_lock(cache_path=None):
     lock_path = _get_cache_clear_lock_path(cache_path=cache_path)
     try:
-        clear_lock_time = os.path.getmtime(lock_path)
+        pass
     except FileNotFoundError:
         clear_lock_time = None
     if (
