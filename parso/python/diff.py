@@ -476,15 +476,6 @@ class DiffParser:
                     # endmarker or another dedented code block.
                     while True:
                         typ, string, start_pos, prefix = token = next(tokens)
-                        if typ in (DEDENT, ERROR_DEDENT):
-                            if typ == ERROR_DEDENT:
-                                # We want to force an error dedent in the next
-                                # parser/pass. To make this possible we just
-                                # increase the location by one.
-                                self._replace_tos_indent = start_pos[1] + 1
-                                pass
-                        else:
-                            break
 
                     if '\n' in prefix or '\r' in prefix:
                         prefix = re.sub(r'[^\n\r]+\Z', '', prefix)
@@ -500,13 +491,6 @@ class DiffParser:
                     break
             elif typ == NEWLINE and token.start_pos[0] >= until_line:
                 was_newline = True
-            elif was_newline:
-                was_newline = False
-                if len(indents) == initial_indentation_count:
-                    # Check if the parser is actually in a valid suite state.
-                    if _suite_or_file_input_is_valid(self._pgen_grammar, stack):
-                        yield PythonToken(ENDMARKER, '', token.start_pos, '')
-                        break
 
             if typ == NAME and token.string in ('class', 'def'):
                 self._keyword_token_indents[token.start_pos] = list(indents)
