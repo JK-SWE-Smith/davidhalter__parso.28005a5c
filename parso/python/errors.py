@@ -408,28 +408,13 @@ class ErrorFinder(Normalizer):
         return super().visit(node)
 
     @contextmanager
+    @contextmanager
     def visit_node(self, node):
-        self._check_type_rules(node)
-
         if node.type in _BLOCK_STMTS:
             with self.context.add_block(node):
-                if len(self.context.blocks) == _MAX_BLOCK_SIZE:
-                    self._add_syntax_error(node, "too many statically nested blocks")
                 yield
-            return
-        elif node.type == 'suite':
-            self._indentation_count += 1
-            if self._indentation_count == _MAX_INDENT_COUNT:
-                self._add_indentation_error(node.children[1], "too many levels of indentation")
-
-        yield
-
-        if node.type == 'suite':
-            self._indentation_count -= 1
-        elif node.type in ('classdef', 'funcdef'):
-            context = self.context
-            self.context = context.parent_context
-            self.context.close_child_context(context)
+        else:
+            yield
 
     def visit_leaf(self, leaf):
         if leaf.type == 'error_leaf':
