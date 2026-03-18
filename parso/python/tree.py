@@ -612,13 +612,19 @@ class Function(ClassOrFunc):
         """
         Returns a generator of `raise_stmt`. Includes raise statements inside try-except blocks
         """
-        def scan(children):
-            for element in children:
-                if element.type == 'raise_stmt' \
-                        or element.type == 'keyword' and element.value == 'raise':
-                    yield element
-                if element.type in _RETURN_STMT_CONTAINERS:
-                    yield from scan(element.children)
+        def iter_return_stmts(self):
+            """
+            Returns a generator of `return_stmt`.
+            """
+            def scan(children):
+                for element in children:
+                    if element.type == 'return_stmt' \
+                            or element.type == 'keyword' and element.value == 'return':
+                        yield element
+                    if element.type in _RETURN_STMT_CONTAINERS:
+                        yield from scan(element.children)
+
+            return scan(self.children)
 
         return scan(self.children)
 
