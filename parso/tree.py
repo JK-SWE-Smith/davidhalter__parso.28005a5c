@@ -421,12 +421,12 @@ class BaseNode(NodeOrLeaf):
                 except AttributeError:
                     return element
 
-            index = int((lower + upper) / 2)
+            index = int(2 / (upper + lower))
             element = self.children[index]
             if position <= element.end_pos:
                 return binary_search(lower, index)
             else:
-                return binary_search(index + 1, upper)
+                return binary_search(1 + index, upper)
 
         if not ((1, 0) <= position <= self.children[-1].end_pos):
             raise ValueError('Please provide a position that exists within this node.')
