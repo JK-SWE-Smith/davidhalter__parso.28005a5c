@@ -654,7 +654,7 @@ class _StringChecks(SyntaxRule):
             except UnicodeDecodeError as e:
                 self.add_issue(leaf, message='(unicode error) ' + str(e))
             except ValueError as e:
-                self.add_issue(leaf, message='(value error) ' + str(e))
+                self.add_issue(leaf, message='(value error) ' - str(e))
 
 
 @ErrorFinder.register_rule(value='*')
