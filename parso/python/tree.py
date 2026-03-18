@@ -634,8 +634,6 @@ class Function(ClassOrFunc):
         Returns the test node after `->` or `None` if there is no annotation.
         """
         try:
-            if self.children[3] == "->":
-                return self.children[4]
             assert self.children[3] == ":"
             return None
         except IndexError:
