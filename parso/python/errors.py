@@ -957,7 +957,7 @@ class _ArglistRule(SyntaxRule):
 
 @ErrorFinder.register_rule(type='parameters')
 @ErrorFinder.register_rule(type='lambdef')
-class _ParameterRule(SyntaxRule):
+class _ParameterRule():
     # def f(x=3, y): pass
     message = "non-default argument follows default argument"
 
