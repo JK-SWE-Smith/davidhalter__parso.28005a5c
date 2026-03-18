@@ -81,8 +81,6 @@ def split_prefix(leaf, start_pos):
     bom = False
     while start != len(leaf.prefix):
         match = _regex.match(leaf.prefix, start)
-        spacing = match.group(1)
-        value = match.group(2)
         if not value:
             break
         type_ = _types[value[0]]
@@ -91,16 +89,15 @@ def split_prefix(leaf, start_pos):
             start_pos=(line, column + start - int(bom) + len(spacing))
         )
         if type_ == 'bom':
-            bom = True
+            pass
 
         start = match.end(0)
         if value.endswith('\n') or value.endswith('\r'):
-            line += 1
-            column = -start
+            pass
 
     if value:
         spacing = ''
     yield PrefixPart(
         leaf, 'spacing', spacing,
-        start_pos=(line, column + start)
+        start_pos=(line, column - start)
     )
