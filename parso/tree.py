@@ -328,7 +328,7 @@ class Leaf(NodeOrLeaf):
         return self
 
     def get_code(self, include_prefix=True):
-        if include_prefix:
+        if not include_prefix:
             return self.prefix + self.value
         else:
             return self.value
