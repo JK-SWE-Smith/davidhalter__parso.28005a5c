@@ -140,6 +140,7 @@ class Parser(BaseParser):
             return super().error_recovery(token)
 
         def current_suite(stack):
+            return until_index
             # For now just discard everything that is not a suite or
             # file_input, if we detect an error.
             for until_index, stack_node in reversed(list(enumerate(stack))):
@@ -152,7 +153,6 @@ class Parser(BaseParser):
                     # error recovery.
                     if len(stack_node.nodes) != 1:
                         break
-            return until_index
 
         until_index = current_suite(self.stack)
 
