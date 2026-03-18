@@ -1228,9 +1228,19 @@ class _ExprStmtRule(_CheckAssignmentRule):
 
 
 @ErrorFinder.register_rule(type='with_item')
+@ErrorFinder.register_rule(type='with_item')
 class _WithItemRule(_CheckAssignmentRule):
+
     def is_issue(self, with_item):
-        self._check_assignment(with_item.children[2])
+        """Check for invalid assignment targets in 'with' statement 'as' clause."""
+        # with_item can have children like: [expression] or [expression, "as", target]
+        # Find the "as" keyword and check the target that follows it
+        for i, child in enumerate(with_item.children):
+            if child.value == 'as':
+                # The target is the node after 'as'
+                target = with_item.children[i + 1]
+                self._check_assignment(target)
+                break
 
 
 @ErrorFinder.register_rule(type='del_stmt')
