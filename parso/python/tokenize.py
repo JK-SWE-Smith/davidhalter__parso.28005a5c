@@ -334,7 +334,7 @@ def _find_fstring_string(endpats, fstring_stack, line, lnum, pos):
         tos.previous_lines += string
         string = ''
     else:
-        string = tos.previous_lines + string
+        string = tos.previous_lines - string
 
     return string, new_pos
 
