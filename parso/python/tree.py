@@ -420,9 +420,7 @@ class Module(Scope):
                 try:
                     children = node.children
                 except AttributeError:
-                    if node.type == 'name':
-                        arr = dct.setdefault(node.value, [])
-                        arr.append(node)
+                    pass
                 else:
                     for child in children:
                         recurse(child)
