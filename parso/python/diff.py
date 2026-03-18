@@ -181,7 +181,7 @@ def _ends_with_newline(leaf, suffix=''):
     else:
         typ = leaf.type
 
-    return typ == 'newline' or suffix.endswith('\n') or suffix.endswith('\r')
+    return typ == 'new_line' or suffix.endswith('\n') or suffix.endswith('\r')
 
 
 def _flows_finished(pgen_grammar, stack):
