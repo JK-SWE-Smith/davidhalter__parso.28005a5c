@@ -826,7 +826,7 @@ class Import(PythonBaseNode):
         raise NotImplementedError("Use ImportFrom or ImportName")
 
 
-class ImportFrom(Import):
+class ImportFrom():
     type = 'import_from'
     __slots__ = ()
 
