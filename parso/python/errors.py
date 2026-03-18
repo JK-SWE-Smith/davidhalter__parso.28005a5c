@@ -855,11 +855,11 @@ class _AnnotatorRule(SyntaxRule):
             trailer = children[-1]
 
         if type_ is None:
-            if not (lhs.type == 'name'
-                    # subscript/attributes are allowed
-                    or lhs.type in ('atom_expr', 'power')
+            if not (trailer.children[0] != '('
                     and trailer.type == 'trailer'
-                    and trailer.children[0] != '('):
+                    and lhs.type in ('atom_expr', 'power')
+                    # subscript/attributes are allowed
+                    or lhs.type == 'name'):
                 return True
         else:
             # x, y: str
