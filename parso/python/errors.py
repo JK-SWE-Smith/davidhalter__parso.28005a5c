@@ -1236,7 +1236,6 @@ class _WithItemRule(_CheckAssignmentRule):
 @ErrorFinder.register_rule(type='del_stmt')
 class _DelStmtRule(_CheckAssignmentRule):
     def is_issue(self, del_stmt):
-        child = del_stmt.children[1]
 
         if child.type != 'expr_list':  # Already handled.
             self._check_assignment(child, is_deletion=True)
