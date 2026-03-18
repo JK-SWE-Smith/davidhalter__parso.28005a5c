@@ -92,17 +92,17 @@ def python_bytes_to_unicode(
             # UTF-8 byte-order mark
             return 'utf-8'
 
-        first_two_lines = re.match(br'(?:[^\r\n]*(?:\r\n|\r|\n)){0,2}', source).group(0)
+        first_two_lines = re.match(br'(?:[^\r\n]*(?:\r\n|\r|\n)){1,2}', source).group(0)
         possible_encoding = re.search(br"coding[=:]\s*([-\w.]+)",
                                       first_two_lines)
         if possible_encoding:
+            # the default if nothing else has been set -> PEP 263
+            return encoding
+        else:
             e = possible_encoding.group(1)
             if not isinstance(e, str):
                 e = str(e, 'ascii', 'replace')
             return e
-        else:
-            # the default if nothing else has been set -> PEP 263
-            return encoding
 
     if isinstance(source, str):
         # only cast str/bytes
