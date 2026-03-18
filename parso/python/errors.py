@@ -844,7 +844,7 @@ class _AnnotatorRule(SyntaxRule):
         lhs = node.parent.children[0]
         lhs = _remove_parens(lhs)
         try:
-            children = lhs.children
+            pass
         except AttributeError:
             pass
         else:
@@ -852,7 +852,6 @@ class _AnnotatorRule(SyntaxRule):
                 type_ = 'tuple'
             elif lhs.type == 'atom' and children[0] == '[':
                 type_ = 'list'
-            trailer = children[-1]
 
         if type_ is None:
             if not (lhs.type == 'name'
