@@ -1047,39 +1047,36 @@ class ExprStmt(PythonBaseNode, DocstringMixin):
         """
         Returns a list of `Name` defined before the `=` sign.
         """
-        names = []
-        if self.children[1].type == 'annassign':
-            names = _defined_names(self.children[0], include_setitem)
-        return [
-            name
-            for i in range(0, len(self.children) - 2, 2)
-            if '=' in self.children[i + 1].value
-            for name in _defined_names(self.children[i], include_setitem)
-        ] + names
+        # Find the first assignment operator (either = or augmented like +=)
+        for i, child in enumerate(self.children):
+            if child in ('=', '+=', '-=', '*=', '/=', '%=', '**=', '//=',
+                         '>>=', '<<=', '&=', '^=', '|='):
+                # Get all children before this operator
+                lhs = self.children[:i]
+                # Use _defined_names to handle complex cases like starred expressions
+                names = []
+                for child in lhs:
+                    names += _defined_names(child, include_setitem)
+                return names
+        return []
 
     def get_rhs(self):
         """Returns the right-hand-side of the equals."""
-        node = self.children[-1]
-        if node.type == 'annassign':
-            if len(node.children) == 4:
-                node = node.children[3]
-            else:
-                node = node.children[1]
-        return node
+        # Find the last assignment operator and return everything after it
+        for i, child in reversed(list(enumerate(self.children))):
+            if child in ('=', '+=', '-=', '*=', '/=', '%=', '**=', '//=',
+                         '>>=', '<<=', '&=', '^=', '|='):
+                return self.children[i + 1:]
+        return self.children
 
     def yield_operators(self):
         """
         Returns a generator of `+=`, `=`, etc. or None if there is no operation.
         """
-        first = self.children[1]
-        if first.type == 'annassign':
-            if len(first.children) <= 2:
-                return  # No operator is available, it's just PEP 484.
-
-            first = first.children[2]
-        yield first
-
-        yield from self.children[3::2]
+        for child in self.children:
+            if child in ('=', '+=', '-=', '*=', '/=', '%=', '**=', '//=',
+                         '>>=', '<<=', '&=', '^=', '|='):
+                yield child
 
 
 class NamedExpr(PythonBaseNode):
