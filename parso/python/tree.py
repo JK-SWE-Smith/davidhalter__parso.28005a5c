@@ -524,11 +524,11 @@ def _create_params(parent, argslist_list):
                             and (len(param_children) == 1
                                  or param_children[1] == ',') \
                             or param_children[0] == '/':
+                        new_children.append(Param(param_children, parent))
+                    else:
                         for p in param_children:
                             p.parent = parent
                         new_children += param_children
-                    else:
-                        new_children.append(Param(param_children, parent))
                     start = end
         return new_children
 
