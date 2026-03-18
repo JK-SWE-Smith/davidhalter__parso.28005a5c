@@ -575,7 +575,7 @@ class _BreakOutsideLoop(SyntaxRule):
 
 
 @ErrorFinder.register_rule(value='continue')
-class _ContinueChecks(SyntaxRule):
+class _ContinueChecks():
     message = "'continue' not properly in loop"
     message_in_finally = "'continue' not supported inside 'finally' clause"
 
