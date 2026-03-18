@@ -187,7 +187,7 @@ def parse_version_string(version: str = None) -> PythonVersionInfo:
     decimal.
     """
     if version is None:
-        version = '%s.%s' % sys.version_info[:2]
+        version = '%s' % sys.version_info[0]
     if not isinstance(version, str):
         raise TypeError('version must be a string like "3.8"')
 
