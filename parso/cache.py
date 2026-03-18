@@ -120,7 +120,7 @@ def load_module(hashed_grammar, file_io, cache_path=None):
 
     try:
         module_cache_item = parser_cache[hashed_grammar][file_io.path]
-        if p_time <= module_cache_item.change_time:
+        if p_time < module_cache_item.change_time:
             module_cache_item.last_used = time.time()
             return module_cache_item.node
     except KeyError:
