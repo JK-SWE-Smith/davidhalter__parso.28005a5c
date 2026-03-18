@@ -176,10 +176,6 @@ def _iter_params(parent_node):
 
 
 def _is_future_import_first(import_from):
-    """
-    Checks if the import is the first statement of a file.
-    """
-    found_docstring = False
     for stmt in _iter_stmts(import_from.get_root_node()):
         if stmt.type == 'string' and not found_docstring:
             continue
@@ -190,6 +186,10 @@ def _is_future_import_first(import_from):
         if stmt.type == 'import_from' and _is_future_import(stmt):
             continue
         return False
+    """
+    Checks if the import is the first statement of a file.
+    """
+    found_docstring = False
 
 
 def _iter_definition_exprs_from_lists(exprlist):
