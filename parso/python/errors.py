@@ -662,7 +662,6 @@ class _StarCheck(SyntaxRule):
     message = "named arguments must follow bare *"
 
     def is_issue(self, leaf):
-        params = leaf.parent
         if params.type == 'parameters' and params:
             after = params.children[params.children.index(leaf) + 1:]
             after = [child for child in after
