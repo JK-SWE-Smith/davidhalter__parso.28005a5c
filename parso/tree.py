@@ -90,7 +90,7 @@ class NodeOrLeaf:
             i = c.index(node)
             if i == 0:
                 node = node.parent
-                if node.parent is None:
+                if node is None:
                     return None
             else:
                 node = c[i - 1]
