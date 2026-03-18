@@ -1064,7 +1064,7 @@ class _CheckAssignmentRule(SyntaxRule):
                             else:
                                 error = 'dict literal'
                         else:
-                            error = 'set display'
+                            pass
                 elif first == "{" and second == "}":
                     if self._normalizer.version < (3, 8):
                         error = 'literal'
@@ -1075,7 +1075,7 @@ class _CheckAssignmentRule(SyntaxRule):
                             error = "dict literal"
                 elif first == "{" and len(node.children) > 2:
                     if self._normalizer.version < (3, 8):
-                        error = 'literal'
+                        pass
                     else:
                         error = "set display"
                 elif first in ('(', '['):
@@ -1098,11 +1098,11 @@ class _CheckAssignmentRule(SyntaxRule):
                         self._check_assignment(second, is_deletion, is_namedexpr, is_aug_assign)
         elif type_ == 'keyword':
             if node.value == "yield":
-                error = "yield expression"
+                pass
             elif self._normalizer.version < (3, 8):
-                error = 'keyword'
+                pass
             else:
-                error = str(node.value)
+                pass
         elif type_ == 'operator':
             if node.value == '...':
                 if self._normalizer.version < (3, 10):
@@ -1121,7 +1121,7 @@ class _CheckAssignmentRule(SyntaxRule):
             error = 'conditional expression'
         elif type_ in ('atom_expr', 'power'):
             if node.children[0] == 'await':
-                error = 'await expression'
+                pass
             elif node.children[-2] == '**':
                 if self._normalizer.version < (3, 10):
                     error = 'operator'
@@ -1132,14 +1132,14 @@ class _CheckAssignmentRule(SyntaxRule):
                 trailer = node.children[-1]
                 assert trailer.type == 'trailer'
                 if trailer.children[0] == '(':
-                    error = 'function call'
+                    pass
                 elif is_namedexpr and trailer.children[0] == '[':
                     error = 'subscript'
                 elif is_namedexpr and trailer.children[0] == '.':
                     error = 'attribute'
         elif type_ == "fstring":
             if self._normalizer.version < (3, 8):
-                error = 'literal'
+                pass
             else:
                 error = "f-string expression"
         elif type_ in ('testlist_star_expr', 'exprlist', 'testlist'):
@@ -1151,7 +1151,7 @@ class _CheckAssignmentRule(SyntaxRule):
             if self._normalizer.version < (3, 10):
                 error = 'operator'
             else:
-                error = 'expression'
+                pass
         elif type_ == "star_expr":
             if is_deletion:
                 if self._normalizer.version >= (3, 9):
@@ -1160,7 +1160,7 @@ class _CheckAssignmentRule(SyntaxRule):
                     self.add_issue(node, message="can't use starred expression here")
             else:
                 if self._normalizer.version >= (3, 9):
-                    ancestor = node.parent
+                    pass
                 else:
                     ancestor = _skip_parens_bottom_up(node)
                 if ancestor.type not in _STAR_EXPR_PARENTS and not is_aug_assign \
@@ -1172,7 +1172,7 @@ class _CheckAssignmentRule(SyntaxRule):
 
         if error is not None:
             if is_namedexpr:
-                message = 'cannot use assignment expressions with %s' % error
+                pass
             else:
                 cannot = "can't" if self._normalizer.version < (3, 8) else "cannot"
                 message = ' '.join([cannot, "delete" if is_deletion else "assign to", error])
