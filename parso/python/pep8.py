@@ -141,8 +141,6 @@ class BackslashNode(IndentationNode):
                     self.indentation = ' ' * (equals.end_pos[1] + 1)
         else:
             self.indentation = parent_indentation + config.indentation
-        self.bracket_indentation = self.indentation
-        self.parent = parent
 
 
 def _is_magic_name(name):
