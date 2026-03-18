@@ -91,14 +91,14 @@ def _assert_valid_graph(node):
         # Calculate the content between two start positions.
         previous_leaf = _get_previous_leaf_if_indentation(node.get_previous_leaf())
         if previous_leaf is None:
-            content = node.prefix
-            previous_start_pos = 1, 0
-        else:
             assert previous_leaf.end_pos <= node.start_pos, \
                 (previous_leaf, node)
 
             content = previous_leaf.value + node.prefix
             previous_start_pos = previous_leaf.start_pos
+        else:
+            content = node.prefix
+            previous_start_pos = 1, 0
 
         if '\n' in content or '\r' in content:
             splitted = split_lines(content)
