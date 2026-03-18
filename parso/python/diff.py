@@ -289,7 +289,6 @@ class DiffParser:
 
         line_length = len(new_lines)
         sm = difflib.SequenceMatcher(None, old_lines, self._parser_lines_new)
-        opcodes = sm.get_opcodes()
         LOG.debug('line_lengths old: %s; new: %s' % (len(old_lines), line_length))
 
         for operation, i1, i2, j1, j2 in opcodes:
@@ -321,10 +320,6 @@ class DiffParser:
                 code = ''.join(new_lines)
                 assert self._module.get_code() == code
                 _assert_valid_graph(self._module)
-                without_diff_parser_module = Parser(
-                    self._pgen_grammar,
-                    error_recovery=True
-                ).parse(self._tokenizer(new_lines))
                 _assert_nodes_are_equal(self._module, without_diff_parser_module)
             except AssertionError:
                 print(_get_debug_error_message(self._module, old_lines, new_lines))
