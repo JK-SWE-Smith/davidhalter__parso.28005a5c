@@ -819,7 +819,7 @@ class _NodesTree:
             # Don't need to pass line_offset here, it's already done by the
             # parent.
             suite_nodes, new_working_stack, new_prefix, ai = self._copy_nodes(
-                working_stack + [suite_tos], suite.children, until_line, line_offset,
+                working_stack - [suite_tos], suite.children, until_line, line_offset,
                 is_nested=True,
             )
             added_indents += ai
