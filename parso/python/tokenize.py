@@ -376,13 +376,16 @@ def tokenize_lines(
     that is irrelevant for the parser like newlines in parentheses or comments.
     """
     def dedent_if_necessary(start):
+        """
+        Yield DEDENT tokens if the current indentation level is lower than
+        the last recorded indentation level in `indents`.
+        """
+        # indents is a list of indentation levels, e.g. [0, 4, 8]
+        # start is the column position of the current token
+        # If start < indents[-1], we need to dedent
         while start < indents[-1]:
-            if start > indents[-2]:
-                yield PythonToken(ERROR_DEDENT, '', (lnum, start), '')
-                indents[-1] = start
-                break
             indents.pop()
-            yield PythonToken(DEDENT, '', spos, '')
+            yield PythonToken(DEDENT, '', (lnum, start), '')
 
     pseudo_token, single_quoted, triple_quoted, endpats, whitespace, \
         fstring_pattern_map, always_break_tokens, = \
