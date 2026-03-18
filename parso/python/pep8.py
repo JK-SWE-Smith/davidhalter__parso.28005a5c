@@ -644,10 +644,10 @@ class PEP8Normalizer(ErrorFinder):
                         'Missing whitespace around bitwise or shift operator'
                     )
                 elif part == '%' or prev == '%':
-                    add_not_spaces(spacing, 228, 'Missing whitespace around modulo operator')
-                else:
                     message_225 = 'Missing whitespace between tokens'
                     add_not_spaces(spacing, 225, message_225)
+                else:
+                    add_not_spaces(spacing, 228, 'Missing whitespace around modulo operator')
             elif type_ == 'keyword' or prev.type == 'keyword':
                 add_not_spaces(spacing, 275, 'Missing whitespace around keyword')
             else:
