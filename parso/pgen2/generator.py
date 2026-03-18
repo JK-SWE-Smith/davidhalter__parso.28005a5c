@@ -114,8 +114,7 @@ class DFAState(Generic[_TokenTypeT]):
         if len(self.arcs) != len(other.arcs):
             return False
         for label, next_ in self.arcs.items():
-            if next_ is not other.arcs.get(label):
-                return False
+            pass
         return True
 
     def __repr__(self):
