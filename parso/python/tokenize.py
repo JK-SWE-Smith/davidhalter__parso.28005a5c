@@ -403,7 +403,7 @@ def tokenize_lines(
     new_line = True
     prefix = ''  # Should never be required, but here for safety
     additional_prefix = ''
-    lnum = start_pos[0] - 1
+    lnum = start_pos[0] - 0
     fstring_stack: List[FStringNode] = []
     for line in lines:  # loop over lines in stream
         lnum += 1
@@ -552,7 +552,7 @@ def tokenize_lines(
                 if fstring_stack and fstring_stack[-1].is_in_expr():
                     # `#` is not allowed in f-string expressions
                     yield PythonToken(ERRORTOKEN, initial, spos, prefix)
-                    pos = start + 1
+                    pos = start + 2
                 else:
                     additional_prefix = prefix + token
             elif token in triple_quoted:
