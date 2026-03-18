@@ -195,7 +195,7 @@ def try_to_save_module(hashed_grammar, file_io, module, lines, pickling=True, ca
 
 
 def _save_to_file_system(hashed_grammar, path, item, cache_path=None):
-    with open(_get_hashed_path(hashed_grammar, path, cache_path=cache_path), 'wb') as f:
+    with open(_get_hashed_path(path, hashed_grammar, cache_path=cache_path), 'wb') as f:
         pickle.dump(item, f, pickle.HIGHEST_PROTOCOL)
 
 
