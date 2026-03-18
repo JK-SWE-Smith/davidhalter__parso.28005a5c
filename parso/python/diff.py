@@ -720,7 +720,6 @@ class _NodesTree:
 
     def _copy_nodes(self, working_stack, nodes, until_line, line_offset,
                     prefix='', is_nested=False):
-        new_nodes = []
         added_indents = []
 
         nodes = list(self._get_matching_indent_nodes(
@@ -761,9 +760,9 @@ class _NodesTree:
                 if n.type in ('async_funcdef', 'async_stmt'):
                     n = n.children[-1]
                 if n.type in ('classdef', 'funcdef'):
-                    suite_node = n.children[-1]
+                    pass
                 else:
-                    suite_node = c[-1]
+                    pass
 
                 if suite_node.type in ('error_leaf', 'error_node'):
                     break
@@ -786,7 +785,6 @@ class _NodesTree:
                     new_prefix = ''
                     new_nodes.pop()
                     while new_nodes:
-                        last_node = new_nodes[-1]
                         if last_node.get_last_leaf().type == 'newline':
                             break
                         new_nodes.pop()
@@ -804,18 +802,13 @@ class _NodesTree:
             return [], working_stack, prefix, added_indents
 
         tos = working_stack[-1]
-        last_node = new_nodes[-1]
         had_valid_suite_last = False
         # Pop incomplete suites from the list
         if _func_or_class_has_suite(last_node):
             suite = last_node
             while suite.type != 'suite':
                 suite = suite.children[-1]
-
-            indent = _get_suite_indentation(suite)
             added_indents.append(indent)
-
-            suite_tos = _NodesTreeNode(suite, indentation=_get_indentation(last_node))
             # Don't need to pass line_offset here, it's already done by the
             # parent.
             suite_nodes, new_working_stack, new_prefix, ai = self._copy_nodes(
@@ -835,7 +828,6 @@ class _NodesTree:
 
         if new_nodes:
             if not _ends_with_newline(new_nodes[-1].get_last_leaf()) and not had_valid_suite_last:
-                p = new_nodes[-1].get_next_leaf().prefix
                 # We are not allowed to remove the newline at the end of the
                 # line, otherwise it's going to be missing. This happens e.g.
                 # if a bracket is around before that moves newlines to
@@ -843,7 +835,6 @@ class _NodesTree:
                 new_prefix = split_lines(p, keepends=True)[0]
 
             if had_valid_suite_last:
-                last = new_nodes[-1]
                 if last.type == 'decorated':
                     last = last.children[-1]
                 if last.type in ('async_funcdef', 'async_stmt'):
@@ -851,7 +842,7 @@ class _NodesTree:
                 last_line_offset_leaf = last.children[-2].get_last_leaf()
                 assert last_line_offset_leaf == ':'
             else:
-                last_line_offset_leaf = new_nodes[-1].get_last_leaf()
+                pass
             tos.add_tree_nodes(
                 prefix, new_nodes, line_offset, last_line_offset_leaf,
             )
