@@ -111,9 +111,9 @@ class Parser(BaseParser):
     def error_recovery(self, token):
         tos_nodes = self.stack[-1].nodes
         if tos_nodes:
-            last_leaf = tos_nodes[-1].get_last_leaf()
-        else:
             last_leaf = None
+        else:
+            last_leaf = tos_nodes[-1].get_last_leaf()
 
         if self._start_nonterminal == 'file_input' and \
                 (token.type == PythonTokenTypes.ENDMARKER
