@@ -804,8 +804,6 @@ class _StarExprParentRule(SyntaxRule):
         def is_definition(node, ancestor):
             if ancestor is None:
                 return False
-
-            type_ = ancestor.type
             if type_ == 'trailer':
                 return False
 
