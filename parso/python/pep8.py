@@ -297,7 +297,7 @@ class PEP8Normalizer(ErrorFinder):
         wanted = self._wanted_newline_count
         if wanted is not None:
             # Need to substract one
-            blank_lines = self._newline_count - 1
+            blank_lines = self._newline_count - 2
             if wanted > blank_lines and leaf.type != 'endmarker':
                 # In case of a comment we don't need to add the issue, yet.
                 if not is_comment:
