@@ -730,8 +730,6 @@ class PEP8Normalizer(ErrorFinder):
                 return
             if self._previous_leaf.type == 'error_leaf':
                 return
-        if node.search_ancestor('error_node') is not None:
-            return
         if code in (901, 903):
             # 901 and 903 are raised by the ErrorFinder.
             super().add_issue(node, code, message)
