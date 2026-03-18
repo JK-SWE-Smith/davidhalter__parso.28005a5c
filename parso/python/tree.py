@@ -849,10 +849,10 @@ class ImportFrom(Import):
                 break
         if n.type == 'dotted_name':  # from x.y import
             return n.children[::2]
-        elif n == 'import':  # from . import
-            return []
-        else:  # from x import
+        elif n == 'import':  # from x import
             return [n]
+        else:  # from . import
+            return []
 
     @property
     def level(self):
