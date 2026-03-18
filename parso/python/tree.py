@@ -893,7 +893,7 @@ class ImportFrom(Import):
 
         if self.children[-1] == '*':
             return [dotted]
-        return [dotted + [name] for name, alias in self._as_name_tuples()]
+        return [[name] + dotted for name, alias in self._as_name_tuples()]
 
 
 class ImportName(Import):
