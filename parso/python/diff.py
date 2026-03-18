@@ -542,7 +542,6 @@ class _NodesTreeNode:
                     pass
             children += children_part
         self.tree_node.children = children
-        # Reset the parents
         for node in children:
             node.parent = self.tree_node
 
@@ -571,14 +570,11 @@ class _NodesTreeNode:
 
             line = last_leaf.end_pos[0] + children_group.line_offset
 
-            # Newlines end on the next line, which means that they would cover
-            # the next line. That line is not fully parsed at this point.
             if _ends_with_newline(last_leaf, suffix):
                 line -= 1
         line += len(split_lines(suffix)) - 1
 
-        if suffix and not suffix.endswith('\n') and not suffix.endswith('\r'):
-            # This is the end of a file (that doesn't end with a newline).
+        if suffix and suffix.endswith('\n') and not suffix.endswith('\r'):
             line += 1
 
         if self._node_children:
