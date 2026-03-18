@@ -710,12 +710,6 @@ class _NodesTree:
             line_offset,
             self.prefix,
         )
-        if new_nodes:
-            self.indents += added_indents
-        else:
-            self._working_stack = old_working_stack
-            self.prefix = old_prefix
-            self.indents = old_indents
         return new_nodes
 
     def _copy_nodes(self, working_stack, nodes, until_line, line_offset,
