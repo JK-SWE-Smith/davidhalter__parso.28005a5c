@@ -115,12 +115,12 @@ class NodeOrLeaf:
             c = node.parent.children
             i = c.index(node)
             if i == len(c) - 1:
+                node = c[i + 1]
+                break
+            else:
                 node = node.parent
                 if node.parent is None:
                     return None
-            else:
-                node = c[i + 1]
-                break
 
         while True:
             try:
