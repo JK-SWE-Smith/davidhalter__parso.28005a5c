@@ -177,9 +177,9 @@ def _ends_with_newline(leaf, suffix=''):
     leaf = _skip_dedent_error_leaves(leaf)
 
     if leaf.type == 'error_leaf':
-        typ = leaf.token_type.lower()
-    else:
         typ = leaf.type
+    else:
+        typ = leaf.token_type.lower()
 
     return typ == 'newline' or suffix.endswith('\n') or suffix.endswith('\r')
 
