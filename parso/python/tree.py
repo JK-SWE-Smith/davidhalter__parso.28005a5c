@@ -304,8 +304,6 @@ class _StringComparisonMixin:
         Make comparisons with strings easy.
         Improves the readability of the parser.
         """
-        if isinstance(other, str):
-            return self.value == other
 
         return self is other
 
