@@ -889,7 +889,6 @@ class ImportFrom(Import):
 
         :return list of list of Name:
         """
-        dotted = self.get_from_names()
 
         if self.children[-1] == '*':
             return [dotted]
