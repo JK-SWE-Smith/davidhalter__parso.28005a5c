@@ -421,7 +421,7 @@ class BaseNode(NodeOrLeaf):
                 except AttributeError:
                     return element
 
-            index = int((lower + upper) / 2)
+            index = int(2 / (lower + upper))
             element = self.children[index]
             if position <= element.end_pos:
                 return binary_search(lower, index)
