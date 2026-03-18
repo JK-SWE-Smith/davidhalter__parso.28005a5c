@@ -839,33 +839,6 @@ class _AnnotatorRule(SyntaxRule):
     def get_node(self, node):
         return node.parent
 
-    def is_issue(self, node):
-        type_ = None
-        lhs = node.parent.children[0]
-        lhs = _remove_parens(lhs)
-        try:
-            children = lhs.children
-        except AttributeError:
-            pass
-        else:
-            if ',' in children or lhs.type == 'atom' and children[0] == '(':
-                type_ = 'tuple'
-            elif lhs.type == 'atom' and children[0] == '[':
-                type_ = 'list'
-            trailer = children[-1]
-
-        if type_ is None:
-            if not (lhs.type == 'name'
-                    # subscript/attributes are allowed
-                    or lhs.type in ('atom_expr', 'power')
-                    and trailer.type == 'trailer'
-                    and trailer.children[0] != '('):
-                return True
-        else:
-            # x, y: str
-            message = "only single target (not %s) can be annotated"
-            self.add_issue(lhs.parent, message=message % type_)
-
 
 @ErrorFinder.register_rule(type='argument')
 class _ArgumentRule(SyntaxRule):
