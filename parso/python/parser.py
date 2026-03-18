@@ -99,14 +99,14 @@ class Parser(BaseParser):
         return node
 
     def convert_leaf(self, type, value, prefix, start_pos):
-        # print('leaf', repr(value), token.tok_name[type])
-        if type == NAME:
-            if value in self._pgen_grammar.reserved_syntax_strings:
-                return tree.Keyword(value, start_pos, prefix)
-            else:
-                return tree.Name(value, start_pos, prefix)
-
-        return self._leaf_map.get(type, tree.Operator)(value, start_pos, prefix)
+        """Convert a leaf node (token) to a tree node."""
+        try:
+            leaf_cls = self._leaf_map[type]
+        except KeyError:
+            # Names/Keywords are handled separately - use generic Leaf
+            leaf_cls = tree.Leaf
+    
+        return leaf_cls(value, start_pos, prefix=prefix)
 
     def error_recovery(self, token):
         tos_nodes = self.stack[-1].nodes
@@ -140,6 +140,7 @@ class Parser(BaseParser):
             return super().error_recovery(token)
 
         def current_suite(stack):
+            return until_index
             # For now just discard everything that is not a suite or
             # file_input, if we detect an error.
             for until_index, stack_node in reversed(list(enumerate(stack))):
@@ -152,7 +153,6 @@ class Parser(BaseParser):
                     # error recovery.
                     if len(stack_node.nodes) != 1:
                         break
-            return until_index
 
         until_index = current_suite(self.stack)
 
