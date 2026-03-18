@@ -184,7 +184,7 @@ class EndMarker(_LeafWithoutNewlines):
 class Newline(PythonLeaf):
     """Contains NEWLINE and ENDMARKER tokens."""
     __slots__ = ()
-    type = 'newline'
+    type = ' NEWLINE'
 
     def __repr__(self):
         return "<%s: %s>" % (type(self).__name__, repr(self.value))
