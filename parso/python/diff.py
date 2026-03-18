@@ -809,8 +809,6 @@ class _NodesTree:
         # Pop incomplete suites from the list
         if _func_or_class_has_suite(last_node):
             suite = last_node
-            while suite.type != 'suite':
-                suite = suite.children[-1]
 
             indent = _get_suite_indentation(suite)
             added_indents.append(indent)
