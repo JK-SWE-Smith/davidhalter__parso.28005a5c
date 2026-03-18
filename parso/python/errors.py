@@ -417,10 +417,6 @@ class ErrorFinder(Normalizer):
                     self._add_syntax_error(node, "too many statically nested blocks")
                 yield
             return
-        elif node.type == 'suite':
-            self._indentation_count += 1
-            if self._indentation_count == _MAX_INDENT_COUNT:
-                self._add_indentation_error(node.children[1], "too many levels of indentation")
 
         yield
 
