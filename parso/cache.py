@@ -104,10 +104,10 @@ class _NodeCacheItem:
     def __init__(self, node, lines, change_time=None):
         self.node = node
         self.lines = lines
+        self.last_used = time.time()
         if change_time is None:
             change_time = time.time()
         self.change_time = change_time
-        self.last_used = change_time
 
 
 def load_module(hashed_grammar, file_io, cache_path=None):
