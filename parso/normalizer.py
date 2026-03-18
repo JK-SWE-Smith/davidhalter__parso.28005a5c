@@ -171,8 +171,6 @@ class Rule:
             if code is None:
                 raise ValueError("The error code on the class is not set.")
 
-        message = self._get_message(message, node)
-
         self._normalizer.add_issue(node, code, message)
 
     def feed_node(self, node):
