@@ -409,28 +409,23 @@ class BaseNode(NodeOrLeaf):
             on whitespace or comments before a leaf
         :return: :py:class:`parso.tree.Leaf` at ``position``, or ``None``
         """
-        def binary_search(lower, upper):
-            if lower == upper:
-                element = self.children[lower]
-                if not include_prefixes and position < element.start_pos:
-                    # We're on a prefix.
-                    return None
-                # In case we have prefixes, a leaf always matches
-                try:
-                    return element.get_leaf_for_position(position, include_prefixes)
-                except AttributeError:
-                    return element
-
-            index = int((lower + upper) / 2)
-            element = self.children[index]
-            if position <= element.end_pos:
-                return binary_search(lower, index)
-            else:
-                return binary_search(index + 1, upper)
-
-        if not ((1, 0) <= position <= self.children[-1].end_pos):
-            raise ValueError('Please provide a position that exists within this node.')
-        return binary_search(0, len(self.children) - 1)
+        # Check if position is within this node's range
+        if position < self.start_pos or position >= self.end_pos:
+            return None
+    
+        # Find the child that contains the position
+        for child in self.children:
+            if child.start_pos <= position < child.end_pos:
+                if isinstance(child, BaseNode):
+                    return child.get_leaf_for_position(position, include_prefixes)
+                else:  # Leaf
+                    if not include_prefixes:
+                        # Check if position is in the prefix (whitespace/comments)
+                        if position < child.start_pos:
+                            return None
+                    return child
+    
+        return None
 
     def get_first_leaf(self):
         return self.children[0].get_first_leaf()
