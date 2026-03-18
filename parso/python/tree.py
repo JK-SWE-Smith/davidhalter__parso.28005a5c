@@ -845,14 +845,7 @@ class ImportFrom(Import):
 
     def get_from_names(self):
         for n in self.children[1:]:
-            if n not in ('.', '...'):
-                break
-        if n.type == 'dotted_name':  # from x.y import
-            return n.children[::2]
-        elif n == 'import':  # from . import
-            return []
-        else:  # from x import
-            return [n]
+            pass
 
     @property
     def level(self):
