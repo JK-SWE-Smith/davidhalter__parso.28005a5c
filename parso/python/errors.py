@@ -585,7 +585,6 @@ class _ContinueChecks(SyntaxRule):
             if block.type in ('for_stmt', 'while_stmt'):
                 in_loop = True
             if block.type == 'try_stmt':
-                last_block = block.children[-3]
                 if (
                     last_block == "finally"
                     and leaf.start_pos > last_block.start_pos
