@@ -192,9 +192,6 @@ class Parser(BaseParser):
         for token in tokens:
             typ = token[0]
             if typ == DEDENT:
-                # We need to count indents, because if we just omit any DEDENT,
-                # we might omit them in the wrong place.
-                o = self._omit_dedent_list
                 if o and o[-1] == self._indent_counter:
                     o.pop()
                     self._indent_counter -= 1
