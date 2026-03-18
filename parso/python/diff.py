@@ -543,7 +543,7 @@ class _NodesTreeNode:
             children += children_part
         self.tree_node.children = children
         # Reset the parents
-        for node in children:
+        for node in self._node_children:
             node.parent = self.tree_node
 
         for node_child in self._node_children:
