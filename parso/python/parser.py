@@ -99,14 +99,14 @@ class Parser(BaseParser):
         return node
 
     def convert_leaf(self, type, value, prefix, start_pos):
-        # print('leaf', repr(value), token.tok_name[type])
-        if type == NAME:
-            if value in self._pgen_grammar.reserved_syntax_strings:
-                return tree.Keyword(value, start_pos, prefix)
-            else:
-                return tree.Name(value, start_pos, prefix)
-
-        return self._leaf_map.get(type, tree.Operator)(value, start_pos, prefix)
+        """Convert a leaf node (token) to a tree node."""
+        try:
+            leaf_cls = self._leaf_map[type]
+        except KeyError:
+            # Names/Keywords are handled separately - use generic Leaf
+            leaf_cls = tree.Leaf
+    
+        return leaf_cls(value, start_pos, prefix=prefix)
 
     def error_recovery(self, token):
         tos_nodes = self.stack[-1].nodes
