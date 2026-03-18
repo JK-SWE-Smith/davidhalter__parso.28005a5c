@@ -188,8 +188,6 @@ def _create_token_collection(version_info):
                     + group('"', r'\\(?:\r\n?|\n)'))
     pseudo_extra_pool = [Comment, Triple]
     all_quotes = '"', "'", '"""', "'''"
-    if fstring_prefixes:
-        pseudo_extra_pool.append(FStringStart + group(*all_quotes))
 
     PseudoExtras = group(r'\\(?:\r\n?|\n)|\Z', *pseudo_extra_pool)
     PseudoToken = group(Whitespace, capture=True) + \
