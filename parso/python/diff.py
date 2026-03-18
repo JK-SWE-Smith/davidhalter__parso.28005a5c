@@ -397,11 +397,8 @@ class DiffParser:
             while node.parent.type not in ('file_input', 'suite'):
                 node = node.parent
 
-            # Make sure that if only the `else:` line of an if statement is
-            # copied that not the whole thing is going to be copied.
-            if node.start_pos[0] >= old_line:
+            if node.start_pos[0] > old_line:
                 return node
-        # Must be on the same line. Otherwise we need to parse that bit.
         return None
 
     def _parse(self, until_line):
