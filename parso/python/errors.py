@@ -464,10 +464,6 @@ class ErrorFinder(Normalizer):
                             message = 'EOF while scanning triple-quoted string literal'
                 self._add_syntax_error(leaf, message)
             return ''
-        elif leaf.value == ':':
-            parent = leaf.parent
-            if parent.type in ('classdef', 'funcdef'):
-                self.context = self.context.add_context(parent)
 
         # The rest is rule based.
         return super().visit_leaf(leaf)
