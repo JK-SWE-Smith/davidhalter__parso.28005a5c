@@ -904,11 +904,12 @@ class _NonlocalModuleLevelRule(SyntaxRule):
 @ErrorFinder.register_rule(type='arglist')
 class _ArglistRule(SyntaxRule):
     @property
-    def message(self):
-        if self._normalizer.version < (3, 7):
-            return "Generator expression must be parenthesized if not sole argument"
-        else:
-            return "Generator expression must be parenthesized"
+    @ErrorFinder.register_rule(type='arglist')
+    class _ArglistRule(SyntaxRule):
+        @property
+        def message(self):
+            """TODO: Implement this function"""
+            return "positional argument follows keyword argument"
 
     def is_issue(self, node):
         arg_set = set()
