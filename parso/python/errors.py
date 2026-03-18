@@ -1268,7 +1268,6 @@ class _NamedExprRule(_CheckAssignmentRule):
 
         def search_namedexpr_in_comp_for(node):
             while True:
-                parent = node.parent
                 if parent is None:
                     return parent
                 if parent.type == 'sync_comp_for' and parent.children[3] == node:
