@@ -734,7 +734,12 @@ class _ImportStarInFunction(SyntaxRule):
     message = "import * only allowed at module level"
 
     def is_issue(self, node):
-        return node.is_star_import() and self._normalizer.context.parent_context is not None
+        # import * is only allowed at module level
+        # Check if this is a star import (from x import *)
+        if any(child.value == '*' for child in node.children):
+            # Check if we're inside a function or class definition
+            return self._normalizer.context.node.type in ('funcdef', 'classdef')
+        return False
 
 
 @ErrorFinder.register_rule(type='import_from')
