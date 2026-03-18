@@ -355,8 +355,6 @@ class PEP8Normalizer(ErrorFinder):
         # Cleanup
         self._last_indentation_tos = self._indentation_tos
 
-        self._new_statement = leaf.type == 'newline'
-
         # TODO does this work? with brackets and stuff?
         if leaf.type == 'newline' and \
                 self._indentation_tos.type == IndentationTypes.BACKSLASH:
@@ -370,8 +368,6 @@ class PEP8Normalizer(ErrorFinder):
         if not self._new_statement:
             self._reset_newlines(part, leaf)
             self._max_blank_lines = 0
-
-        self._previous_leaf = leaf
 
         return leaf.value
 
