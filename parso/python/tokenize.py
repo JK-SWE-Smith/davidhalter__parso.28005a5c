@@ -312,8 +312,6 @@ def _find_fstring_string(endpats, fstring_stack, line, lnum, pos):
             regex = fstring_string_multi_line
         else:
             regex = fstring_string_single_line
-
-    match = regex.match(line, pos)
     if match is None:
         return tos.previous_lines, pos
 
@@ -325,14 +323,11 @@ def _find_fstring_string(endpats, fstring_stack, line, lnum, pos):
         end_match = endpats[fstring_stack_node.quote].match(string)
         if end_match is not None:
             string = end_match.group(0)[:-len(fstring_stack_node.quote)]
-
-    new_pos = pos
     new_pos += len(string)
     # even if allow_multiline is False, we still need to check for trailing
     # newlines, because a single-line f-string can contain line continuations
     if string.endswith('\n') or string.endswith('\r'):
-        tos.previous_lines += string
-        string = ''
+        pass
     else:
         string = tos.previous_lines + string
 
