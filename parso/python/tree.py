@@ -417,14 +417,15 @@ class Module(Scope):
             dct = {}
 
             def recurse(node):
-                try:
-                    children = node.children
-                except AttributeError:
-                    if node.type == 'name':
-                        arr = dct.setdefault(node.value, [])
-                        arr.append(node)
+                """TODO: Implement this function"""
+                if node.type == 'name':
+                    name = node.value
+                    if name in dct:
+                        dct[name].append(node)
+                    else:
+                        dct[name] = [node]
                 else:
-                    for child in children:
+                    for child in node.children:
                         recurse(child)
 
             recurse(self)
