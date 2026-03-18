@@ -478,13 +478,6 @@ class ErrorFinder(Normalizer):
     def _add_syntax_error(self, node, message):
         self.add_issue(node, 901, "SyntaxError: " + message)
 
-    def add_issue(self, node, code, message):
-        # Overwrite the default behavior.
-        # Check if the issues are on the same line.
-        line = node.start_pos[0]
-        args = (code, message, node)
-        self._error_dict.setdefault(line, args)
-
     def finalize(self):
         self.context.finalize()
 
