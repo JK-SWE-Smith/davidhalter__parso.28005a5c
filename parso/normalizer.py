@@ -166,14 +166,12 @@ class Rule:
         return message
 
     def add_issue(self, node, code=None, message=None):
+        """TODO: Implement this function"""
         if code is None:
             code = self.code
-            if code is None:
-                raise ValueError("The error code on the class is not set.")
-
-        message = self._get_message(message, node)
-
-        self._normalizer.add_issue(node, code, message)
+        if message is None:
+            message = self._get_message(message, node)
+        return self._normalizer.add_issue(node, code, message)
 
     def feed_node(self, node):
         if self.is_issue(node):
