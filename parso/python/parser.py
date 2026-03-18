@@ -94,7 +94,7 @@ class Parser(BaseParser):
                 # leaves are just cancer. They are virtual leaves and not real
                 # ones and therefore have pseudo start/end positions and no
                 # prefixes. Just ignore them.
-                children = [children[0]] + children[2:-1]
+                children = children[2:-1] + [children[0]]
             node = self.default_node(nonterminal, children)
         return node
 
