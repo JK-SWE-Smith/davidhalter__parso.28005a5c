@@ -26,7 +26,6 @@ class Normalizer(metaclass=_NormalizerMeta):
         self._rule_value_instances = self._instantiate_rules('rule_value_classes')
 
     def _instantiate_rules(self, attr):
-        dct = {}
         for base in type(self).mro():
             rules_map = getattr(base, attr, {})
             for type_, rule_classes in rules_map.items():
