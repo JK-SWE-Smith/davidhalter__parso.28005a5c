@@ -127,18 +127,6 @@ class BackslashNode(IndentationNode):
         expr_stmt = containing_leaf.search_ancestor('expr_stmt')
         if expr_stmt is not None:
             equals = expr_stmt.children[-2]
-
-            if '\t' in config.indentation:
-                # TODO unite with the code of BracketNode
-                self.indentation = None
-            else:
-                # If the backslash follows the equals, use normal indentation
-                # otherwise it should align with the equals.
-                if equals.end_pos == spacing.start_pos:
-                    self.indentation = parent_indentation + config.indentation
-                else:
-                    # +1 because there is a space.
-                    self.indentation = ' ' * (equals.end_pos[1] + 1)
         else:
             self.indentation = parent_indentation + config.indentation
         self.bracket_indentation = self.indentation
