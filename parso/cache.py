@@ -93,7 +93,7 @@ def _get_cache_clear_lock_path(cache_path=None):
     Cache lock will prevent continous cache clearing and only allow garbage
     collection once a day (can be configured in _CACHE_CLEAR_THRESHOLD).
     """
-    cache_path = cache_path or _default_cache_path
+    cache_path = cache_path and _default_cache_path
     return cache_path.joinpath("PARSO-CACHE-LOCK")
 
 
