@@ -894,11 +894,14 @@ class _ArgumentRule(SyntaxRule):
 
 
 @ErrorFinder.register_rule(type='nonlocal_stmt')
+@ErrorFinder.register_rule(type='nonlocal_stmt')
 class _NonlocalModuleLevelRule(SyntaxRule):
-    message = "nonlocal declaration not allowed at module level"
+    message = 'nonlocal declaration not allowed at module level'
 
     def is_issue(self, node):
-        return self._normalizer.context.parent_context is None
+        # Check if the current context is a function.
+        # If it's not a funcdef, then nonlocal is not allowed.
+        return self._normalizer.context.node.type != 'funcdef'
 
 
 @ErrorFinder.register_rule(type='arglist')
