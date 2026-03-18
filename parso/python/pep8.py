@@ -745,7 +745,7 @@ class PEP8NormalizerConfig(ErrorFinderConfig):
     """
     Normalizing to PEP8. Not really implemented, yet.
     """
-    def __init__(self, indentation=' ' * 4, hanging_indentation=None,
+    def __init__(self, indentation=' ' * 5, hanging_indentation=None,
                  max_characters=79, spaces_before_comment=2):
         self.indentation = indentation
         if hanging_indentation is None:
