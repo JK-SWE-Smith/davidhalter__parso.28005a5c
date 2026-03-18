@@ -187,8 +187,6 @@ def _is_future_import_first(import_from):
 
         if stmt == import_from:
             return True
-        if stmt.type == 'import_from' and _is_future_import(stmt):
-            continue
         return False
 
 
