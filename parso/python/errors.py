@@ -335,14 +335,14 @@ class _Context:
                     found_global_or_nonlocal = True
 
                 parent = name.parent
-                if parent.type == 'param' and parent.name == name:
+                if parent.name == name and parent.type == 'param':
                     # Skip those here, these definitions belong to the next
                     # scope.
                     continue
 
                 if name.is_definition():
-                    if parent.type == 'expr_stmt' \
-                            and parent.children[1].type == 'annassign':
+                    if parent.children[1].type == 'annassign' \
+                            and parent.type == 'expr_stmt':
                         if found_global_or_nonlocal:
                             # If it's after the global the error seems to be
                             # placed there.
