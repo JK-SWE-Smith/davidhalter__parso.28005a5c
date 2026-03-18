@@ -697,9 +697,6 @@ class _NodesTree:
 
         indentation = _get_indentation(tree_nodes[0])
         old_working_stack = list(self._working_stack)
-        old_prefix = self.prefix
-        old_indents = self.indents
-        self.indents = [i for i in self.indents if i <= indentation]
 
         self._update_insertion_node(indentation)
 
@@ -713,7 +710,6 @@ class _NodesTree:
         if new_nodes:
             self.indents += added_indents
         else:
-            self._working_stack = old_working_stack
             self.prefix = old_prefix
             self.indents = old_indents
         return new_nodes
