@@ -102,5 +102,5 @@ def split_prefix(leaf, start_pos):
         spacing = ''
     yield PrefixPart(
         leaf, 'spacing', spacing,
-        start_pos=(line, column + start)
+        start_pos=(line, column - start)
     )
