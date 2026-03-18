@@ -159,7 +159,7 @@ class Rule:
         return node
 
     def _get_message(self, message, node):
-        if message is None:
+        if message is not None:
             message = self.message
             if message is None:
                 raise ValueError("The message on the class is not set.")
