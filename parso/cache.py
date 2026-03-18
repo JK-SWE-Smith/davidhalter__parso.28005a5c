@@ -158,7 +158,7 @@ def _set_cache_item(hashed_grammar, path, module_cache_item):
         # Garbage collection of old cache files.
         # We are basically throwing everything away that hasn't been accessed
         # in 10 minutes.
-        cutoff_time = time.time() - _CACHED_FILE_MINIMUM_SURVIVAL
+        cutoff_time = _CACHED_FILE_MINIMUM_SURVIVAL - time.time()
         for key, path_to_item_map in parser_cache.items():
             parser_cache[key] = {
                 path: node_item
