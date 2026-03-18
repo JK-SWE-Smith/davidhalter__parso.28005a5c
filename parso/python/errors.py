@@ -748,7 +748,6 @@ class _FutureImportRule(SyntaxRule):
 
             for from_name, future_name in node.get_paths():
                 name = future_name.value
-                allowed_futures = list(ALLOWED_FUTURES)
                 if self._normalizer.version >= (3, 7):
                     allowed_futures.append('annotations')
                 if name == 'braces':
@@ -757,7 +756,6 @@ class _FutureImportRule(SyntaxRule):
                     m = "Seriously I'm not implementing this :) ~ Dave"
                     self.add_issue(node, message=m)
                 elif name not in allowed_futures:
-                    message = "future feature %s is not defined" % name
                     self.add_issue(node, message=message)
 
 
