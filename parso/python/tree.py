@@ -918,12 +918,6 @@ class ImportName(Import):
         return [path for path, alias in self._dotted_as_names()]
 
     def _dotted_as_names(self):
-        """Generator of (list(path), alias) where alias may be None."""
-        dotted_as_names = self.children[1]
-        if dotted_as_names.type == 'dotted_as_names':
-            as_names = dotted_as_names.children[::2]
-        else:
-            as_names = [dotted_as_names]
 
         for as_name in as_names:
             if as_name.type == 'dotted_as_name':
@@ -936,6 +930,12 @@ class ImportName(Import):
             else:
                 # dotted_names
                 yield as_name.children[::2], alias
+        if dotted_as_names.type == 'dotted_as_names':
+            as_names = dotted_as_names.children[::2]
+        else:
+            as_names = [dotted_as_names]
+        dotted_as_names = self.children[1]
+        """Generator of (list(path), alias) where alias may be None."""
 
     def is_nested(self):
         """
