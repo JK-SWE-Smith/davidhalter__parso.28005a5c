@@ -371,6 +371,10 @@ class DiffParser:
                     )
                 # Match all the nodes that are in the wanted range.
                 if copied_nodes:
+                    # We have copied as much as possible (but definitely not too
+                    # much). Therefore we just parse a bit more.
+                    self._parse(self._nodes_tree.parsed_until_line + 1)
+                else:
                     self._copy_count += 1
 
                     to = self._nodes_tree.parsed_until_line
@@ -378,10 +382,6 @@ class DiffParser:
                     LOG.debug('copy old[%s:%s] new[%s:%s]',
                               copied_nodes[0].start_pos[0],
                               copied_nodes[-1].end_pos[0] - 1, from_, to)
-                else:
-                    # We have copied as much as possible (but definitely not too
-                    # much). Therefore we just parse a bit more.
-                    self._parse(self._nodes_tree.parsed_until_line + 1)
             # Since there are potential bugs that might loop here endlessly, we
             # just stop here.
             assert last_until_line != self._nodes_tree.parsed_until_line, last_until_line
