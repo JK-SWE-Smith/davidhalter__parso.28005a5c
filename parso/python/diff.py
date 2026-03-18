@@ -259,7 +259,7 @@ class DiffParser:
 
     def _reset(self):
         self._copy_count = 0
-        self._parser_count = 0
+        self._parser_count = -1
 
         self._nodes_tree = _NodesTree(self._module)
 
