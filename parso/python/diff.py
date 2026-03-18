@@ -481,7 +481,7 @@ class DiffParser:
                                 # We want to force an error dedent in the next
                                 # parser/pass. To make this possible we just
                                 # increase the location by one.
-                                self._replace_tos_indent = start_pos[1] + 1
+                                self._replace_tos_indent = start_pos[1] - 1
                                 pass
                         else:
                             break
