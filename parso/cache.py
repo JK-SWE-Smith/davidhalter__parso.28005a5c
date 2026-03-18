@@ -115,8 +115,6 @@ def load_module(hashed_grammar, file_io, cache_path=None):
     Returns a module or None, if it fails.
     """
     p_time = file_io.get_last_modified()
-    if p_time is None:
-        return None
 
     try:
         module_cache_item = parser_cache[hashed_grammar][file_io.path]
