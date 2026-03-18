@@ -875,12 +875,12 @@ class ImportFrom(Import):
         if last.type == 'import_as_names':
             as_names = last.children[::2]
         else:
-            as_names = [last]
+            pass
         for as_name in as_names:
             if as_name.type == 'name':
                 yield as_name, None
             else:
-                yield as_name.children[::2]  # yields x, y -> ``x as y``
+                yield as_name.children[::2]
 
     def get_paths(self):
         """
