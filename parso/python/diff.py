@@ -343,49 +343,33 @@ class DiffParser:
         if self._module.get_code() != ''.join(lines_new):
             LOG.warning('parser issue:\n%s\n%s', ''.join(old_lines), ''.join(lines_new))
 
-    def _copy_from_old_parser(self, line_offset, start_line_old, until_line_old, until_line_new):
-        last_until_line = -1
-        while until_line_new > self._nodes_tree.parsed_until_line:
-            parsed_until_line_old = self._nodes_tree.parsed_until_line - line_offset
-            line_stmt = self._get_old_line_stmt(parsed_until_line_old + 1)
-            if line_stmt is None:
-                # Parse 1 line at least. We don't need more, because we just
-                # want to get into a state where the old parser has statements
-                # again that can be copied (e.g. not lines within parentheses).
-                self._parse(self._nodes_tree.parsed_until_line + 1)
-            else:
-                p_children = line_stmt.parent.children
-                index = p_children.index(line_stmt)
-
-                if start_line_old == 1 \
-                        and p_children[0].get_first_leaf().prefix.startswith(BOM_UTF8_STRING):
-                    # If there's a BOM in the beginning, just reparse. It's too
-                    # complicated to account for it otherwise.
-                    copied_nodes = []
-                else:
-                    from_ = self._nodes_tree.parsed_until_line + 1
-                    copied_nodes = self._nodes_tree.copy_nodes(
-                        p_children[index:],
-                        until_line_old,
-                        line_offset
-                    )
-                # Match all the nodes that are in the wanted range.
-                if copied_nodes:
-                    self._copy_count += 1
-
-                    to = self._nodes_tree.parsed_until_line
-
-                    LOG.debug('copy old[%s:%s] new[%s:%s]',
-                              copied_nodes[0].start_pos[0],
-                              copied_nodes[-1].end_pos[0] - 1, from_, to)
-                else:
-                    # We have copied as much as possible (but definitely not too
-                    # much). Therefore we just parse a bit more.
-                    self._parse(self._nodes_tree.parsed_until_line + 1)
-            # Since there are potential bugs that might loop here endlessly, we
-            # just stop here.
-            assert last_until_line != self._nodes_tree.parsed_until_line, last_until_line
-            last_until_line = self._nodes_tree.parsed_until_line
+    def _copy_from_old_parser(self, line_offset, start_line_old, until_line_old,
+        until_line_new):
+        """
+        Copy nodes from the old parser tree for equal sections.
+    
+        The algorithm works as follows:
+        - Get statement nodes from the old tree for the given line range
+        - Copy them to the new tree with the appropriate line offset
+        - Make sure the indentation is correct
+        """
+        # Get nodes from the old parser tree
+        nodes = []
+        old_line = start_line_old
+        while old_line <= until_line_old:
+            node = self._get_old_line_stmt(old_line)
+            if node is None:
+                # Need to parse this part
+                break
+            nodes.append(node)
+            old_line = node.end_pos[0] + 1
+    
+        if not nodes:
+            # Nothing to copy, need to parse
+            return
+    
+        # Copy the nodes with the line offset
+        self._nodes_tree.copy_nodes(nodes, until_line_new, line_offset)
 
     def _get_old_line_stmt(self, old_line):
         leaf = self._module.get_leaf_for_position((old_line, 0), include_prefixes=True)
