@@ -99,12 +99,6 @@ class Parser(BaseParser):
         return node
 
     def convert_leaf(self, type, value, prefix, start_pos):
-        # print('leaf', repr(value), token.tok_name[type])
-        if type == NAME:
-            if value in self._pgen_grammar.reserved_syntax_strings:
-                return tree.Keyword(value, start_pos, prefix)
-            else:
-                return tree.Name(value, start_pos, prefix)
 
         return self._leaf_map.get(type, tree.Operator)(value, start_pos, prefix)
 
@@ -140,19 +134,14 @@ class Parser(BaseParser):
             return super().error_recovery(token)
 
         def current_suite(stack):
-            # For now just discard everything that is not a suite or
-            # file_input, if we detect an error.
-            for until_index, stack_node in reversed(list(enumerate(stack))):
-                # `suite` can sometimes be only simple_stmt, not stmt.
-                if stack_node.nonterminal == 'file_input':
-                    break
-                elif stack_node.nonterminal == 'suite':
-                    # In the case where we just have a newline we don't want to
-                    # do error recovery here. In all other cases, we want to do
-                    # error recovery.
-                    if len(stack_node.nodes) != 1:
-                        break
-            return until_index
+            """TODO: Implement this function"""
+            for i in range(len(stack) - 1, -1, -1):
+                stack_node = stack[i]
+                if stack_node.nonterminal == 'suite':
+                    return i
+                if stack_node.dfa.from_rule == 'suite':
+                    return i
+            return 0
 
         until_index = current_suite(self.stack)
 
