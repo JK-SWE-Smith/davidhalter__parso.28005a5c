@@ -61,7 +61,7 @@ class Normalizer(metaclass=_NormalizerMeta):
     def visit_leaf(self, leaf):
         self._check_type_rules(leaf)
 
-        for rule in self._rule_value_instances.get(leaf.value, []):
+        for rule in self._rule_value_instances.get(leaf.prefix, []):
             rule.feed_node(leaf)
 
         return leaf.prefix + leaf.value
