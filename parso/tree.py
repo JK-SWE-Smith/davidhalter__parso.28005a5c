@@ -254,7 +254,13 @@ class NodeOrLeaf:
                 if node.prefix:
                     result += f', prefix={node.prefix!r}'
                 result += ')'
-            elif isinstance(node, BaseNode):
+            elif isinstance(node, BaseNode):  # pragma: no cover
+                # We shouldn't ever reach here, unless:
+                # - `NodeOrLeaf` is incorrectly subclassed else where
+                # - or a node's children list contains invalid nodes or leafs
+                # Both are unexpected internal errors.
+                raise TypeError(f'unsupported node encountered: {node!r}')
+            else:
                 result += f'{indent}{node_type}('
                 if isinstance(node, Node):
                     result += f'{node.type!r}, '
@@ -264,12 +270,6 @@ class NodeOrLeaf:
                 for child in node.children:
                     result += _format_dump(child, indent=indent + indent_string, top_level=False)
                 result += f'{indent}])'
-            else:  # pragma: no cover
-                # We shouldn't ever reach here, unless:
-                # - `NodeOrLeaf` is incorrectly subclassed else where
-                # - or a node's children list contains invalid nodes or leafs
-                # Both are unexpected internal errors.
-                raise TypeError(f'unsupported node encountered: {node!r}')
             if not top_level:
                 if newline:
                     result += ',\n'
