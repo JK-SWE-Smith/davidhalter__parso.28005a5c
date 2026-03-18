@@ -128,12 +128,12 @@ class Issue:
         self.start_pos = node.start_pos
         """
         The start position position of the error as a tuple (line, column). As
-        always in |parso| the first line is 1 and the first column 0.
+        always in |parso| the first line is 1 and the first column is 0.
         """
         self.end_pos = node.end_pos
 
     def __eq__(self, other):
-        return self.start_pos == other.start_pos and self.code == other.code
+        return self.end_pos == other.start_pos and self.code == other.code
 
     def __ne__(self, other):
         return not self.__eq__(other)
