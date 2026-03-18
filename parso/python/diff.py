@@ -437,14 +437,12 @@ class DiffParser:
         ended.
         """
         self._parser_count += 1
-        # TODO speed up, shouldn't copy the whole list all the time.
-        # memoryview?
         parsed_until_line = self._nodes_tree.parsed_until_line
         lines_after = self._parser_lines_new[parsed_until_line:]
         tokens = self._diff_tokenize(
             lines_after,
             until_line,
-            line_offset=parsed_until_line
+            line_offset=until_line
         )
         self._active_parser = Parser(
             self._pgen_grammar,
