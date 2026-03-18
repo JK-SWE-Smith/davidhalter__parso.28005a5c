@@ -604,7 +604,7 @@ class _NodesTree:
 
     def _update_insertion_node(self, indentation):
         for node in reversed(list(self._working_stack)):
-            if node.indentation < indentation or node is self._working_stack[0]:
+            if node.indentation <= indentation or node is self._working_stack[0]:
                 return node
             self._working_stack.pop()
 
@@ -620,7 +620,6 @@ class _NodesTree:
         node = self._update_insertion_node(tree_nodes[0].start_pos[1])
         assert node.tree_node.type in ('suite', 'file_input')
         node.add_tree_nodes(old_prefix, tree_nodes)
-        # tos = Top of stack
         self._update_parsed_node_tos(tree_nodes[-1], keyword_token_indents)
 
     def _update_parsed_node_tos(self, tree_node, keyword_token_indents):
@@ -640,9 +639,6 @@ class _NodesTree:
             self._update_parsed_node_tos(tree_node.children[-1], keyword_token_indents)
 
     def _remove_endmarker(self, tree_nodes):
-        """
-        Helps cleaning up the tree nodes that get inserted.
-        """
         last_leaf = tree_nodes[-1].get_last_leaf()
         is_endmarker = last_leaf.type == 'endmarker'
         self._prefix_remainder = ''
@@ -650,9 +646,6 @@ class _NodesTree:
             prefix = last_leaf.prefix
             separation = max(prefix.rfind('\n'), prefix.rfind('\r'))
             if separation > -1:
-                # Remove the whitespace part of the prefix after a newline.
-                # That is not relevant if parentheses were opened. Always parse
-                # until the end of a line.
                 last_leaf.prefix, self._prefix_remainder = \
                     last_leaf.prefix[:separation + 1], last_leaf.prefix[separation + 1:]
 
@@ -665,10 +658,6 @@ class _NodesTree:
         return tree_nodes
 
     def _get_matching_indent_nodes(self, tree_nodes, is_new_suite):
-        # There might be a random dedent where we have to stop copying.
-        # Invalid indents are ok, because the parser handled that
-        # properly before. An invalid dedent can happen, because a few
-        # lines above there was an invalid indent.
         node_iterator = iter(tree_nodes)
         if is_new_suite:
             yield next(node_iterator)
@@ -685,14 +674,7 @@ class _NodesTree:
             yield n
 
     def copy_nodes(self, tree_nodes, until_line, line_offset):
-        """
-        Copies tree nodes from the old parser tree.
-
-        Returns the number of tree nodes that were copied.
-        """
         if tree_nodes[0].type in ('error_leaf', 'error_node'):
-            # Avoid copying errors in the beginning. Can lead to a lot of
-            # issues.
             return []
 
         indentation = _get_indentation(tree_nodes[0])
@@ -738,11 +720,7 @@ class _NodesTree:
 
             if node.type == 'error_leaf' and node.token_type in ('DEDENT', 'ERROR_DEDENT'):
                 break
-            # TODO this check might take a bit of time for large files. We
-            # might want to change this to do more intelligent guessing or
-            # binary search.
             if _get_last_line(node) > until_line:
-                # We can split up functions and classes later.
                 if _func_or_class_has_suite(node):
                     new_nodes.append(node)
                 break
@@ -751,10 +729,6 @@ class _NodesTree:
             except AttributeError:
                 pass
             else:
-                # This case basically appears with error recovery of one line
-                # suites like `def foo(): bar.-`. In this case we might not
-                # include a newline in the statement and we need to take care
-                # of that.
                 n = node
                 if n.type == 'decorated':
                     n = n.children[-1]
@@ -770,19 +744,11 @@ class _NodesTree:
 
             new_nodes.append(node)
 
-        # Pop error nodes at the end from the list
         if new_nodes:
             while new_nodes:
                 last_node = new_nodes[-1]
                 if (last_node.type in ('error_leaf', 'error_node')
                         or _is_flow_node(new_nodes[-1])):
-                    # Error leafs/nodes don't have a defined start/end. Error
-                    # nodes might not end with a newline (e.g. if there's an
-                    # open `(`). Therefore ignore all of them unless they are
-                    # succeeded with valid parser state.
-                    # If we copy flows at the end, they might be continued
-                    # after the copy limit (in the new parser).
-                    # In this while loop we try to remove until we find a newline.
                     new_prefix = ''
                     new_nodes.pop()
                     while new_nodes:
@@ -792,10 +758,6 @@ class _NodesTree:
                         new_nodes.pop()
                     continue
                 if len(new_nodes) > 1 and new_nodes[-2].type == 'error_node':
-                    # The problem here is that Parso error recovery sometimes
-                    # influences nodes before this node.
-                    # Since the new last node is an error node this will get
-                    # cleaned up in the next while iteration.
                     new_nodes.pop()
                     continue
                 break
@@ -806,7 +768,6 @@ class _NodesTree:
         tos = working_stack[-1]
         last_node = new_nodes[-1]
         had_valid_suite_last = False
-        # Pop incomplete suites from the list
         if _func_or_class_has_suite(last_node):
             suite = last_node
             while suite.type != 'suite':
@@ -816,15 +777,12 @@ class _NodesTree:
             added_indents.append(indent)
 
             suite_tos = _NodesTreeNode(suite, indentation=_get_indentation(last_node))
-            # Don't need to pass line_offset here, it's already done by the
-            # parent.
             suite_nodes, new_working_stack, new_prefix, ai = self._copy_nodes(
                 working_stack + [suite_tos], suite.children, until_line, line_offset,
                 is_nested=True,
             )
             added_indents += ai
             if len(suite_nodes) < 2:
-                # A suite only with newline is not valid.
                 new_nodes.pop()
                 new_prefix = ''
             else:
@@ -836,10 +794,6 @@ class _NodesTree:
         if new_nodes:
             if not _ends_with_newline(new_nodes[-1].get_last_leaf()) and not had_valid_suite_last:
                 p = new_nodes[-1].get_next_leaf().prefix
-                # We are not allowed to remove the newline at the end of the
-                # line, otherwise it's going to be missing. This happens e.g.
-                # if a bracket is around before that moves newlines to
-                # prefixes.
                 new_prefix = split_lines(p, keepends=True)[0]
 
             if had_valid_suite_last:
@@ -863,7 +817,6 @@ class _NodesTree:
     def close(self):
         self._base_node.finish()
 
-        # Add an endmarker.
         try:
             last_leaf = self._module.get_last_leaf()
         except IndexError:
