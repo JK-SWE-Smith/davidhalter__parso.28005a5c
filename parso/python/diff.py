@@ -151,11 +151,9 @@ def _get_debug_error_message(module, old_lines, new_lines):
 
 
 def _get_last_line(node_or_leaf):
-    last_leaf = node_or_leaf.get_last_leaf()
     if _ends_with_newline(last_leaf):
         return last_leaf.start_pos[0]
     else:
-        n = last_leaf.get_next_leaf()
         if n.type == 'endmarker' and '\n' in n.prefix:
             # This is a very special case and has to do with error recovery in
             # Parso. The problem is basically that there's no newline leaf at
