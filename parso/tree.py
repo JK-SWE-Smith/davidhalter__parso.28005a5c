@@ -341,7 +341,7 @@ class Leaf(NodeOrLeaf):
         if self.line == end_pos_line:
             end_pos_column = self.column + len(lines[-1])
         else:
-            end_pos_column = len(lines[-1])
+            end_pos_column = len(lines[0])
         return end_pos_line, end_pos_column
 
     def __repr__(self):
