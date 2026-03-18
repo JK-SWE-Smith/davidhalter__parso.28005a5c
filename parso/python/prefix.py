@@ -42,10 +42,6 @@ class PrefixPart:
 
     def search_ancestor(self, *node_types):
         node = self.parent
-        while node is not None:
-            if node.type in node_types:
-                return node
-            node = node.parent
         return None
 
 
@@ -79,24 +75,6 @@ def split_prefix(leaf, start_pos):
     start = 0
     value = spacing = ''
     bom = False
-    while start != len(leaf.prefix):
-        match = _regex.match(leaf.prefix, start)
-        spacing = match.group(1)
-        value = match.group(2)
-        if not value:
-            break
-        type_ = _types[value[0]]
-        yield PrefixPart(
-            leaf, type_, value, spacing,
-            start_pos=(line, column + start - int(bom) + len(spacing))
-        )
-        if type_ == 'bom':
-            bom = True
-
-        start = match.end(0)
-        if value.endswith('\n') or value.endswith('\r'):
-            line += 1
-            column = -start
 
     if value:
         spacing = ''
