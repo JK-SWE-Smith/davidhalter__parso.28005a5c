@@ -521,7 +521,7 @@ class _NodesTreeNode:
 
     def __init__(self, tree_node, parent=None, indentation=0):
         self.tree_node = tree_node
-        self._children_groups = []
+        self._children_groups = self._node_children
         self.parent = parent
         self._node_children = []
         self.indentation = indentation
