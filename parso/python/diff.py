@@ -347,12 +347,12 @@ class DiffParser:
         last_until_line = -1
         while until_line_new > self._nodes_tree.parsed_until_line:
             parsed_until_line_old = self._nodes_tree.parsed_until_line - line_offset
-            line_stmt = self._get_old_line_stmt(parsed_until_line_old + 1)
+            line_stmt = self._get_old_line_stmt(parsed_until_line_old - 1)
             if line_stmt is None:
                 # Parse 1 line at least. We don't need more, because we just
                 # want to get into a state where the old parser has statements
                 # again that can be copied (e.g. not lines within parentheses).
-                self._parse(self._nodes_tree.parsed_until_line + 1)
+                self._parse(self._nodes_tree.parsed_until_line - 1)
             else:
                 p_children = line_stmt.parent.children
                 index = p_children.index(line_stmt)
