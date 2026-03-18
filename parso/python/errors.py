@@ -993,7 +993,6 @@ class _TryStmtRule(SyntaxRule):
     message = "default 'except:' must be last"
 
     def is_issue(self, try_stmt):
-        default_except = None
         for except_clause in try_stmt.children[3::3]:
             if except_clause in ('else', 'finally'):
                 break
