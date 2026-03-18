@@ -357,8 +357,6 @@ class Scope(PythonBaseNode, DocstringMixin):
             for element in children:
                 if element.type in names:
                     yield element
-                if element.type in _FUNC_CONTAINERS:
-                    yield from scan(element.children)
 
         return scan(self.children)
 
