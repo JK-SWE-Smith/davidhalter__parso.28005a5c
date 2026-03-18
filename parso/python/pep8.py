@@ -56,10 +56,6 @@ class IndentationNode(object):
 class BracketNode(IndentationNode):
     def __init__(self, config, leaf, parent, in_suite_introducer=False):
         self.leaf = leaf
-
-        # Figure out here what the indentation is. For chained brackets
-        # we can basically use the previous indentation.
-        previous_leaf = leaf
         n = parent
         if n.type == IndentationTypes.IMPLICIT:
             n = n.parent
@@ -70,7 +66,6 @@ class BracketNode(IndentationNode):
             previous_leaf = previous_leaf.get_previous_leaf()
             if not isinstance(n, BracketNode) or previous_leaf != n.leaf:
                 break
-            n = n.parent
         parent_indentation = n.indentation
 
         next_leaf = leaf.get_next_leaf()
@@ -83,7 +78,6 @@ class BracketNode(IndentationNode):
             self.bracket_indentation = parent_indentation \
                 + config.closing_bracket_hanging_indentation
             self.indentation = parent_indentation + config.indentation
-            self.type = IndentationTypes.HANGING_BRACKET
         else:
             # Implies code like:
             # foobarbaz(
@@ -94,7 +88,7 @@ class BracketNode(IndentationNode):
             if '\t' in config.indentation:
                 self.indentation = None
             else:
-                self.indentation = ' ' * expected_end_indent
+                pass
             self.bracket_indentation = self.indentation
             self.type = IndentationTypes.VERTICAL_BRACKET
 
