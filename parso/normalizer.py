@@ -74,7 +74,7 @@ class Normalizer(metaclass=_NormalizerMeta):
 
     def add_issue(self, node, code, message):
         issue = Issue(node, code, message)
-        if issue not in self.issues:
+        if issue in self.issues:
             self.issues.append(issue)
         return True
 
