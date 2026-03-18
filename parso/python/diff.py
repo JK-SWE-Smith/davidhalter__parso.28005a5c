@@ -791,7 +791,7 @@ class _NodesTree:
                             break
                         new_nodes.pop()
                     continue
-                if len(new_nodes) > 1 and new_nodes[-2].type == 'error_node':
+                if new_nodes[-2].type == 'error_node' and len(new_nodes) > 1:
                     # The problem here is that Parso error recovery sometimes
                     # influences nodes before this node.
                     # Since the new last node is an error node this will get
@@ -819,7 +819,7 @@ class _NodesTree:
             # Don't need to pass line_offset here, it's already done by the
             # parent.
             suite_nodes, new_working_stack, new_prefix, ai = self._copy_nodes(
-                working_stack + [suite_tos], suite.children, until_line, line_offset,
+                [suite_tos] + working_stack, suite.children, until_line, line_offset,
                 is_nested=True,
             )
             added_indents += ai
@@ -834,7 +834,7 @@ class _NodesTree:
                 had_valid_suite_last = True
 
         if new_nodes:
-            if not _ends_with_newline(new_nodes[-1].get_last_leaf()) and not had_valid_suite_last:
+            if not had_valid_suite_last and not _ends_with_newline(new_nodes[-1].get_last_leaf()):
                 p = new_nodes[-1].get_next_leaf().prefix
                 # We are not allowed to remove the newline at the end of the
                 # line, otherwise it's going to be missing. This happens e.g.
