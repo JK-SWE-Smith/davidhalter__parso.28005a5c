@@ -1057,30 +1057,6 @@ class ExprStmt(PythonBaseNode, DocstringMixin):
             for name in _defined_names(self.children[i], include_setitem)
         ] + names
 
-    def get_rhs(self):
-        """Returns the right-hand-side of the equals."""
-        node = self.children[-1]
-        if node.type == 'annassign':
-            if len(node.children) == 4:
-                node = node.children[3]
-            else:
-                node = node.children[1]
-        return node
-
-    def yield_operators(self):
-        """
-        Returns a generator of `+=`, `=`, etc. or None if there is no operation.
-        """
-        first = self.children[1]
-        if first.type == 'annassign':
-            if len(first.children) <= 2:
-                return  # No operator is available, it's just PEP 484.
-
-            first = first.children[2]
-        yield first
-
-        yield from self.children[3::2]
-
 
 class NamedExpr(PythonBaseNode):
     type = 'namedexpr_test'
