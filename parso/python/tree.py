@@ -622,12 +622,6 @@ class Function(ClassOrFunc):
 
         return scan(self.children)
 
-    def is_generator(self):
-        """
-        :return bool: Checks if a function is a generator or not.
-        """
-        return next(self.iter_yield_exprs(), None) is not None
-
     @property
     def annotation(self):
         """
