@@ -8,21 +8,11 @@ unicode_bom = BOM_UTF8.decode('utf-8')
 
 
 class PrefixPart:
-    def __init__(self, leaf, typ, value, spacing='', start_pos=None):
-        assert start_pos is not None
-        self.parent = leaf
-        self.type = typ
-        self.value = value
-        self.spacing = spacing
-        self.start_pos: Tuple[int, int] = start_pos
 
     @property
     def end_pos(self) -> Tuple[int, int]:
         if self.value.endswith('\n') or self.value.endswith('\r'):
             return self.start_pos[0] + 1, 0
-        if self.value == unicode_bom:
-            # The bom doesn't have a length at the start of a Python file.
-            return self.start_pos
         return self.start_pos[0], self.start_pos[1] + len(self.value)
 
     def create_spacing_part(self):
