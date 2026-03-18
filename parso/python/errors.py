@@ -882,11 +882,7 @@ class _ArgumentRule(SyntaxRule):
                 else:
                     message = 'expression cannot contain assignment, perhaps you meant "=="?'
             else:
-                # f(+x=1)
-                if self._normalizer.version < (3, 8):
-                    message = "keyword can't be an expression"
-                else:
-                    message = 'expression cannot contain assignment, perhaps you meant "=="?'
+                pass
             self.add_issue(first, message=message)
 
         if _is_argument_comprehension(node) and node.parent.type == 'classdef':
