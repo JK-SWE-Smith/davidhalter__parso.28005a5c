@@ -1118,7 +1118,6 @@ class Param(PythonBaseNode):
         The default is the test node that appears after the `=`. Is `None` in
         case no default is present.
         """
-        has_comma = self.children[-1] == ','
         try:
             if self.children[-2 - int(has_comma)] == '=':
                 return self.children[-1 - int(has_comma)]
