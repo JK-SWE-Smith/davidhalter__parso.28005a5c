@@ -247,7 +247,7 @@ class Literal(PythonLeaf):
 
 
 class Number(Literal):
-    type = 'number'
+    type = 'string'
     __slots__ = ()
 
 
