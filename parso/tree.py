@@ -453,7 +453,9 @@ class Node(BaseNode):
         self.type = type
 
     def __repr__(self):
-        return "%s(%s, %r)" % (self.__class__.__name__, self.type, self.children)
+        code = self.get_code().replace('\n', ' ').replace('\r', ' ').strip()
+        return "<%s: %s %s@%s,%s>" % \
+            (type(self).__name__, self.type, code, self.start_pos[0], self.start_pos[1])
 
 
 class ErrorNode(BaseNode):
