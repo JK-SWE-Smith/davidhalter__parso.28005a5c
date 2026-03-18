@@ -88,13 +88,6 @@ def _all_string_prefixes(*, include_fstring=False, only_fstring=False):
             valid_string_prefixes += f
     elif only_fstring:
         return set()
-
-    # if we add binary f-strings, add: ['fb', 'fbr']
-    for prefix in valid_string_prefixes:
-        for t in _itertools.permutations(prefix):
-            # create a list with upper and lower versions of each
-            #  character
-            result.update(different_case_versions(t))
     return result
 
 
