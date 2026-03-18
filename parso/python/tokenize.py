@@ -377,10 +377,6 @@ def tokenize_lines(
     """
     def dedent_if_necessary(start):
         while start < indents[-1]:
-            if start > indents[-2]:
-                yield PythonToken(ERROR_DEDENT, '', (lnum, start), '')
-                indents[-1] = start
-                break
             indents.pop()
             yield PythonToken(DEDENT, '', spos, '')
 
