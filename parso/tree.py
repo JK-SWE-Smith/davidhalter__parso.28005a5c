@@ -21,43 +21,39 @@ class NodeOrLeaf:
     """
     The base class for nodes and leaves.
     """
-    __slots__ = ('parent',)
+    __slots__ = 'parent',
     type: str
-    '''
+    """
     The type is a string that typically matches the types of the grammar file.
-    '''
+    """
     parent: 'Optional[BaseNode]'
-    '''
+    """
     The parent :class:`BaseNode` of this node or leaf.
     None if this is the root node.
-    '''
+    """
 
     def get_root_node(self):
         """
         Returns the root node of a parser tree. The returned node doesn't have
         a parent node like all the other nodes/leaves.
         """
-        scope = self
-        while scope.parent is not None:
-            scope = scope.parent
-        return scope
+        node = self
+        while node.parent is not None:
+            node = node.parent
+        return node
 
     def get_next_sibling(self):
         """
         Returns the node immediately following this node in this parent's
         children list. If this node does not have a next sibling, it is None
         """
-        parent = self.parent
-        if parent is None:
+        if self.parent is None:
             return None
-
-        # Can't use index(); we need to test by identity
-        for i, child in enumerate(parent.children):
-            if child is self:
-                try:
-                    return self.parent.children[i + 1]
-                except IndexError:
-                    return None
+        siblings = self.parent.children
+        index = siblings.index(self)
+        if index + 1 < len(siblings):
+            return siblings[index + 1]
+        return None
 
     def get_previous_sibling(self):
         """
@@ -65,84 +61,57 @@ class NodeOrLeaf:
         children list. If this node does not have a previous sibling, it is
         None.
         """
-        parent = self.parent
-        if parent is None:
+        if self.parent is None:
             return None
-
-        # Can't use index(); we need to test by identity
-        for i, child in enumerate(parent.children):
-            if child is self:
-                if i == 0:
-                    return None
-                return self.parent.children[i - 1]
+        siblings = self.parent.children
+        index = siblings.index(self)
+        if index > 0:
+            return siblings[index - 1]
+        return None
 
     def get_previous_leaf(self):
         """
         Returns the previous leaf in the parser tree.
         Returns `None` if this is the first element in the parser tree.
         """
-        if self.parent is None:
-            return None
-
-        node = self
-        while True:
-            c = node.parent.children
-            i = c.index(node)
-            if i == 0:
-                node = node.parent
-                if node.parent is None:
-                    return None
-            else:
-                node = c[i - 1]
-                break
-
-        while True:
-            try:
-                node = node.children[-1]
-            except AttributeError:  # A Leaf doesn't have children.
-                return node
+        previous_sibling = self.get_previous_sibling()
+        if previous_sibling is not None:
+            return previous_sibling.get_last_leaf()
+        if self.parent is not None:
+            return self.parent.get_previous_leaf()
+        return None
 
     def get_next_leaf(self):
         """
         Returns the next leaf in the parser tree.
         Returns None if this is the last element in the parser tree.
         """
-        if self.parent is None:
-            return None
-
-        node = self
-        while True:
-            c = node.parent.children
-            i = c.index(node)
-            if i == len(c) - 1:
-                node = node.parent
-                if node.parent is None:
-                    return None
-            else:
-                node = c[i + 1]
-                break
-
-        while True:
-            try:
-                node = node.children[0]
-            except AttributeError:  # A Leaf doesn't have children.
-                return node
+        next_sibling = self.get_next_sibling()
+        if next_sibling is not None:
+            return next_sibling.get_first_leaf()
+        if self.parent is not None:
+            return self.parent.get_next_leaf()
+        return None
 
     @abstractproperty
-    def start_pos(self) -> Tuple[int, int]:
+    def start_pos(self) ->Tuple[int, int]:
         """
         Returns the starting position of the prefix as a tuple, e.g. `(3, 4)`.
 
         :return tuple of int: (line, column)
         """
+        """TODO: Implement this function"""
+        pass
 
     @abstractproperty
-    def end_pos(self) -> Tuple[int, int]:
+    def end_pos(self) ->Tuple[int, int]:
         """
         Returns the end position of the prefix as a tuple, e.g. `(3, 4)`.
 
         :return tuple of int: (line, column)
         """
+        """TODO: Implement this function"""
+        pass
 
     @abstractmethod
     def get_start_pos_of_prefix(self):
@@ -154,18 +123,24 @@ class NodeOrLeaf:
 
         :return tuple of int: (line, column)
         """
+        """TODO: Implement this function"""
+        pass
 
     @abstractmethod
     def get_first_leaf(self):
         """
         Returns the first leaf of a node or itself if this is a leaf.
         """
+        """TODO: Implement this function"""
+        pass
 
     @abstractmethod
     def get_last_leaf(self):
         """
         Returns the last leaf of a node or itself if this is a leaf.
         """
+        """TODO: Implement this function"""
+        pass
 
     @abstractmethod
     def get_code(self, include_prefix=True):
@@ -175,8 +150,10 @@ class NodeOrLeaf:
         :param include_prefix: Removes the prefix (whitespace and comments) of
             e.g. a statement.
         """
+        """TODO: Implement this function"""
+        pass
 
-    def search_ancestor(self, *node_types: str) -> 'Optional[BaseNode]':
+    def search_ancestor(self, *node_types: str) ->'Optional[BaseNode]':
         """
         Recursively looks at the parents of this node or leaf and returns the
         first found node that matches ``node_types``. Returns ``None`` if no
@@ -191,7 +168,7 @@ class NodeOrLeaf:
             node = node.parent
         return None
 
-    def dump(self, *, indent: Optional[Union[int, str]] = 4) -> str:
+    def dump(self, *, indent: Optional[Union[int, str]]=4) ->str:
         """
         Returns a formatted dump of the parser tree rooted at this node or leaf. This is
         mainly useful for debugging purposes.
@@ -230,54 +207,66 @@ class NodeOrLeaf:
         ])
         """
         if indent is None:
-            newline = False
-            indent_string = ''
-        elif isinstance(indent, int):
-            newline = True
-            indent_string = ' ' * indent
-        elif isinstance(indent, str):
-            newline = True
-            indent_string = indent
+            return self._dump_single_line()
+        
+        # Handle indent
+        if isinstance(indent, int):
+            if indent <= 0:
+                indent_str = ""
+            else:
+                indent_str = " " * indent
         else:
-            raise TypeError(f"expect 'indent' to be int, str or None, got {indent!r}")
+            # It's a string
+            if not indent:
+                indent_str = ""
+            else:
+                indent_str = indent
+        
+        lines = []
+        self._dump_recursive(lines, "", True, indent_str)
+        return "\n".join(lines)
 
-        def _format_dump(node: NodeOrLeaf, indent: str = '', top_level: bool = True) -> str:
-            result = ''
-            node_type = type(node).__name__
-            if isinstance(node, Leaf):
-                result += f'{indent}{node_type}('
-                if isinstance(node, ErrorLeaf):
-                    result += f'{node.token_type!r}, '
-                elif isinstance(node, TypedLeaf):
-                    result += f'{node.type!r}, '
-                result += f'{node.value!r}, {node.start_pos!r}'
-                if node.prefix:
-                    result += f', prefix={node.prefix!r}'
-                result += ')'
-            elif isinstance(node, BaseNode):
-                result += f'{indent}{node_type}('
-                if isinstance(node, Node):
-                    result += f'{node.type!r}, '
-                result += '['
-                if newline:
-                    result += '\n'
-                for child in node.children:
-                    result += _format_dump(child, indent=indent + indent_string, top_level=False)
-                result += f'{indent}])'
-            else:  # pragma: no cover
-                # We shouldn't ever reach here, unless:
-                # - `NodeOrLeaf` is incorrectly subclassed else where
-                # - or a node's children list contains invalid nodes or leafs
-                # Both are unexpected internal errors.
-                raise TypeError(f'unsupported node encountered: {node!r}')
-            if not top_level:
-                if newline:
-                    result += ',\n'
-                else:
-                    result += ', '
-            return result
+    def _dump_recursive(self, lines, prefix, is_last, indent_str):
+        connector = "`- " if is_last else "|- "
+        
+        if hasattr(self, 'children'):
+            # It's a node
+            class_name = type(self).__name__
+            # Check if it's a Node (which has type)
+            if isinstance(self, Node):
+                line = "%s%s%s(%s, [" % (prefix, connector, class_name, repr(self.type))
+            else:
+                line = "%s%s%s([" % (prefix, connector, class_name)
+            lines.append(line)
+            
+            children = self.children
+            child_prefix = prefix + indent_str
+            for i, child in enumerate(children):
+                child._dump_recursive(lines, child_prefix, i == len(children) - 1, indent_str)
+            
+            lines.append(child_prefix + "])")
+        else:
+            # It's a leaf
+            parts = [repr(self.value), str(self.start_pos)]
+            if hasattr(self, 'prefix') and self.prefix:
+                parts.append("prefix=%r" % self.prefix)
+            line = "%s%s%s(%s)" % (prefix, connector, type(self).__name__, ", ".join(parts))
+            lines.append(line)
 
-        return _format_dump(self)
+    def _dump_single_line(self):
+        if hasattr(self, 'children'):
+            class_name = type(self).__name__
+            if isinstance(self, Node):
+                children_str = ", ".join(child._dump_single_line() for child in self.children)
+                return "%s(%s, [%s])" % (class_name, repr(self.type), children_str)
+            else:
+                children_str = ", ".join(child._dump_single_line() for child in self.children)
+                return "%s([%s])" % (class_name, children_str)
+        else:
+            parts = [repr(self.value), str(self.start_pos)]
+            if hasattr(self, 'prefix') and self.prefix:
+                parts.append("prefix=%r" % self.prefix)
+            return "%s(%s)" % (type(self).__name__, ", ".join(parts))
 
 
 class Leaf(NodeOrLeaf):
