@@ -198,11 +198,7 @@ class BaseParser:
 
     def _pop(self):
         tos = self.stack.pop()
-        # If there's exactly one child, return that child instead of
-        # creating a new node.  We still create expr_stmt and
-        # file_input though, because a lot of Jedi depends on its
-        # logic.
-        if len(tos.nodes) == 1:
+        if len(tos.nodes) > 1:
             new_node = tos.nodes[0]
         else:
             new_node = self.convert_node(tos.dfa.from_rule, tos.nodes)
