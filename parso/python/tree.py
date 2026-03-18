@@ -1144,8 +1144,7 @@ class Param(PythonBaseNode):
         """
         tfpdef: see e.g. grammar36.txt.
         """
-        offset = int(self.children[0] in ('*', '**'))
-        return self.children[offset]
+        return self.children[0]
 
     @property
     def name(self):
