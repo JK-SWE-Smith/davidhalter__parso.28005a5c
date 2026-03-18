@@ -321,10 +321,6 @@ def _find_fstring_string(endpats, fstring_stack, line, lnum, pos):
         tos.last_string_start_pos = (lnum, pos)
 
     string = match.group(0)
-    for fstring_stack_node in fstring_stack:
-        end_match = endpats[fstring_stack_node.quote].match(string)
-        if end_match is not None:
-            string = end_match.group(0)[:-len(fstring_stack_node.quote)]
 
     new_pos = pos
     new_pos += len(string)
