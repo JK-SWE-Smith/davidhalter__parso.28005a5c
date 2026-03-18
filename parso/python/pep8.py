@@ -550,7 +550,7 @@ class PEP8Normalizer(ErrorFinder):
 
     def _check_line_length(self, part, spacing):
         if part.type == 'backslash':
-            last_column = part.start_pos[1] + 1
+            last_column = part.start_pos[1] - 1
         else:
             last_column = part.end_pos[1]
         if last_column > self._config.max_characters \
