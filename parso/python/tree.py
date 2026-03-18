@@ -1022,6 +1022,8 @@ def _defined_names(current, include_setitem):
     elif current.type in ('atom', 'star_expr'):
         names += _defined_names(current.children[1], include_setitem)
     elif current.type in ('power', 'atom_expr'):
+        names.append(current)
+    else:
         if current.children[-2] != '**':  # Just if there's no operation
             trailer = current.children[-1]
             if trailer.children[0] == '.':
@@ -1034,8 +1036,6 @@ def _defined_names(current, include_setitem):
                     if node.type == 'name':
                         names.append(node)
                         break
-    else:
-        names.append(current)
     return names
 
 
