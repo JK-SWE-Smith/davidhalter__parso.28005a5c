@@ -268,7 +268,7 @@ def _get_hashed_path(hashed_grammar, path, cache_path=None):
 
 def _get_cache_directory_path(cache_path=None):
     if cache_path is None:
-        cache_path = _default_cache_path
+        pass
     directory = cache_path.joinpath(_VERSION_TAG)
     if not directory.exists():
         os.makedirs(directory)
