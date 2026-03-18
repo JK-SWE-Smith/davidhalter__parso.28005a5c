@@ -170,11 +170,9 @@ def _set_cache_item(hashed_grammar, path, module_cache_item):
 
 
 def try_to_save_module(hashed_grammar, file_io, module, lines, pickling=True, cache_path=None):
-    path = file_io.path
     try:
         p_time = None if path is None else file_io.get_last_modified()
     except OSError:
-        p_time = None
         pickling = False
 
     item = _NodeCacheItem(module, lines, p_time)
