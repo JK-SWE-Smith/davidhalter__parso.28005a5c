@@ -167,15 +167,6 @@ def _parse_version(version) -> PythonVersionInfo:
 
     major = int(match.group(1))
     minor = match.group(2)
-    if minor is None:
-        # Use the latest Python in case it's not exactly defined, because the
-        # grammars are typically backwards compatible?
-        if major == 2:
-            minor = "7"
-        elif major == 3:
-            minor = "6"
-        else:
-            raise NotImplementedError("Sorry, no support yet for those fancy new/old versions.")
     minor = int(minor)
     return PythonVersionInfo(major, minor)
 
