@@ -383,9 +383,6 @@ class BaseNode(NodeOrLeaf):
     def start_pos(self) -> Tuple[int, int]:
         return self.children[0].start_pos
 
-    def get_start_pos_of_prefix(self):
-        return self.children[0].get_start_pos_of_prefix()
-
     @property
     def end_pos(self) -> Tuple[int, int]:
         return self.children[-1].end_pos
@@ -437,11 +434,6 @@ class BaseNode(NodeOrLeaf):
 
     def get_last_leaf(self):
         return self.children[-1].get_last_leaf()
-
-    def __repr__(self):
-        code = self.get_code().replace('\n', ' ').replace('\r', ' ').strip()
-        return "<%s: %s@%s,%s>" % \
-            (type(self).__name__, code, self.start_pos[0], self.start_pos[1])
 
 
 class Node(BaseNode):
