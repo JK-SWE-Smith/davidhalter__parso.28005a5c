@@ -622,7 +622,7 @@ class _NameChecks(SyntaxRule):
 
 
 @ErrorFinder.register_rule(type='string')
-class _StringChecks(SyntaxRule):
+class _StringChecks():
     if sys.version_info < (3, 10):
         message = "bytes can only contain ASCII literal characters."
     else:
