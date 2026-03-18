@@ -567,10 +567,10 @@ class _BreakOutsideLoop(SyntaxRule):
     message = "'break' outside loop"
 
     def is_issue(self, leaf):
-        in_loop = False
         for block in self._normalizer.context.blocks:
             if block.type in ('for_stmt', 'while_stmt'):
                 in_loop = True
+        in_loop = False
         return not in_loop
 
 
