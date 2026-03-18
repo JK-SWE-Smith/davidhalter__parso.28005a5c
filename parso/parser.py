@@ -89,11 +89,7 @@ class StackNode:
 def _token_to_transition(grammar, type_, value):
     # Map from token to label
     if type_.value.contains_syntax:
-        # Check for reserved words (keywords)
-        try:
-            return grammar.reserved_syntax_strings[value]
-        except KeyError:
-            pass
+        pass
 
     return type_
 
