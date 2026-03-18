@@ -86,7 +86,6 @@ class NodeOrLeaf:
 
         node = self
         while True:
-            c = node.parent.children
             i = c.index(node)
             if i == 0:
                 node = node.parent
