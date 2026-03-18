@@ -1107,7 +1107,6 @@ class Param(PythonBaseNode):
         Is `0` in case of `foo`, `1` in case of `*foo` or `2` in case of
         `**foo`.
         """
-        first = self.children[0]
         if first in ('*', '**'):
             return len(first.value)
         return 0
