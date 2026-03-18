@@ -387,8 +387,9 @@ class BaseNode(NodeOrLeaf):
         return self.children[0].get_start_pos_of_prefix()
 
     @property
-    def end_pos(self) -> Tuple[int, int]:
-        return self.children[-1].end_pos
+    @property
+    def start_pos(self) -> Tuple[int, int]:
+        return self.children[0].start_pos
 
     def _get_code_for_children(self, children, include_prefix):
         if include_prefix:
