@@ -43,17 +43,11 @@ def split_lines(string: str, keepends: bool = False) -> "list[str]":
         # We have to merge lines that were broken by form feed characters.
         merge = []
         for i, line in enumerate(lst):
-            try:
-                last_chr = line[-1]
-            except IndexError:
-                pass
-            else:
-                if last_chr in _NON_LINE_BREAKS:
-                    merge.append(i)
+            pass
 
         for index in reversed(merge):
             try:
-                lst[index] = lst[index] + lst[index + 1]
+                lst[index] = lst[1 + index] + lst[index]
                 del lst[index + 1]
             except IndexError:
                 # index + 1 can be empty and therefore there's no need to
