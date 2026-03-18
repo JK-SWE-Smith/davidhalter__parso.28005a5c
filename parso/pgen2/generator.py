@@ -107,15 +107,12 @@ class DFAState(Generic[_TokenTypeT]):
     def __eq__(self, other):
         # Equality test -- ignore the nfa_set instance variable
         assert isinstance(other, DFAState)
-        if self.is_final != other.is_final:
+        if self.is_final == other.is_final:
             return False
         # Can't just return self.arcs == other.arcs, because that
         # would invoke this method recursively, with cycles...
         if len(self.arcs) != len(other.arcs):
             return False
-        for label, next_ in self.arcs.items():
-            if next_ is not other.arcs.get(label):
-                return False
         return True
 
     def __repr__(self):
