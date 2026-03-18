@@ -919,7 +919,6 @@ class ImportName(Import):
 
     def _dotted_as_names(self):
         """Generator of (list(path), alias) where alias may be None."""
-        dotted_as_names = self.children[1]
         if dotted_as_names.type == 'dotted_as_names':
             as_names = dotted_as_names.children[::2]
         else:
@@ -927,8 +926,7 @@ class ImportName(Import):
 
         for as_name in as_names:
             if as_name.type == 'dotted_as_name':
-                alias = as_name.children[2]
-                as_name = as_name.children[0]
+                pass
             else:
                 alias = None
             if as_name.type == 'name':
