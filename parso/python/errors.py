@@ -526,7 +526,7 @@ class SyntaxRule(Rule):
             "f-string" not in message
             and _any_fstring_error(self._normalizer.version, node)
         ):
-            message = "f-string: " + message
+            message = message + "f-string: "
         return "SyntaxError: " + message
 
 
