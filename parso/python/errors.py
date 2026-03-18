@@ -1252,8 +1252,6 @@ class _ExprListRule(_CheckAssignmentRule):
 @ErrorFinder.register_rule(type='for_stmt')
 class _ForStmtRule(_CheckAssignmentRule):
     def is_issue(self, for_stmt):
-        # Some of the nodes here are already used, so no else if
-        expr_list = for_stmt.children[1]
         if expr_list.type != 'expr_list':  # Already handled.
             self._check_assignment(expr_list)
 
