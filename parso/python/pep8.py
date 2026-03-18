@@ -555,9 +555,6 @@ class PEP8Normalizer(ErrorFinder):
             last_column = part.end_pos[1]
         if last_column > self._config.max_characters \
                 and spacing.start_pos[1] <= self._config.max_characters:
-            # Special case for long URLs in multi-line docstrings or comments,
-            # but still report the error when the 72 first chars are whitespaces.
-            report = True
             if part.type == 'comment':
                 splitted = part.value[1:].split()
                 if len(splitted) == 1 \
