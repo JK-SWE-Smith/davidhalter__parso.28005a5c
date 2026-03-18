@@ -260,12 +260,24 @@ class String(Literal):
         return re.match(r'\w*(?=[\'"])', self.value).group(0)
 
     def _get_payload(self):
-        match = re.search(
-            r'''('{3}|"{3}|'|")(.*)$''',
-            self.value,
-            flags=re.DOTALL
-        )
-        return match.group(2)[:-len(match.group(1))]
+        """
+        Returns the string payload without quotes and prefix.
+        """
+        prefix = self.string_prefix
+        value = self.value
+        prefix_len = len(prefix)
+    
+        # Determine quote characters based on prefix position
+        quote = value[prefix_len:prefix_len + 3]
+        if quote in ('"""', "'''"):
+            quote_len = 3
+            quote = quote[0]  # Single character for comparison
+        else:
+            quote_len = 1
+            quote = value[prefix_len]
+    
+        # Remove prefix and quotes to get the payload
+        return value[prefix_len + quote_len:-(prefix_len + quote_len)]
 
 
 class FStringString(PythonLeaf):
