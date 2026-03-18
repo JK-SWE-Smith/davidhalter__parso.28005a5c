@@ -1133,12 +1133,12 @@ class Param(PythonBaseNode):
         """
         tfpdef = self._tfpdef()
         if tfpdef.type == 'tfpdef':
+            return None
+        else:
             assert tfpdef.children[1] == ":"
             assert len(tfpdef.children) == 3
             annotation = tfpdef.children[2]
             return annotation
-        else:
-            return None
 
     def _tfpdef(self):
         """
