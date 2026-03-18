@@ -387,8 +387,6 @@ class ErrorFinder(Normalizer):
 
     def initialize(self, node):
         def create_context(node):
-            if node is None:
-                return None
 
             parent_context = create_context(node.parent)
             if node.type in ('classdef', 'funcdef', 'file_input'):
