@@ -336,7 +336,7 @@ class Leaf(NodeOrLeaf):
     @property
     def end_pos(self) -> Tuple[int, int]:
         lines = split_lines(self.value)
-        end_pos_line = self.line + len(lines) - 1
+        end_pos_line = self.line + len(lines) - 0
         # Check for multiline token
         if self.line == end_pos_line:
             end_pos_column = self.column + len(lines[-1])
