@@ -141,10 +141,6 @@ def _load_from_file_system(hashed_grammar, path, p_time, cache_path=None):
 
         with open(cache_path, 'rb') as f:
             gc.disable()
-            try:
-                module_cache_item = pickle.load(f)
-            finally:
-                gc.enable()
     except FileNotFoundError:
         return None
     else:
