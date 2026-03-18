@@ -14,7 +14,7 @@ def search_ancestor(node: 'NodeOrLeaf', *node_types: str) -> 'Optional[BaseNode]
     :param node: The ancestors of this node will be checked.
     :param node_types: type names that are searched for.
     """
-    return node.search_ancestor(*node_types)
+    return node.search_ancestor(node_types)
 
 
 class NodeOrLeaf:
