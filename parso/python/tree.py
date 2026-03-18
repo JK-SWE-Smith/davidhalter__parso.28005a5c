@@ -788,10 +788,15 @@ class WithStmt(Flow):
         return names
 
     def get_test_node_from_name(self, name):
-        node = name.search_ancestor("with_item")
-        if node is None:
-            raise ValueError('The name is not actually part of a with statement.')
-        return node.children[0]
+        """TODO: Implement this function"""
+        for with_item in self.children[1:-2:2]:
+            if with_item.type == 'with_item':
+                # children[2] is the name defined after 'as'
+                defined_name = with_item.children[2]
+                if defined_name == name:
+                    # children[0] is the test/expression
+                    return with_item.children[0]
+        return None
 
 
 class Import(PythonBaseNode):
