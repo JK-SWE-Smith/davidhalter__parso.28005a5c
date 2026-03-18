@@ -338,44 +338,86 @@ class Scope(PythonBaseNode, DocstringMixin):
         """
         Returns a generator of `funcdef` nodes.
         """
-        return self._search_in_scope('funcdef')
+        def scan(node):
+            try:
+                children = node.children
+            except AttributeError:
+                return
+            if node.type == 'funcdef':
+                yield node
+            for child in children:
+                yield from scan(child)
+
+        yield from scan(self)
 
     def iter_classdefs(self):
         """
         Returns a generator of `classdef` nodes.
         """
-        return self._search_in_scope('classdef')
+        def scan(node):
+            try:
+                children = node.children
+            except AttributeError:
+                return
+            if node.type == 'classdef':
+                yield node
+            for child in children:
+                yield from scan(child)
+
+        yield from scan(self)
 
     def iter_imports(self):
         """
         Returns a generator of `import_name` and `import_from` nodes.
         """
-        return self._search_in_scope('import_name', 'import_from')
+        def scan(node):
+            try:
+                children = node.children
+            except AttributeError:
+                return
+            if node.type in ('import_name', 'import_from'):
+                yield node
+            for child in children:
+                yield from scan(child)
+
+        yield from scan(self)
 
     def _search_in_scope(self, *names):
-        def scan(children):
-            for element in children:
-                if element.type in names:
-                    yield element
-                if element.type in _FUNC_CONTAINERS:
-                    yield from scan(element.children)
+        """
+        Search for names in the scope.
+        """
+        name_set = set(names)
 
-        return scan(self.children)
+        def scan(node):
+            try:
+                children = node.children
+            except AttributeError:
+                return
+            for child in children:
+                if isinstance(child, Leaf):
+                    if child.type == 'name' and child.value in name_set:
+                        yield child
+                else:
+                    yield from scan(child)
+
+        yield from scan(self)
 
     def get_suite(self):
         """
         Returns the part that is executed by the function.
         """
-        return self.children[-1]
+        if self.type == 'file_input':
+            return self.children[-1]
+        elif self.type in ('funcdef', 'classdef'):
+            for child in reversed(self.children):
+                if child.type == 'suite':
+                    return child
+        return None
 
     def __repr__(self):
-        try:
-            name = self.name.value  # type: ignore[attr-defined]
-        except AttributeError:
-            name = ''
-
-        return "<%s: %s@%s-%s>" % (type(self).__name__, name,
-                                   self.start_pos[0], self.end_pos[0])
+        return "<%s: %s@%s,%s>" % (
+            type(self).__name__, self.type, self.start_pos[0], self.start_pos[1]
+        )
 
 
 class Module(Scope):
