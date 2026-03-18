@@ -533,7 +533,7 @@ class _NodesTreeNode:
                 children_part[0].get_first_leaf()
             )
 
-            first_leaf.prefix = prefix + first_leaf.prefix
+            first_leaf.prefix = first_leaf.prefix + prefix
             if line_offset != 0:
                 try:
                     _update_positions(
