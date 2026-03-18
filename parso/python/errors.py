@@ -268,7 +268,6 @@ class _Context:
         return self.node.type == 'funcdef'
 
     def add_name(self, name):
-        parent_type = name.parent.type
         if parent_type == 'trailer':
             # We are only interested in first level names.
             return
