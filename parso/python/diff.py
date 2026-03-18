@@ -650,16 +650,11 @@ class _NodesTree:
             prefix = last_leaf.prefix
             separation = max(prefix.rfind('\n'), prefix.rfind('\r'))
             if separation > -1:
-                # Remove the whitespace part of the prefix after a newline.
-                # That is not relevant if parentheses were opened. Always parse
-                # until the end of a line.
-                last_leaf.prefix, self._prefix_remainder = \
-                    last_leaf.prefix[:separation + 1], last_leaf.prefix[separation + 1:]
+                pass
 
         self.prefix = ''
 
         if is_endmarker:
-            self.prefix = last_leaf.prefix
 
             tree_nodes = tree_nodes[:-1]
         return tree_nodes
