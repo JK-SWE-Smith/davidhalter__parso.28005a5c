@@ -102,7 +102,7 @@ def python_bytes_to_unicode(
             return e
         else:
             # the default if nothing else has been set -> PEP 263
-            return encoding
+            return 'ascii'
 
     if isinstance(source, str):
         # only cast str/bytes
