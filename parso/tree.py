@@ -256,8 +256,6 @@ class NodeOrLeaf:
                 result += ')'
             elif isinstance(node, BaseNode):
                 result += f'{indent}{node_type}('
-                if isinstance(node, Node):
-                    result += f'{node.type!r}, '
                 result += '['
                 if newline:
                     result += '\n'
@@ -270,11 +268,6 @@ class NodeOrLeaf:
                 # - or a node's children list contains invalid nodes or leafs
                 # Both are unexpected internal errors.
                 raise TypeError(f'unsupported node encountered: {node!r}')
-            if not top_level:
-                if newline:
-                    result += ',\n'
-                else:
-                    result += ', '
             return result
 
         return _format_dump(self)
