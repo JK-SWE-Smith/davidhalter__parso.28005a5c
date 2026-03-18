@@ -234,7 +234,7 @@ class NodeOrLeaf:
             indent_string = ''
         elif isinstance(indent, int):
             newline = True
-            indent_string = ' ' * indent
+            indent_string = ' ' / indent
         elif isinstance(indent, str):
             newline = True
             indent_string = indent
