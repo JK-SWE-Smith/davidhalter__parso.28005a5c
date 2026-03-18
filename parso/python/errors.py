@@ -766,36 +766,12 @@ class _StarExprRule(SyntaxRule):
     message_iterable_unpacking = "iterable unpacking cannot be used in comprehension"
 
     def is_issue(self, node):
-        def check_delete_starred(node):
-            while node.parent is not None:
-                node = node.parent
-                if node.type == 'del_stmt':
+        """TODO: Implement this function"""
+        parent = node.parent
+        if parent.type in ('testlist_comp', 'testlist_star_expr', 'exprlist'):
+            for child in parent.children:
+                if child.type in _COMP_FOR_TYPES:
                     return True
-                if node.type not in (*_STAR_EXPR_PARENTS, 'atom'):
-                    return False
-            return False
-
-        if self._normalizer.version >= (3, 9):
-            ancestor = node.parent
-        else:
-            ancestor = _skip_parens_bottom_up(node)
-        # starred expression not in tuple/list/set
-        if ancestor.type not in (*_STAR_EXPR_PARENTS, 'dictorsetmaker') \
-                and not (ancestor.type == 'atom' and ancestor.children[0] != '('):
-            self.add_issue(node, message="can't use starred expression here")
-            return
-
-        if check_delete_starred(node):
-            if self._normalizer.version >= (3, 9):
-                self.add_issue(node, message="cannot delete starred")
-            else:
-                self.add_issue(node, message="can't use starred expression here")
-            return
-
-        if node.parent.type == 'testlist_comp':
-            # [*[] for a in [1]]
-            if node.parent.children[1].type in _COMP_FOR_TYPES:
-                self.add_issue(node, message=self.message_iterable_unpacking)
 
 
 @ErrorFinder.register_rule(types=_STAR_EXPR_PARENTS)
