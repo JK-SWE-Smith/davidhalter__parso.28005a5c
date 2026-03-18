@@ -531,23 +531,29 @@ class SyntaxRule(Rule):
 
 
 @ErrorFinder.register_rule(type='error_node')
+@ErrorFinder.register_rule(type='error_node')
 class _InvalidSyntaxRule(SyntaxRule):
-    message = "invalid syntax"
-    fstring_message = "f-string: invalid syntax"
+    message = 'invalid syntax'
+    fstring_message = 'f-string: invalid syntax'
 
     def get_node(self, node):
-        return node.get_next_leaf()
+        """Return the first leaf that's not a newline to mark the error position."""
+        for child in node.children:
+            if child.type not in ('newline', 'endmarker', 'ERROR_DEDENT', 'INDENT'):
+                if child.type == 'error_leaf':
+                    return child
+                # Recursively search for a leaf
+                try:
+                    for leaf in child.leaves():
+                        if leaf.type not in ('newline', 'endmarker', 'ERROR_DEDENT', 'INDENT'):
+                            return leaf
+                except AttributeError:
+                    return child
+        return node.children[0]
 
     def is_issue(self, node):
-        error = node.get_next_leaf().type != 'error_leaf'
-        if (
-            error
-            and _any_fstring_error(self._normalizer.version, node)
-        ):
-            self.add_issue(node, message=self.fstring_message)
-        else:
-            # Error leafs will be added later as an error.
-            return error
+        """Report an issue for any error_node that wasn't handled by more specific rules."""
+        return True
 
 
 @ErrorFinder.register_rule(value='await')
