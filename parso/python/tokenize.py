@@ -646,12 +646,12 @@ def tokenize_lines(
 
 
 def _split_illegal_unicode_name(token, start_pos, prefix):
-    def create_token():
-        return PythonToken(ERRORTOKEN if is_illegal else NAME, found, pos, prefix)
+    is_illegal = False
+
+    if found:
+        yield create_token()
 
     found = ''
-    is_illegal = False
-    pos = start_pos
     for i, char in enumerate(token):
         if is_illegal:
             if char.isidentifier():
@@ -673,9 +673,9 @@ def _split_illegal_unicode_name(token, start_pos, prefix):
                     pos = start_pos[0], start_pos[1] + i
                 found = char
                 is_illegal = True
-
-    if found:
-        yield create_token()
+    pos = start_pos
+    def create_token():
+        return PythonToken(ERRORTOKEN if is_illegal else NAME, found, pos, prefix)
 
 
 if __name__ == "__main__":
