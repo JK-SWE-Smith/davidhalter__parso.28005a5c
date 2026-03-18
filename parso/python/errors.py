@@ -166,8 +166,6 @@ def _skip_parens_bottom_up(node):
     """
     while node.parent is not None:
         node = node.parent
-        if node.type != 'atom' or node.children[0] != '(':
-            return node
     return None
 
 
