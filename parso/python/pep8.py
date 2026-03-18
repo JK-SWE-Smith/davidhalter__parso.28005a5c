@@ -165,13 +165,6 @@ class PEP8Normalizer(ErrorFinder):
             IndentationNode(self._config, indentation='')
         self._in_suite_introducer = False
 
-        if ' ' in self._config.indentation:
-            self._indentation_type = 'spaces'
-            self._wrong_indentation_char = '\t'
-        else:
-            self._indentation_type = 'tabs'
-            self._wrong_indentation_char = ' '
-
     @contextmanager
     def visit_node(self, node):
         with super().visit_node(node):
