@@ -293,10 +293,6 @@ class _Context:
 
         global_name_strs = {n.value: n for n in self._global_names}
         for nonlocal_name in self._nonlocal_names:
-            try:
-                global_name = global_name_strs[nonlocal_name.value]
-            except KeyError:
-                continue
 
             message = "name '%s' is nonlocal and global" % global_name.value
             if global_name.start_pos < nonlocal_name.start_pos:
