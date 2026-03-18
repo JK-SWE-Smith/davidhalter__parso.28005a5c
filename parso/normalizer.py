@@ -116,33 +116,28 @@ class NormalizerConfig:
 
 
 class Issue:
+
     def __init__(self, node, code, message):
+        self.node = node
         self.code = code
-        """
-        An integer code that stands for the type of error.
-        """
         self.message = message
-        """
-        A message (string) for the issue.
-        """
-        self.start_pos = node.start_pos
-        """
-        The start position position of the error as a tuple (line, column). As
-        always in |parso| the first line is 1 and the first column 0.
-        """
-        self.end_pos = node.end_pos
 
     def __eq__(self, other):
-        return self.start_pos == other.start_pos and self.code == other.code
+        if not isinstance(other, Issue):
+            return NotImplemented
+        return self.code == other.code and self.message == other.message
 
     def __ne__(self, other):
-        return not self.__eq__(other)
+        result = self.__eq__(other)
+        if result is NotImplemented:
+            return result
+        return not result
 
     def __hash__(self):
-        return hash((self.code, self.start_pos))
+        return hash((self.code, self.message))
 
     def __repr__(self):
-        return '<%s: %s>' % (self.__class__.__name__, self.code)
+        return f"Issue(code={self.code!r}, message={self.message!r})"
 
 
 class Rule:
