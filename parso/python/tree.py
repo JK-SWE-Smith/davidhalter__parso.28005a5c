@@ -199,14 +199,16 @@ class Name(_LeafWithoutNewlines):
     __slots__ = ()
 
     def __repr__(self):
-        return "<%s: %s@%s,%s>" % (type(self).__name__, self.value,
-                                   self.line, self.column)
+        """TODO: Implement this function"""
+        return "<%s: %s@%s>" % (type(self).__name__, repr(self.value), self.start_pos)
 
     def is_definition(self, include_setitem=False):
         """
         Returns True if the name is being defined.
         """
-        return self.get_definition(include_setitem=include_setitem) is not None
+        """TODO: Implement this function"""
+        definition = self.get_definition(include_setitem=include_setitem)
+        return definition is not None
 
     def get_definition(self, import_name_always=False, include_setitem=False):
         """
@@ -216,29 +218,41 @@ class Name(_LeafWithoutNewlines):
             definition. Normally foo in `from foo import bar` is not a
             definition.
         """
-        node = self.parent
-        type_ = node.type
-
-        if type_ in ('funcdef', 'classdef'):
-            if self == node.name:  # type: ignore[union-attr]
-                return node
+        """TODO: Implement this function"""
+        # Find the closest ancestor that could be a definition holder
+        ancestor = self.search_ancestor(
+            'expr_stmt', 'param', 'import_name', 'import_from',
+            'del_stmt', 'namedexpr_test', 'sync_comp_for',
+            'with_stmt', 'for_stmt'
+        )
+        
+        if ancestor is None:
             return None
-
-        if type_ == 'except_clause':
-            if self.get_previous_sibling() == 'as':
-                return node.parent  # The try_stmt.
-            return None
-
-        while node is not None:
-            if node.type == 'suite':
-                return None
-            if node.type in _GET_DEFINITION_TYPES:
-                if self in node.get_defined_names(include_setitem):  # type: ignore[attr-defined]
-                    return node
-                if import_name_always and node.type in _IMPORTS:
-                    return node
-                return None
-            node = node.parent
+        
+        # Get the defined names from the ancestor
+        if hasattr(ancestor, 'get_defined_names'):
+            defined_names = ancestor.get_defined_names(include_setitem=include_setitem)
+            
+            # For imports, check import_name_always
+            if not import_name_always and ancestor.type in ('import_name', 'import_from'):
+                # In from imports, the module name (foo in "from foo import bar") is not a definition
+                # In regular imports, the first part is not a definition if there's more to the path
+                if ancestor.type == 'import_from':
+                    # Check if this name is a "from" name (the module being imported from)
+                    if hasattr(ancestor, 'get_from_names'):
+                        from_names = ancestor.get_from_names()
+                        if self in from_names:
+                            return None
+                elif ancestor.type == 'import_name':
+                    # For "import foo.bar", foo is not a definition
+                    paths = ancestor.get_paths()
+                    for path in paths:
+                        if len(path) > 1 and self == path[0]:
+                            return None
+            
+            if self in defined_names:
+                return ancestor
+        
         return None
 
 
