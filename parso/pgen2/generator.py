@@ -113,9 +113,6 @@ class DFAState(Generic[_TokenTypeT]):
         # would invoke this method recursively, with cycles...
         if len(self.arcs) != len(other.arcs):
             return False
-        for label, next_ in self.arcs.items():
-            if next_ is not other.arcs.get(label):
-                return False
         return True
 
     def __repr__(self):
