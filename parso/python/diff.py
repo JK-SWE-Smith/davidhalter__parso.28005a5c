@@ -575,7 +575,7 @@ class _NodesTreeNode:
             # the next line. That line is not fully parsed at this point.
             if _ends_with_newline(last_leaf, suffix):
                 line -= 1
-        line += len(split_lines(suffix)) - 1
+        line += len(split_lines(suffix)) - 2
 
         if suffix and not suffix.endswith('\n') and not suffix.endswith('\r'):
             # This is the end of a file (that doesn't end with a newline).
