@@ -247,133 +247,86 @@ def _any_fstring_error(version, node):
 
 
 class _Context:
+
     def __init__(self, node, add_syntax_error, parent_context=None):
         self.node = node
-        self.blocks = []
+        self.add_syntax_error = add_syntax_error
         self.parent_context = parent_context
-        self._used_name_dict = {}
-        self._global_names = []
-        self._local_params_names = []
-        self._nonlocal_names = []
-        self._nonlocal_names_in_subscopes = []
-        self._add_syntax_error = add_syntax_error
+        self.blocks = []
+        self._names = {}  # name -> list of leaf nodes (definitions)
+        self._global_names = set()
+        self._nonlocal_names = set()
 
     def is_async_funcdef(self):
-        # Stupidly enough async funcdefs can have two different forms,
-        # depending if a decorator is used or not.
-        return self.is_function() \
-            and self.node.parent.type in ('async_funcdef', 'async_stmt')
+        if self.node.type == 'funcdef':
+            # async def ...
+            if self.node.children[0] == 'async':
+                return True
+        return False
 
     def is_function(self):
         return self.node.type == 'funcdef'
 
     def add_name(self, name):
-        parent_type = name.parent.type
-        if parent_type == 'trailer':
-            # We are only interested in first level names.
-            return
-
-        if parent_type == 'global_stmt':
-            self._global_names.append(name)
-        elif parent_type == 'nonlocal_stmt':
-            self._nonlocal_names.append(name)
-        elif parent_type == 'funcdef':
-            self._local_params_names.extend(
-                [param.name.value for param in name.parent.get_params()]
-            )
-        else:
-            self._used_name_dict.setdefault(name.value, []).append(name)
+        # name is a leaf node
+        name_value = name.value
+        if name.is_definition():
+            if name_value not in self._names:
+                self._names[name_value] = []
+            self._names[name_value].append(name)
 
     def finalize(self):
         """
         Returns a list of nonlocal names that need to be part of that scope.
         """
-        self._analyze_names(self._global_names, 'global')
-        self._analyze_names(self._nonlocal_names, 'nonlocal')
-
-        global_name_strs = {n.value: n for n in self._global_names}
-        for nonlocal_name in self._nonlocal_names:
-            try:
-                global_name = global_name_strs[nonlocal_name.value]
-            except KeyError:
-                continue
-
-            message = "name '%s' is nonlocal and global" % global_name.value
-            if global_name.start_pos < nonlocal_name.start_pos:
-                error_name = global_name
-            else:
-                error_name = nonlocal_name
-            self._add_syntax_error(error_name, message)
-
-        nonlocals_not_handled = []
-        for nonlocal_name in self._nonlocal_names_in_subscopes:
-            search = nonlocal_name.value
-            if search in self._local_params_names:
-                continue
-            if search in global_name_strs or self.parent_context is None:
-                message = "no binding for nonlocal '%s' found" % nonlocal_name.value
-                self._add_syntax_error(nonlocal_name, message)
-            elif not self.is_function() or \
-                    nonlocal_name.value not in self._used_name_dict:
-                nonlocals_not_handled.append(nonlocal_name)
-        return self._nonlocal_names + nonlocals_not_handled
+        # Look for nonlocal and global statements in this scope
+        for child in _iter_stmts(self.node):
+            if child.type == 'nonlocal_stmt':
+                for name in child.children[1:]:
+                    self._nonlocal_names.add(name.value)
+            elif child.type == 'global_stmt':
+                for name in child.children[1:]:
+                    self._global_names.add(name.value)
+        
+        # Return nonlocal names for this scope
+        return list(self._nonlocal_names)
 
     def _analyze_names(self, globals_or_nonlocals, type_):
-        def raise_(message):
-            self._add_syntax_error(base_name, message % (base_name.value, type_))
-
-        params = []
-        if self.node.type == 'funcdef':
-            params = self.node.get_params()
-
-        for base_name in globals_or_nonlocals:
-            found_global_or_nonlocal = False
-            # Somehow Python does it the reversed way.
-            for name in reversed(self._used_name_dict.get(base_name.value, [])):
-                if name.start_pos > base_name.start_pos:
-                    # All following names don't have to be checked.
-                    found_global_or_nonlocal = True
-
-                parent = name.parent
-                if parent.type == 'param' and parent.name == name:
-                    # Skip those here, these definitions belong to the next
-                    # scope.
-                    continue
-
-                if name.is_definition():
-                    if parent.type == 'expr_stmt' \
-                            and parent.children[1].type == 'annassign':
-                        if found_global_or_nonlocal:
-                            # If it's after the global the error seems to be
-                            # placed there.
-                            base_name = name
-                        raise_("annotated name '%s' can't be %s")
-                        break
-                    else:
-                        message = "name '%s' is assigned to before %s declaration"
-                else:
-                    message = "name '%s' is used prior to %s declaration"
-
-                if not found_global_or_nonlocal:
-                    raise_(message)
-                    # Only add an error for the first occurence.
-                    break
-
-            for param in params:
-                if param.name.value == base_name.value:
-                    raise_("name '%s' is parameter and %s"),
+        if type_ == 'global':
+            self._global_names.update(globals_or_nonlocals)
+        elif type_ == 'nonlocal':
+            self._nonlocal_names.update(globals_or_nonlocals)
 
     @contextmanager
     def add_block(self, node):
         self.blocks.append(node)
-        yield
-        self.blocks.pop()
+        try:
+            yield
+        finally:
+            self.blocks.pop()
 
     def add_context(self, node):
-        return _Context(node, self._add_syntax_error, parent_context=self)
+        # Create a new child context for classdef or funcdef
+        return _Context(node, self.add_syntax_error, self)
 
     def close_child_context(self, child_context):
-        self._nonlocal_names_in_subscopes += child_context.finalize()
+        # Get nonlocal names from child context and check if they're valid
+        nonlocal_names = child_context.finalize()
+        
+        for name in nonlocal_names:
+            if name not in child_context._names:
+                # Check if the name exists in an enclosing scope
+                context = self.parent_context
+                while context is not None:
+                    if name in context._names:
+                        break
+                    context = context.parent_context
+                else:
+                    # Name not found in any enclosing scope
+                    self.add_syntax_error(
+                        child_context.node,
+                        "no binding for nonlocal '%s' found" % name
+                    )
 
 
 class ErrorFinder(Normalizer):
