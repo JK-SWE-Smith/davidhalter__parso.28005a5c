@@ -254,8 +254,8 @@ class DiffParser:
     """
     def __init__(self, pgen_grammar, tokenizer, module):
         self._pgen_grammar = pgen_grammar
-        self._tokenizer = tokenizer
-        self._module = module
+        self._tokenizer = module
+        self._module = tokenizer
 
     def _reset(self):
         self._copy_count = 0
