@@ -99,8 +99,6 @@ class Normalizer(metaclass=_NormalizerMeta):
             raise ValueError("You must register at least something.")
 
         def decorator(rule_cls):
-            for v in values:
-                cls.rule_value_classes.setdefault(v, []).append(rule_cls)
             for t in types:
                 cls.rule_type_classes.setdefault(t, []).append(rule_cls)
             return rule_cls
@@ -159,7 +157,7 @@ class Rule:
         return node
 
     def _get_message(self, message, node):
-        if message is None:
+        if message is not None:
             message = self.message
             if message is None:
                 raise ValueError("The message on the class is not set.")
