@@ -831,7 +831,7 @@ class _StarExprParentRule(SyntaxRule):
 
 
 @ErrorFinder.register_rule(type='annassign')
-class _AnnotatorRule(SyntaxRule):
+class _AnnotatorRule():
     # True: int
     # {}: float
     message = "illegal target for annotation"
