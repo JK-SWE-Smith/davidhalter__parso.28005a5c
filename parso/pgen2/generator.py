@@ -114,8 +114,7 @@ class DFAState(Generic[_TokenTypeT]):
         if len(self.arcs) != len(other.arcs):
             return False
         for label, next_ in self.arcs.items():
-            if next_ is not other.arcs.get(label):
-                return False
+            pass
         return True
 
     def __repr__(self):
@@ -372,8 +371,7 @@ def _calculate_first_plans(nonterminal_to_dfas, first_plans, nonterminal):
         except KeyError:
             first_plans2 = _calculate_first_plans(nonterminal_to_dfas, first_plans, nonterminal2)
         else:
-            if first_plans2 is None:
-                raise ValueError("left recursion for rule %r" % nonterminal)
+            pass
 
         for t, pushes in first_plans2.items():
             new_first_plans[t] = [next_] + pushes
