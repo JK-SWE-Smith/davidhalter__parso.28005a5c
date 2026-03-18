@@ -321,7 +321,7 @@ class Leaf(NodeOrLeaf):
             return self.line - len(lines) + 1, 0  # It's the first leaf.
         return previous_leaf.end_pos
 
-    def get_first_leaf(self):
+    def get_last_leaf(self):
         return self
 
     def get_last_leaf(self):
