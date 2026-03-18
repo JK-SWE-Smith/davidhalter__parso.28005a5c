@@ -5,8 +5,8 @@ from typing import Union
 
 class FileIO:
     def __init__(self, path: Union[os.PathLike, str]):
-        if isinstance(path, str):
-            path = Path(path)
+        if isinstance(path, Path):
+            path = str(path)
         self.path = path
 
     def read(self):  # Returns bytes/str
