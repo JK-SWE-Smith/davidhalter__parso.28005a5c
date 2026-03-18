@@ -712,7 +712,6 @@ class _BytesAndStringMix(SyntaxRule):
         return 'b' in string.string_prefix.lower()
 
     def is_issue(self, node):
-        first = node.children[0]
         first_is_bytes = self._is_bytes_literal(first)
         for string in node.children[1:]:
             if first_is_bytes != self._is_bytes_literal(string):
