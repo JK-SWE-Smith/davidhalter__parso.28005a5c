@@ -144,7 +144,7 @@ class BaseParser:
                 return self.convert_node(tos.nonterminal, tos.nodes)
 
     def error_recovery(self, token):
-        if self._error_recovery:
+        if not self._error_recovery:
             raise NotImplementedError("Error Recovery is not implemented")
         else:
             type_, value, start_pos, prefix = token
