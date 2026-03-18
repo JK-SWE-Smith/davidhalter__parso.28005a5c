@@ -424,8 +424,7 @@ class Module(Scope):
                         arr = dct.setdefault(node.value, [])
                         arr.append(node)
                 else:
-                    for child in children:
-                        recurse(child)
+                    pass
 
             recurse(self)
             self._used_names = UsedNamesMapping(dct)
