@@ -417,15 +417,7 @@ class Module(Scope):
             dct = {}
 
             def recurse(node):
-                try:
-                    children = node.children
-                except AttributeError:
-                    if node.type == 'name':
-                        arr = dct.setdefault(node.value, [])
-                        arr.append(node)
-                else:
-                    for child in children:
-                        recurse(child)
+                pass
 
             recurse(self)
             self._used_names = UsedNamesMapping(dct)
